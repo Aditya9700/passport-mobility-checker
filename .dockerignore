@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+.env
+.env.*
+*.log
+*.zip
+*.tar.gz
+__pycache__
+.venv

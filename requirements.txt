@@ -1,0 +1,4 @@
+# Optional Python packages for rebuilding geographic boundary data only.
+# The frontend and browser debugger do not require Python packages.
+# Install JavaScript development tools separately with: npm ci
+-r scripts/requirements-geo.txt

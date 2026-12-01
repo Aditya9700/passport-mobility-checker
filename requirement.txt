@@ -1,0 +1,2 @@
+# Compatibility alias. The canonical file is requirements.txt.
+-r requirements.txt

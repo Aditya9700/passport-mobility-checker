@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.tar.gz
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db

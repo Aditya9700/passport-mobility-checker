@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf4f4" />
+    <title>Atlas — A world of possibilities</title>
+    <meta
+      name="description"
+      content="Explore the world through your passport. An interactive globe of visa-free travel, visas on arrival, e-visas and more."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/d3.min.js"></script>
+    <script defer src="assets/topojson.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true">
+      <defs>
+        <symbol id="globe-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18M5 6.5h14M5 17.5h14" />
+        </symbol>
+        <symbol id="search-icon" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </symbol>
+        <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" /></symbol>
+        <symbol id="pin-icon" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol id="info-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7v1" />
+        </symbol>
+        <symbol id="map-icon" viewBox="0 0 24 24">
+          <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16M15 5v16" />
+        </symbol>
+        <symbol id="list-icon" viewBox="0 0 24 24">
+          <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" />
+        </symbol>
+        <symbol id="compass-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16 8-2 6-6 2 2-6Z" />
+        </symbol>
+        <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+        <symbol id="plane-icon" viewBox="0 0 24 24">
+          <path d="m22 2-7 20-4-9-9-4Z M11 13 22 2" />
+        </symbol>
+        <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="topbar">
+      <a href="./" class="brand" aria-label="Atlas home"
+        ><span class="brand-mark"
+          ><svg><use href="#globe-icon" /></svg></span
+        >atlas<span class="brand-period">.</span></a
+      >
+      <nav aria-label="Main navigation" class="glass nav">
+        <button class="nav-item active" id="explore-nav">Explore</button
+        ><button class="nav-item" id="rankings-nav">Passport rankings</button
+        ><button class="nav-item" id="about-nav">About Atlas</button>
+      </nav>
+      <button class="glass search-button" id="search-open" aria-label="Find a destination">
+        <svg><use href="#search-icon" /></svg><span>Find a destination</span><kbd>/</kbd>
+      </button>
+    </header>
+    <main data-view="globe">
+      <div class="sidebar">
+        <section class="intro">
+          <div class="eyebrow"><span></span> CURIOSITY HAS NO BORDERS</div>
+          <h1>One passport.<br />A world of <em>possibilities.</em></h1>
+          <p>See where your passport can take you.</p>
+        </section>
+        <section class="passport-panel glass" aria-label="Your passport">
+          <div class="section-label">YOUR PASSPORT <span class="tiny-globe">↗</span></div>
+          <button class="passport-picker" id="passport-open">
+            <span id="passport-flag" class="flag">🇮🇳</span
+            ><span><strong id="passport-name">India</strong><small>Ordinary passport</small></span
+            ><svg><use href="#chevron-icon" /></svg>
+          </button>
+          <div class="passport-summary">
+            <div class="passport-book" id="passport-book">
+              <div class="passport-country" id="book-name">REPUBLIC OF INDIA</div>
+              <svg class="passport-emblem"><use href="#globe-icon" /></svg>
+              <div class="passport-title">PASSPORT</div>
+              <div class="passport-chip">▣</div>
+            </div>
+            <div class="score">
+              <div class="score-number" id="score-number">—</div>
+              <span>destinations accessible</span
+              ><button class="score-help" id="score-help">
+                <svg><use href="#info-icon" /></svg> How we calculate this
+              </button>
+            </div>
+          </div>
+          <div class="mobility-track" id="mobility-track"></div>
+          <div class="coverage">
+            <span>World within reach</span><strong id="coverage-value">—</strong>
+          </div>
+        </section>
+        <section class="access-panel" aria-label="Access breakdown">
+          <div class="breakdown-title">A LITTLE LESS PAPERWORK.<br />A LOT MORE WORLD.</div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <button class="all-destinations" id="destinations-open">
+            Explore all destinations <svg><use href="#list-icon" /></svg>
+          </button>
+        </section>
+      </div>
+      <div class="map-workspace">
+        <section class="world-stage" aria-label="Interactive world map">
+          <div class="world-halo"></div>
+          <canvas
+            id="world"
+            tabindex="0"
+            role="img"
+            aria-label="Interactive world map. Drag to rotate or pan. Use plus and minus to zoom, or search for a country."
+          ></canvas>
+          <div id="tooltip" role="status"></div>
+          <div class="view-switch glass" role="group" aria-label="Map view">
+            <button id="globe-view" class="active">
+              <svg><use href="#globe-icon" /></svg>Globe</button
+            ><button id="atlas-view">
+              <svg><use href="#map-icon" /></svg>Atlas</button
+            ><button id="list-view">
+              <svg><use href="#list-icon" /></svg>List
+            </button>
+          </div>
+          <div class="globe-controls glass">
+            <button id="zoom-in" aria-label="Zoom in">+</button
+            ><button id="zoom-out" aria-label="Zoom out">−</button><span></span
+            ><button id="reset-globe" aria-label="Reset map view">
+              <svg><use href="#compass-icon" /></svg>
+            </button>
+          </div>
+          <div class="globe-hint" id="map-hint">
+            <svg><use href="#compass-icon" /></svg> Drag to explore <span>·</span> Scroll to zoom
+            <span>·</span> Click a country
+          </div>
+          <div id="inline-list" hidden>
+            <div class="inline-list-top">
+              <div>
+                <h2>Destinations</h2>
+                <p id="list-summary"></p>
+              </div>
+              <input
+                id="inline-search"
+                placeholder="Search countries…"
+                aria-label="Search destination list"
+              />
+            </div>
+            <div id="inline-results" tabindex="0" aria-label="Destination results"></div>
+          </div>
+        </section>
+        <div class="bottom-dock glass" aria-label="Filter visa categories">
+          <button class="legend-item active" data-filter="all">All access types</button>
+          <div class="dock-divider"></div>
+          <button class="legend-item" data-filter="free"><i class="dot free"></i>Visa-free</button
+          ><button class="legend-item" data-filter="arrival">
+            <i class="dot arrival"></i>Visa on arrival</button
+          ><button class="legend-item" data-filter="evisa"><i class="dot evisa"></i>e-Visa</button
+          ><button class="legend-item" data-filter="eta"><i class="dot eta"></i>eTA</button
+          ><button class="legend-item" data-filter="required">
+            <i class="dot required"></i>Visa required
+          </button>
+        </div>
+        <aside class="destination-card glass" id="destination-card" aria-live="polite">
+          <div class="destination-eyebrow">
+            <span>DESTINATION SPOTLIGHT</span
+            ><button id="close-destination" aria-label="Close destination">
+              <svg><use href="#close-icon" /></svg>
+            </button>
+          </div>
+          <div class="destination-title">
+            <span id="destination-flag">🇹🇭</span>
+            <div>
+              <h2 id="destination-name">Thailand</h2>
+              <span id="destination-region">Southeast Asia</span>
+            </div>
+            <svg><use href="#pin-icon" /></svg>
+          </div>
+          <div id="destination-status" class="status-badge free">Visa-free</div>
+          <p id="destination-copy">A little closer to your next adventure.</p>
+          <div class="destination-facts">
+            <div><span>Permitted stay</span><strong id="destination-stay">—</strong></div>
+            <div><span>Visa fee</span><strong id="destination-fee">Not in dataset</strong></div>
+          </div>
+          <button class="use-passport" id="use-passport">
+            Explore with this passport <svg><use href="#globe-icon" /></svg></button
+          ><small class="snapshot-note">Snapshot data · Verify before travel</small>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span>More places. More possibilities.</span
+      ><button id="data-info">
+        <svg><use href="#info-icon" /></svg> Prototype · January 2025 data</button
+      ><span>Made for the curious.</span>
+    </footer>
+    <dialog id="modal" class="glass">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="modal-eyebrow">EXPLORE ATLAS</span>
+          <h2 id="modal-title">Choose your passport</h2>
+        </div>
+        <button class="icon-button" id="modal-close" aria-label="Close dialog">
+          <svg><use href="#close-icon" /></svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div class="loading" id="loading">Opening your world<span></span></div>
+  </body>
+</html>

@@ -1,0 +1,2450 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+:root {
+  --ink: #233d42;
+  --muted: #718388;
+  --teal: #237b70;
+  --free: #79b8a1;
+  --arrival: #8dbbdb;
+  --evisa: #ddb674;
+  --eta: #b3a0ce;
+  --required: #d8a09b;
+  --glass: rgba(255, 255, 255, 0.53);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  background: #edf3f3;
+  background-image:
+    radial-gradient(ellipse at 73% 45%, #d8e9e9 0, transparent 54%),
+    radial-gradient(ellipse at 18% 25%, #fbfcf9 0, transparent 55%);
+  min-height: 100vh;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #458a80;
+  outline-offset: 4px;
+}
+a {
+  color: inherit;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button {
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+button:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+button:active {
+  transform: scale(0.98);
+}
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 30px #42696d08,
+    inset 0 1px 0 #fff;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
+.topbar {
+  height: 100px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 4;
+  border-bottom: 1px solid #9db8bb24;
+}
+.brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 35px;
+  letter-spacing: -2px;
+  gap: 10px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.brand-mark svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.25;
+}
+.brand-period {
+  color: #4d9688;
+  margin-left: -9px;
+}
+.nav {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 30px;
+}
+.nav-item {
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 24px;
+  color: #77898c;
+}
+.nav-item.active {
+  background: #fff;
+  box-shadow: 0 2px 8px #42696d0a;
+  color: var(--ink);
+}
+.search-button {
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #657d81;
+}
+.search-button svg {
+  width: 17px;
+  height: 17px;
+}
+kbd {
+  font: 12px inherit;
+  margin-left: 15px;
+  border: 1px solid #bdcccc75;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+main {
+  min-height: 790px;
+  height: calc(100vh - 147px);
+  max-height: 1060px;
+  position: relative;
+  overflow: hidden;
+  padding: 37px 4%;
+}
+.intro {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 2.4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow > span {
+  width: 6px;
+  height: 6px;
+  background: #5f9e8b;
+  border-radius: 50%;
+}
+h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(38px, 3.55vw, 57px);
+  line-height: 1.19;
+  font-weight: 500;
+  letter-spacing: -2.2px;
+  margin: 18px 0 14px;
+}
+h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #608e84;
+  letter-spacing: -2px;
+}
+.intro p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+.passport-panel {
+  position: relative;
+  z-index: 2;
+  width: 348px;
+  border-radius: 23px;
+  padding: 22px;
+  margin-top: 30px;
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.7px;
+  display: flex;
+  justify-content: space-between;
+  color: #7d9294;
+}
+.tiny-globe {
+  font-size: 16px;
+  line-height: 10px;
+}
+.passport-picker {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0 20px;
+  text-align: left;
+  border-radius: 10px;
+  gap: 12px;
+}
+.flag {
+  font-size: 31px;
+  line-height: 1;
+}
+.passport-picker strong {
+  display: block;
+  font-family: Manrope, sans-serif;
+  font-weight: 650;
+  font-size: 21px;
+}
+.passport-picker small {
+  font-size: 12px;
+  color: #8a9b9d;
+  display: block;
+  margin-top: 2px;
+}
+.passport-picker > svg {
+  margin-left: auto;
+  color: #738b8c;
+}
+.passport-summary {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.passport-book {
+  width: 103px;
+  height: 141px;
+  border-radius: 4px 8px 8px 4px;
+  flex-shrink: 0;
+  color: #dbcaa1;
+  background: linear-gradient(105deg, #152a3f 0, #243e56 5%, #152c43 9%, #243d52 95%);
+  border: 1px solid #173046;
+  box-shadow:
+    3px 7px 10px #19384924,
+    inset 2px 0 2px #ffffff21;
+  transform: rotate(-7deg);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  padding: 17px 7px 10px;
+}
+.passport-book:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.passport-country {
+  font-size: 6px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  max-height: 22px;
+  overflow: hidden;
+}
+.passport-emblem {
+  width: 33px;
+  height: 38px;
+  margin: 15px 0 12px;
+  stroke-width: 0.9;
+}
+.passport-title {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+.passport-chip {
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1;
+}
+.score {
+  padding-bottom: 4px;
+}
+.score-number {
+  font-family: Manrope, sans-serif;
+  font-size: 60px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+.score > span {
+  font-size: 12px;
+  display: block;
+  color: #71888a;
+  margin-top: 6px;
+}
+.score-help {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  margin-top: 16px;
+  font-size: 10px;
+  color: #7b9294;
+  white-space: nowrap;
+}
+.score-help svg {
+  width: 12px;
+  height: 12px;
+}
+.mobility-track {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+  margin-top: 25px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.mobility-track > span {
+  min-width: 3px;
+  border-radius: 2px;
+}
+.coverage {
+  display: flex;
+  justify-content: space-between;
+  color: #7a9192;
+  font-size: 11px;
+  margin-top: 10px;
+}
+.coverage strong {
+  font-weight: 500;
+  color: #526e70;
+}
+.access-panel {
+  position: relative;
+  z-index: 2;
+  width: 348px;
+  padding: 20px 4px 0;
+}
+.breakdown-title {
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+  color: #8b9c9d;
+  display: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 30px;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  text-align: left;
+  border-radius: 5px;
+}
+.stat .dot {
+  width: 7px;
+  height: 7px;
+}
+.stat span {
+  color: #778c8e;
+  font-size: 12px;
+}
+.stat strong {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: Manrope, sans-serif;
+}
+.stat:last-child {
+  grid-column: 1/-1;
+  width: calc(50% - 15px);
+}
+.dot {
+  display: inline-block;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+.free {
+  background: var(--free);
+}
+.arrival {
+  background: var(--arrival);
+}
+.evisa {
+  background: var(--evisa);
+}
+.eta {
+  background: var(--eta);
+}
+.required {
+  background: var(--required);
+}
+.all-destinations {
+  font-size: 12px;
+  border-top: 1px solid #bdcecd66;
+  margin-top: 15px;
+  padding: 15px 0;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  color: #527b74;
+}
+.all-destinations svg {
+  width: 16px;
+  height: 16px;
+}
+.world-stage {
+  position: absolute;
+  left: 31%;
+  top: 0;
+  right: 0;
+  bottom: 80px;
+  z-index: 1;
+}
+.world-halo {
+  position: absolute;
+  left: 18%;
+  top: 12%;
+  width: 65%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #d1e9e8b3, transparent 68%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+#world {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  cursor: grab;
+  touch-action: none;
+  overflow: visible;
+}
+#world:active {
+  cursor: grabbing;
+}
+#countries path {
+  stroke: #eef4ec;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  transition:
+    fill 0.25s,
+    opacity 0.2s;
+}
+#countries path:hover {
+  filter: brightness(1.07);
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+#countries path.selected {
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+#graticule {
+  fill: none;
+  stroke: #89adbb;
+  stroke-opacity: 0.19;
+  stroke-width: 0.55;
+}
+#map-labels text {
+  font-family: Manrope, sans-serif;
+  font-size: 9px;
+  fill: #3b5e62;
+  stroke: #eef4f0;
+  stroke-width: 2px;
+  paint-order: stroke;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+#tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: #ffffffdd;
+  backdrop-filter: blur(15px);
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid white;
+  box-shadow: 0 4px 25px #29474a11;
+  font-size: 12px;
+  z-index: 6;
+}
+#tooltip small {
+  color: #6e8484;
+  display: block;
+  margin-top: 3px;
+}
+.view-switch {
+  position: absolute;
+  top: 31px;
+  right: 6%;
+  display: flex;
+  padding: 4px;
+  border-radius: 25px;
+  gap: 2px;
+}
+.view-switch button {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 20px;
+  padding: 9px 15px;
+  color: #8a9c9f;
+}
+.view-switch button.active {
+  background: #fff;
+  color: #3f6767;
+  box-shadow: 0 2px 5px #42696d0a;
+}
+.view-switch svg {
+  width: 15px;
+  height: 15px;
+}
+.globe-controls {
+  position: absolute;
+  right: 6%;
+  top: 40%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 23px;
+  padding: 6px;
+}
+.globe-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  font-weight: 400;
+}
+.globe-controls span {
+  height: 1px;
+  margin: 5px;
+  background: #a8bec44d;
+}
+.globe-controls svg {
+  width: 18px;
+  height: 18px;
+}
+.globe-hint {
+  position: absolute;
+  bottom: 29px;
+  left: 28%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #81979b;
+  white-space: nowrap;
+}
+.globe-hint svg {
+  width: 14px;
+  height: 14px;
+}
+.globe-hint span {
+  color: #a7b9bb;
+}
+.destination-card {
+  position: absolute;
+  right: 4%;
+  bottom: 126px;
+  width: 264px;
+  padding: 19px;
+  border-radius: 21px;
+  z-index: 3;
+}
+.destination-eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #7d9597;
+}
+.destination-eyebrow button {
+  padding: 0;
+  display: flex;
+}
+.destination-eyebrow svg {
+  width: 13px;
+  height: 13px;
+  color: #8ca0a1;
+}
+.destination-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 15px;
+}
+.destination-title > span {
+  font-size: 29px;
+}
+.destination-title h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.destination-title div > span {
+  font-size: 10px;
+  color: #82989b;
+}
+.destination-title > svg {
+  margin-left: auto;
+  width: 17px;
+  height: 17px;
+  color: #89a1a4;
+}
+.status-badge {
+  font-size: 10px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 6px;
+  margin-top: 15px;
+  color: #2e6c57;
+  background: #d7eae2;
+}
+.status-badge:before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.status-badge.arrival {
+  background: #dfedf7;
+  color: #467b9c;
+}
+.status-badge.evisa {
+  background: #f3e8d2;
+  color: #8b6e32;
+}
+.status-badge.eta {
+  background: #e8e1f0;
+  color: #786194;
+}
+.status-badge.required {
+  background: #f1e0de;
+  color: #aa7169;
+}
+.destination-card p {
+  font-size: 11px;
+  color: #7a9093;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.destination-facts {
+  display: flex;
+  border-top: 1px solid #b4c7c733;
+  padding-top: 12px;
+  gap: 25px;
+}
+.destination-facts span {
+  display: block;
+  font-size: 9px;
+  color: #91a0a3;
+  margin-bottom: 5px;
+}
+.destination-facts strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+.use-passport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #b5ceca66;
+  padding: 9px;
+  margin-top: 15px;
+  color: #568077;
+  font-size: 10px;
+}
+.use-passport svg {
+  width: 13px;
+  height: 13px;
+}
+.snapshot-note {
+  display: block;
+  font-size: 8px;
+  color: #9aabab;
+  margin-top: 10px;
+}
+.bottom-dock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  border-radius: 35px;
+  z-index: 4;
+  padding: 7px;
+  white-space: nowrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 25px;
+  color: #7a8f91;
+  font-size: 11px;
+}
+.legend-item.active {
+  color: #315f56;
+  background: #fff;
+  box-shadow: 0 1px 7px #456e6c0d;
+}
+.dock-divider {
+  height: 20px;
+  width: 1px;
+  background: #c7d6d6;
+  margin: 0 7px;
+}
+footer {
+  height: 47px;
+  border-top: 1px solid #9db8bb24;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  font-size: 10px;
+  color: #92a4a6;
+}
+footer button {
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+footer svg {
+  width: 12px;
+  height: 12px;
+}
+dialog {
+  padding: 27px;
+  border-radius: 25px;
+  width: min(540px, calc(100% - 30px));
+  max-height: 80vh;
+  color: var(--ink);
+  border: 1px solid #fff;
+  background: #f2f7f6ed;
+  box-shadow: 0 30px 100px #24464b33;
+}
+dialog::backdrop {
+  background: #23474d33;
+  backdrop-filter: blur(7px);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.modal-header h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 25px;
+  font-weight: 550;
+  margin: 9px 0 0;
+  letter-spacing: -0.7px;
+}
+.modal-header .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  background: #fff9;
+}
+.modal-input,
+#inline-search {
+  width: 100%;
+  border: 1px solid #c9d9d6;
+  background: #fff9;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--ink);
+  font:
+    14px 'DM Sans',
+    sans-serif;
+}
+.country-results {
+  max-height: 46vh;
+  overflow: auto;
+  margin-top: 15px;
+}
+.country-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  padding: 13px 10px;
+  border-radius: 12px;
+  border-bottom: 1px solid #d7e3e14d;
+}
+.row-flag {
+  font-size: 25px;
+}
+.row-main {
+  flex: 1;
+}
+.row-main strong {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+.row-main small {
+  color: #879a9a;
+  font-size: 11px;
+  display: block;
+  margin-top: 3px;
+}
+.country-row .status-badge {
+  margin: 0;
+  font-size: 9px;
+}
+.row-score {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  color: #4b8073;
+}
+.row-rank {
+  width: 24px;
+  color: #8ea3a2;
+  font-size: 13px;
+}
+.explanation {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #6b8384;
+}
+.explanation p {
+  margin: 0 0 17px;
+}
+.explanation strong {
+  color: #355b57;
+  font-weight: 600;
+}
+.explanation a {
+  color: #327f6d;
+  text-underline-offset: 3px;
+}
+.category-definition {
+  display: flex;
+  gap: 12px;
+  margin: 13px 0;
+}
+.category-definition .dot {
+  margin-top: 9px;
+}
+.modal-note {
+  font-size: 12px;
+  color: #869a99;
+  line-height: 1.65;
+  padding: 13px;
+  background: #fff7;
+  border-radius: 10px;
+}
+.empty {
+  font-size: 14px;
+  color: #8a9b9c;
+  text-align: center;
+  padding: 25px;
+}
+#inline-list {
+  position: absolute;
+  inset: 99px 15% 60px 9%;
+  border-radius: 23px;
+  z-index: 2;
+  padding: 23px;
+  background: #f5f9f7eb;
+}
+#inline-list[hidden] {
+  display: none;
+}
+.inline-list-top {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.inline-list-top h2 {
+  font-family: Manrope;
+  font-size: 21px;
+  font-weight: 500;
+}
+#inline-search {
+  padding: 10px 12px;
+}
+#inline-results {
+  max-height: calc(100% - 75px);
+  overflow: auto;
+}
+.loading {
+  position: fixed;
+  inset: 0;
+  background: #edf3f3;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #66867f;
+  font-size: 15px;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.loading span {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #c8dcd6;
+  border-top-color: #548c7b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 1600px) {
+  main {
+    padding-top: 50px;
+  }
+  .passport-panel {
+    margin-top: 40px;
+  }
+  .world-stage {
+    left: 28%;
+  }
+  .destination-card {
+    right: 5%;
+    bottom: 150px;
+  }
+  .access-panel {
+    padding-top: 28px;
+  }
+  .stats-grid {
+    gap: 23px 30px;
+  }
+  .globe-hint {
+    bottom: 35px;
+  }
+}
+@media (max-width: 1150px) {
+  .topbar {
+    padding: 0 3%;
+  }
+  .nav-item {
+    padding: 11px 15px;
+  }
+  .search-button kbd {
+    display: none;
+  }
+  .search-button span {
+    font-size: 12px;
+  }
+  main {
+    padding-left: 3%;
+  }
+  .passport-panel,
+  .access-panel {
+    width: 300px;
+  }
+  .passport-panel {
+    padding: 18px;
+  }
+  .passport-summary {
+    gap: 21px;
+  }
+  .score-number {
+    font-size: 54px;
+  }
+  .score-help {
+    font-size: 9px;
+  }
+  .world-stage {
+    left: 27%;
+    right: -6%;
+  }
+  .destination-card {
+    right: 3%;
+    width: 235px;
+    bottom: 140px;
+  }
+  .globe-hint {
+    left: 20%;
+    bottom: 34px;
+    font-size: 10px;
+  }
+  .legend-item {
+    font-size: 10px;
+    padding: 10px;
+  }
+  .bottom-dock {
+    bottom: 28px;
+  }
+  h1 {
+    font-size: 43px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .topbar {
+    height: 80px;
+    padding: 0 22px;
+  }
+  .brand {
+    font-size: 30px;
+  }
+  .brand-mark,
+  .brand-mark svg {
+    width: 29px;
+    height: 29px;
+  }
+  .nav {
+    display: none;
+  }
+  .search-button {
+    padding: 10px;
+  }
+  .search-button span {
+    display: none;
+  }
+  main {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    padding: 30px 22px 110px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .intro h1 {
+    font-size: 40px;
+    letter-spacing: -1.8px;
+  }
+  .intro .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .world-stage {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    height: 480px;
+    margin: 12px -30px 0;
+    order: 1;
+  }
+  .world-halo {
+    left: 10%;
+    width: 80%;
+  }
+  .passport-panel {
+    width: 100%;
+    margin-top: 26px;
+    order: 2;
+    max-width: 500px;
+    align-self: center;
+  }
+  .passport-summary {
+    gap: 30px;
+  }
+  .score-number {
+    font-size: 60px;
+  }
+  .passport-book {
+    height: 132px;
+    width: 100px;
+  }
+  .score-help {
+    font-size: 11px;
+  }
+  .passport-picker {
+    padding-top: 12px;
+  }
+  .access-panel {
+    width: 100%;
+    order: 3;
+    max-width: 500px;
+    align-self: center;
+    padding: 22px 4px 0;
+  }
+  .stats-grid {
+    gap: 16px 35px;
+  }
+  .stat span {
+    font-size: 13px;
+  }
+  .stat strong {
+    font-size: 17px;
+  }
+  .destination-card {
+    position: relative;
+    order: 4;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 8px;
+    max-width: 500px;
+    align-self: center;
+    padding: 22px;
+  }
+  .destination-eyebrow {
+    font-size: 10px;
+  }
+  .destination-title h2 {
+    font-size: 23px;
+  }
+  .destination-title div > span {
+    font-size: 12px;
+  }
+  .destination-card p {
+    font-size: 13px;
+  }
+  .destination-facts span {
+    font-size: 11px;
+  }
+  .destination-facts strong {
+    font-size: 13px;
+  }
+  .status-badge {
+    font-size: 12px;
+  }
+  .use-passport {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .snapshot-note {
+    font-size: 10px;
+  }
+  .bottom-dock {
+    position: fixed;
+    bottom: 15px;
+    width: calc(100% - 24px);
+    max-width: 610px;
+    overflow: auto;
+    justify-content: flex-start;
+    padding: 7px;
+    background: #f5f9f6dc;
+    box-shadow: 0 5px 30px #304d4d1c;
+  }
+  .legend-item {
+    font-size: 11px;
+    flex-shrink: 0;
+    padding: 11px;
+  }
+  .legend-item .dot {
+    width: 6px;
+    height: 6px;
+  }
+  .dock-divider {
+    flex-shrink: 0;
+  }
+  .globe-hint {
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    gap: 7px;
+  }
+  .view-switch {
+    top: 7px;
+    right: 26px;
+  }
+  .globe-controls {
+    right: 21px;
+    top: 37%;
+  }
+  .globe-controls button {
+    width: 29px;
+    height: 29px;
+  }
+  .view-switch button {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
+  #inline-list {
+    inset: 60px 35px 45px;
+  }
+  footer {
+    height: auto;
+    min-height: 80px;
+    justify-content: center;
+    gap: 10px;
+    flex-direction: column;
+    padding-bottom: 90px;
+  }
+  footer > span:last-child {
+    display: none;
+  }
+  .intro {
+    order: 0;
+  }
+  .stat:last-child {
+    width: calc(50% - 17px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Keep the glass controls readable above the map. */
+.globe-controls {
+  top: 24%;
+}
+.section-label {
+  font-size: 12px;
+}
+.passport-picker small,
+.score > span,
+.coverage {
+  font-size: 12px;
+}
+.score-help {
+  font-size: 11px;
+}
+.stat span {
+  font-size: 14px;
+}
+.all-destinations {
+  font-size: 14px;
+}
+.legend-item {
+  font-size: 13px;
+}
+.view-switch button {
+  font-size: 14px;
+}
+.destination-card {
+  width: 280px;
+}
+.destination-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+.destination-title div > span {
+  font-size: 12px;
+}
+.destination-card p {
+  font-size: 13px;
+}
+.destination-facts span {
+  font-size: 12px;
+}
+.destination-facts strong {
+  font-size: 12px;
+}
+.status-badge {
+  font-size: 12px;
+}
+.use-passport {
+  font-size: 12px;
+}
+.snapshot-note {
+  font-size: 10px;
+}
+.globe-hint {
+  font-size: 12px;
+}
+footer,
+footer button {
+  font-size: 12px;
+}
+.tiny-globe {
+  display: none;
+}
+.row-main small {
+  font-size: 12px;
+}
+.country-row .status-badge {
+  font-size: 12px;
+}
+.globe-controls {
+  z-index: 4;
+}
+.destination-card[hidden] {
+  display: none;
+}
+@media (max-width: 1150px) and (min-width: 801px) {
+  .destination-card {
+    width: 250px;
+  }
+  .legend-item {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .stat span {
+    font-size: 12px;
+  }
+  .all-destinations {
+    font-size: 13px;
+  }
+  .globe-hint {
+    font-size: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .destination-card {
+    width: 100%;
+  }
+  .globe-controls {
+    top: 27%;
+  }
+  .legend-item {
+    font-size: 12px;
+  }
+  .globe-hint {
+    font-size: 10px;
+  }
+  .stat span {
+    font-size: 14px;
+  }
+  .all-destinations {
+    font-size: 14px;
+  }
+  .score-help {
+    font-size: 12px;
+  }
+}
+/* Responsive exploration workspace */
+html {
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+.topbar {
+  height: 88px;
+}
+main {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 24px 36px;
+  height: auto;
+  max-height: none;
+  min-height: calc(100svh - 140px);
+  overflow: visible;
+  padding: 30px 4% 22px;
+}
+.sidebar {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+.intro h1 {
+  font-size: 43px;
+  letter-spacing: -1.7px;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  margin-top: 16px;
+}
+.intro p {
+  font-size: 15px;
+}
+.intro .eyebrow {
+  font-size: 11px;
+}
+.passport-panel,
+.access-panel {
+  width: 100%;
+  max-width: none;
+}
+.passport-panel {
+  margin-top: 26px;
+}
+.stats-grid {
+  gap: 16px 24px;
+}
+.stat {
+  min-height: 32px;
+}
+.stat span {
+  font-size: 14px;
+}
+.stat:last-child {
+  width: calc(50% - 12px);
+}
+.all-destinations {
+  min-height: 44px;
+}
+.map-workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.world-stage {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  height: 600px;
+  min-height: 0;
+  margin: 0;
+  isolation: isolate;
+  contain: layout;
+}
+.world-halo {
+  left: 8%;
+  top: 8%;
+  width: 84%;
+  height: 86%;
+}
+#world {
+  display: block;
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: none;
+  outline-offset: -4px;
+}
+#world[hidden] {
+  display: none;
+}
+.view-switch {
+  top: 0;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 5;
+  gap: 3px;
+}
+.view-switch button {
+  padding: 10px 18px;
+  min-height: 44px;
+  font-size: 14px;
+  color: #657d80;
+}
+.view-switch button.active {
+  color: #315f56;
+}
+.view-switch svg {
+  width: 17px;
+  height: 17px;
+}
+.globe-controls {
+  top: 80px;
+  right: 4px;
+  z-index: 4;
+}
+.globe-controls button {
+  width: 40px;
+  height: 40px;
+}
+.globe-controls[hidden],
+.globe-hint[hidden],
+.world-halo[hidden] {
+  display: none;
+}
+.globe-hint {
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.6;
+}
+.destination-card {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  padding: 20px;
+  border-radius: 21px;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.9fr) minmax(150px, 1.2fr);
+  gap: 0 24px;
+  z-index: 1;
+  min-width: 0;
+}
+.destination-eyebrow {
+  grid-column: 1/-1;
+  font-size: 11px;
+}
+.destination-eyebrow button {
+  min-width: 30px;
+  min-height: 30px;
+  justify-content: flex-end;
+  align-items: center;
+  margin: -6px;
+}
+.destination-title {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 10px 0;
+}
+.destination-title h2 {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.destination-title div > span {
+  font-size: 12px;
+}
+.destination-title > svg {
+  display: none;
+}
+.destination-card .status-badge {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  margin: 0;
+  font-size: 13px;
+}
+.destination-card p {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  font-size: 13px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.destination-facts {
+  grid-column: 1/-1;
+  margin-top: 16px;
+  gap: 25px;
+  justify-content: space-between;
+}
+.destination-facts > div {
+  flex: 1;
+  min-width: 0;
+}
+.destination-facts span {
+  font-size: 12px;
+}
+.destination-facts strong {
+  font-size: 14px;
+}
+.use-passport {
+  grid-column: 1/-1;
+  min-height: 44px;
+  font-size: 14px;
+}
+.snapshot-note {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.bottom-dock {
+  position: relative;
+  grid-column: 1/-1;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  justify-self: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px;
+  border-radius: 28px;
+}
+.legend-item {
+  font-size: 14px;
+  min-height: 42px;
+  padding: 9px 13px;
+}
+.legend-item.active {
+  background: #fff;
+}
+.dock-divider {
+  margin: 0 3px;
+}
+.destination-card[hidden] {
+  display: none;
+}
+#inline-list {
+  position: absolute;
+  inset: 66px 0 0;
+  padding: 0 6px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+#inline-list[hidden] {
+  display: none;
+}
+.inline-list-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 15px;
+  padding: 0 4px;
+}
+.inline-list-top h2 {
+  margin: 0;
+  font-size: 25px;
+}
+.inline-list-top p {
+  font-size: 12px;
+  color: #748e8c;
+  margin: 7px 0 0;
+}
+#inline-search {
+  width: 230px;
+  max-width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  background: #ffffffa8;
+}
+#inline-results {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 5px 10px;
+  border-top: 1px solid #c6d8d6;
+}
+.country-row {
+  min-height: 70px;
+  padding: 13px 10px;
+}
+.country-row.selected {
+  background: #ffffffb0;
+}
+.row-main {
+  min-width: 0;
+}
+.row-main strong {
+  font-size: 15px;
+}
+.row-main small {
+  font-size: 12px;
+}
+.country-row .status-badge {
+  font-size: 12px;
+  max-width: 130px;
+  text-align: center;
+  white-space: normal;
+  flex-shrink: 0;
+}
+main[data-view='list'] .world-stage {
+  background: #ffffff45;
+  border: 1px solid #ffffffc9;
+  border-radius: 23px;
+  padding: 18px;
+}
+main[data-view='list'] .view-switch {
+  top: 10px;
+}
+main[data-view='list'] #inline-list {
+  inset: 80px 15px 14px;
+}
+main[data-view='atlas'] .world-stage {
+  background: #e7f0ef66;
+  border: 1px solid #ffffffb3;
+  border-radius: 23px;
+}
+main[data-view='atlas'] .view-switch {
+  top: 10px;
+}
+#tooltip {
+  font-size: 14px;
+  padding: 10px 14px;
+  max-width: 190px;
+}
+#tooltip small {
+  font-size: 12px;
+}
+.glass {
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+.is-interacting #tooltip {
+  display: none !important;
+}
+.score-help {
+  min-height: 30px;
+  font-size: 12px;
+  margin-top: 8px;
+  white-space: normal;
+  text-align: left;
+}
+.score-help svg {
+  flex-shrink: 0;
+}
+.section-label {
+  font-size: 12px;
+}
+.coverage {
+  font-size: 12px;
+}
+.passport-summary {
+  gap: 24px;
+}
+.score > span {
+  font-size: 13px;
+}
+.explanation {
+  font-size: 16px;
+}
+.modal-input {
+  font-size: 16px;
+}
+.modal-header .eyebrow {
+  font-size: 12px;
+}
+.icon-button {
+  width: 44px;
+  height: 44px;
+}
+.modal-header h2 {
+  font-size: 25px;
+}
+dialog {
+  max-height: 85svh;
+  overscroll-behavior: contain;
+}
+.country-results {
+  max-height: 50svh;
+}
+footer {
+  height: auto;
+  min-height: 52px;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 4%;
+  font-size: 12px;
+}
+footer button {
+  font-size: 12px;
+  min-height: 35px;
+}
+@media (min-width: 1550px) {
+  main {
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 28px 50px;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding-top: 40px;
+  }
+  .world-stage {
+    height: 650px;
+  }
+  .intro h1 {
+    font-size: 49px;
+    width: 550px;
+  }
+  .destination-card {
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+  .destination-facts {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    border: 0;
+    margin: 0;
+    padding-top: 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .use-passport {
+    grid-column: 1/3;
+  }
+  .snapshot-note {
+    grid-column: 3;
+    grid-row: 4;
+    align-self: center;
+  }
+  .destination-title h2 {
+    font-size: 24px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  main {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    padding: 25px 3%;
+  }
+  .intro h1 {
+    font-size: 36px;
+    width: 420px;
+  }
+  .passport-panel {
+    padding: 18px;
+  }
+  .passport-summary {
+    gap: 15px;
+  }
+  .passport-book {
+    width: 83px;
+    height: 125px;
+  }
+  .passport-emblem {
+    margin: 10px 0;
+  }
+  .score-number {
+    font-size: 51px;
+  }
+  .score-help {
+    font-size: 11px;
+  }
+  .stat span {
+    font-size: 12px;
+  }
+  .stats-grid {
+    gap: 12px 20px;
+  }
+  .world-stage {
+    height: 560px;
+  }
+  .destination-card {
+    padding: 18px;
+    grid-template-columns: 1fr;
+  }
+  .destination-title {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .destination-card p {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .destination-card .status-badge {
+    grid-row: auto;
+  }
+  .destination-facts {
+    grid-column: 1;
+  }
+  .view-switch button {
+    padding: 10px 13px;
+  }
+  .nav-item {
+    padding: 10px 14px;
+  }
+  .search-button span {
+    display: none;
+  }
+  .globe-hint {
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    background-image: radial-gradient(ellipse at 80% 30%, #dcebed 0, transparent 65%);
+  }
+  .topbar {
+    height: 72px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 30px;
+  }
+  .search-button {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .search-button span,
+  .search-button kbd {
+    display: none;
+  }
+  .nav {
+    display: none;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 16px 24px;
+    min-height: 0;
+    overflow: visible;
+  }
+  .sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .intro {
+    order: 0;
+  }
+  .intro .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+  .intro h1 {
+    font-size: clamp(28px, 7.8vw, 42px);
+    width: auto;
+    max-width: 100%;
+    letter-spacing: -1px;
+    line-height: 1.18;
+    margin: 12px 0 10px;
+  }
+  .intro h1 em {
+    letter-spacing: -1.1px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .passport-panel {
+    order: 1;
+    margin: 0;
+    border-radius: 20px;
+    padding: 16px 18px;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 0 12px;
+    align-items: center;
+  }
+  .section-label {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+  .passport-picker {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 10px 0;
+    min-height: 64px;
+    gap: 10px;
+  }
+  .passport-picker strong {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+  .passport-picker small {
+    font-size: 12px;
+  }
+  .passport-picker .flag {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .passport-picker > svg {
+    width: 17px;
+    flex-shrink: 0;
+  }
+  .passport-summary {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: block;
+    text-align: right;
+  }
+  .passport-book {
+    display: none;
+  }
+  .score-number {
+    font-size: 44px;
+    letter-spacing: -2px;
+  }
+  .score > span {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+  .score-help {
+    font-size: 11px;
+    margin-top: 5px;
+    justify-content: flex-end;
+    min-height: 26px;
+    line-height: 1.4;
+  }
+  .score-help svg {
+    width: 12px;
+  }
+  .mobility-track {
+    grid-column: 1/-1;
+    margin-top: 10px;
+  }
+  .coverage {
+    grid-column: 1/-1;
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .access-panel {
+    order: 2;
+    padding: 0;
+    max-width: none;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 20px;
+  }
+  .stat {
+    min-height: 35px;
+    padding: 4px 3px;
+  }
+  .stat span {
+    font-size: 13px;
+  }
+  .stat strong {
+    font-size: 16px;
+  }
+  .stat:last-child {
+    width: 100%;
+    grid-column: auto;
+  }
+  .all-destinations {
+    margin-top: 7px;
+    font-size: 13px;
+    padding: 10px 3px;
+    min-height: 40px;
+  }
+  .map-workspace {
+    gap: 15px;
+    width: 100%;
+  }
+  .world-stage {
+    order: 0;
+    height: 430px;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 21px;
+  }
+  .world-halo {
+    inset: 10% 0;
+    width: 100%;
+    height: 80%;
+  }
+  .view-switch {
+    top: 5px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 28px;
+  }
+  .view-switch button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 9px 16px;
+    gap: 6px;
+  }
+  .view-switch svg {
+    width: 16px;
+    height: 16px;
+  }
+  .globe-controls {
+    top: 76px;
+    right: 0;
+    padding: 4px;
+    border-radius: 24px;
+  }
+  .globe-controls button {
+    width: 40px;
+    height: 40px;
+  }
+  .globe-controls span {
+    margin: 2px 4px;
+  }
+  .globe-hint {
+    bottom: 3px;
+    font-size: 11px;
+    left: 50%;
+    gap: 5px;
+    max-width: 100%;
+    white-space: normal;
+    width: 100%;
+    padding: 0 3px;
+    flex-wrap: wrap;
+  }
+  .destination-card {
+    order: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 18px;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .destination-eyebrow {
+    font-size: 11px;
+    grid-column: 1;
+  }
+  .destination-title {
+    grid-column: 1;
+    grid-row: auto;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .destination-title h2 {
+    font-size: 24px;
+  }
+  .destination-title div > span {
+    font-size: 13px;
+  }
+  .destination-card .status-badge {
+    grid-column: 1;
+    grid-row: auto;
+    font-size: 14px;
+    margin-top: 3px;
+  }
+  .destination-card p {
+    grid-column: 1;
+    grid-row: auto;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 13px 0;
+  }
+  .destination-facts {
+    grid-column: 1;
+    margin-top: 0;
+    padding-top: 14px;
+    gap: 15px;
+  }
+  .destination-facts span {
+    font-size: 12px;
+  }
+  .destination-facts strong {
+    font-size: 14px;
+  }
+  .use-passport {
+    grid-column: 1;
+    font-size: 14px;
+    min-height: 46px;
+    padding: 11px 12px;
+  }
+  .snapshot-note {
+    grid-column: 1;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  .bottom-dock {
+    order: 2;
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 7px;
+    gap: 2px;
+    justify-content: flex-start;
+    overflow: visible;
+    box-shadow: 0 4px 20px #304d4d08;
+  }
+  .legend-item {
+    font-size: 12px;
+    min-height: 40px;
+    flex: 1 0 29%;
+    justify-content: center;
+    padding: 8px 7px;
+    white-space: nowrap;
+  }
+  .legend-item:first-child {
+    flex-basis: 29%;
+  }
+  .dock-divider {
+    display: none;
+  }
+  .legend-item .dot {
+    width: 7px;
+    height: 7px;
+  }
+  .glass {
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  }
+  main[data-view='atlas'] .world-stage {
+    height: 360px;
+  }
+  main[data-view='list'] .world-stage {
+    height: 530px;
+    max-height: 75svh;
+    min-height: 420px;
+    padding: 14px;
+  }
+  main[data-view='list'] #inline-list {
+    inset: 75px 10px 12px;
+  }
+  #inline-list {
+    inset: 72px 0 0;
+    padding: 0 5px;
+  }
+  .inline-list-top {
+    gap: 12px;
+  }
+  .inline-list-top h2 {
+    font-size: 23px;
+  }
+  .inline-list-top p {
+    font-size: 12px;
+  }
+  #inline-search {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  #inline-results {
+    padding: 0 0 10px;
+  }
+  .country-row {
+    padding: 12px 5px;
+    gap: 9px;
+    min-height: 72px;
+  }
+  .row-flag {
+    font-size: 25px;
+  }
+  .row-main strong {
+    font-size: 14px;
+  }
+  .row-main small {
+    font-size: 12px;
+  }
+  .country-row .status-badge {
+    font-size: 11px;
+    padding: 5px 7px;
+    max-width: 109px;
+  }
+  .row-score {
+    font-size: 20px;
+  }
+  .row-rank {
+    width: 19px;
+    font-size: 12px;
+  }
+  dialog {
+    width: calc(100% - 24px);
+    padding: 20px 16px;
+    max-height: 85svh;
+    border-radius: 22px;
+  }
+  .modal-header {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .modal-header h2 {
+    font-size: 23px;
+  }
+  .modal-header .eyebrow {
+    font-size: 11px;
+  }
+  .modal-input {
+    font-size: 16px;
+  }
+  .country-results {
+    max-height: 50svh;
+  }
+  .explanation {
+    font-size: 15px;
+  }
+  .modal-note {
+    font-size: 12px;
+  }
+  footer {
+    height: auto;
+    min-height: 80px;
+    padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+  }
+  footer > span:last-child {
+    display: none;
+  }
+  footer button {
+    font-size: 12px;
+  }
+  #tooltip {
+    display: none !important;
+  }
+}
+@media (max-width: 360px) {
+  .passport-panel {
+    grid-template-columns: minmax(0, 1fr) 94px;
+    padding: 15px 13px;
+    gap: 0 9px;
+  }
+  .passport-picker strong {
+    font-size: 18px;
+  }
+  .score-number {
+    font-size: 39px;
+  }
+  .score > span {
+    font-size: 11px;
+  }
+  .score-help {
+    font-size: 10px;
+  }
+  .stat span {
+    font-size: 12px;
+  }
+  .stats-grid {
+    column-gap: 12px;
+  }
+  .view-switch button {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .world-stage {
+    height: 390px;
+  }
+  .globe-hint {
+    font-size: 10px;
+  }
+  .legend-item {
+    font-size: 11px;
+  }
+  .intro h1 {
+    font-size: 28px;
+  }
+  .country-row .status-badge {
+    max-width: 93px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+.map-workspace > .bottom-dock {
+  order: 0;
+  flex: 0 0 auto;
+  align-self: center;
+  grid-column: auto;
+  width: auto;
+}
+.map-workspace > .destination-card {
+  order: 0;
+}
+@media (max-width: 800px) {
+  .sidebar {
+    display: contents;
+  }
+  .intro {
+    order: 0;
+  }
+  .passport-panel {
+    order: 1;
+    align-self: stretch;
+  }
+  .map-workspace {
+    order: 2;
+  }
+  .access-panel {
+    order: 3;
+    align-self: stretch;
+  }
+  .map-workspace > .bottom-dock {
+    order: 0;
+    width: 100%;
+    align-self: stretch;
+  }
+  .map-workspace > .destination-card {
+    order: 0;
+  }
+  .passport-panel {
+    grid-template-rows: auto auto auto auto;
+  }
+  .score-help {
+    min-height: 22px;
+    font-size: 10px;
+  }
+  .access-panel {
+    padding: 16px;
+    border-radius: 20px;
+    border: 1px solid #ffffffc9;
+    background: #ffffff50;
+  }
+  main[data-view='atlas'] .globe-controls {
+    top: auto;
+    bottom: 42px;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: row;
+  }
+  main[data-view='atlas'] .globe-controls span {
+    width: 1px;
+    height: 22px;
+    align-self: center;
+    margin: 0 4px;
+  }
+  .map-workspace > .bottom-dock .legend-item {
+    font-size: 12px;
+  }
+}
