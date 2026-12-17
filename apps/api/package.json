@@ -1,0 +1,27 @@
+{
+  "name": "atlas-private-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server.ts",
+    "activate-archive": "node cli.ts activate-archive",
+    "migrate": "node cli.ts migrate",
+    "seed-archive": "node cli.ts seed-archive",
+    "test": "node --test archive.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.52",
+    "csv-parse": "^6",
+    "fastify": "^5.12.10",
+    "pg": "^8"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "typescript": "^5.9"
+  }
+}
