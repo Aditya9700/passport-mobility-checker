@@ -1,0 +1,49 @@
+name: Atlas checks
+
+on:
+  push:
+    branches: [main, codex/private-archive]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the static site and API types
+        run: |
+          npm ci
+          npm ci --prefix apps/api
+          npm run check
+          npm run build
+          npm run check --prefix apps/api
+      - name: Start the private stack
+        run: |
+          for role in DB WRITER READER; do
+            echo "ATLAS_${role}_PASSWORD=$(openssl rand -hex 32)" >> .env
+          done
+          docker compose up --build --wait --wait-timeout 180
+      - name: Compare PostgreSQL and API results with the frontend archive
+        run: |
+          docker compose run --rm --no-deps \
+            -e ATLAS_PRIVATE_DATABASE_URL=postgresql://postgres@db/atlas \
+            -v "$PWD/apps/web:/app/apps/web:ro" \
+            -v "$PWD/apps/api/archive.test.ts:/app/apps/api/archive.test.ts:ro" \
+            migrate node --test archive.test.ts
+      - name: Test the browser through Nginx
+        env:
+          ATLAS_TEST_PORT: '8080'
+        run: npm run test:browser
+      - name: Show service status on failure
+        if: failure()
+        run: docker compose ps -a
