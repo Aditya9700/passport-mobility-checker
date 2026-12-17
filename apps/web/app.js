@@ -33,7 +33,7 @@ const categories = {
   unknown: {
     label: 'No data',
     color: '#c3cfcf',
-    copy: 'This destination is not covered by the bundled dataset.',
+    copy: 'This destination is not covered by the available data.',
   },
   restricted: {
     label: 'No admission',
@@ -61,6 +61,8 @@ const flag = (code) =>
   code ? [...code].map((c) => String.fromCodePoint(127397 + c.charCodeAt())).join('') : '🌐';
 const meta = (name) => countryIndex.get(name);
 function access(name, from = passport) {
+  if (apiMode && name !== from)
+    return currentRow?.destinations[meta(name)?.code]?.status ?? 'unknown';
   if (name === from) return 'home';
   const v = matrix[from]?.[name];
   if (!v) return 'unknown';
@@ -87,10 +89,137 @@ function score(from = passport) {
   const c = counts(from);
   return c.free + c.arrival + c.eta;
 }
-function updatePassport(name) {
+let manifest, currentRow, selection, details, rankingRequest;
+const byCode = new Map();
+function notice(element, message, retry) {
+  element.textContent = message;
+  element.hidden = !message;
+  if (retry) {
+    const button = document.createElement('button');
+    button.textContent = 'Retry';
+    button.onclick = () => retry();
+    element.append(' ', button);
+  }
+}
+
+async function selectPassport(name, rotate = true, refresh = false) {
+  selection?.abort();
+  const controller = new AbortController();
+  selection = controller;
+  const { signal } = controller;
+  const status = $('#policy-status');
+  if (apiMode) {
+    notice(status, 'Loading ' + name + '…');
+    try {
+      const next = (!refresh && manifest) || (await readPolicy('manifest', null, signal));
+      const codes = new Set(next.countryCodes);
+      if (
+        !next.release ||
+        codes.size !== countries.length ||
+        countries.some((c) => !codes.has(c.code))
+      )
+        throw new Error('Country list mismatch');
+      const code = meta(name).code;
+      const row = await readPolicy('passports/' + code, next.release, signal);
+      if (signal.aborted) return;
+      if (
+        row.origin !== code ||
+        countries.some(
+          (c) => c.code !== code && !Object.hasOwn(categories, row.destinations[c.code]?.status),
+        )
+      )
+        throw new Error('Invalid passport result');
+      manifest = next;
+      currentRow = row;
+    } catch (error) {
+      if (signal.aborted) return;
+      if (error.status === 410 && !refresh) return selectPassport(name, rotate, true);
+      notice(status, 'Couldn’t load ' + name + '.', () => selectPassport(name, rotate, true));
+      return;
+    }
+    notice(status, '');
+    const label =
+      manifest.mode === 'archive'
+        ? 'Archive · ' + manifest.asOf
+        : 'Verified routes · ' + currentRow.known + '/' + currentRow.total;
+    $('#passport-open small').textContent = label;
+    $('#data-info').lastChild.textContent = ' ' + label;
+    $('.snapshot-note').textContent = label + ' · Verify before travel';
+    if ($('#modal').open && modalMode === 'rankings') loadRankings(refresh);
+  }
+  updatePassport(name, refresh);
+  if (rotate) {
+    const c = meta(name);
+    animateRotation([-c.latlng[1], -c.latlng[0] + 8, 0]);
+  }
+}
+
+async function loadDetail(refreshed = false) {
+  details?.abort();
+  if (!currentRow || destination === passport) return;
+  const controller = new AbortController();
+  details = controller;
+  const fee = $('#destination-fee');
+  const path = 'passports/' + currentRow.origin + '/destinations/' + meta(destination).code;
+  try {
+    const data = await readPolicy(path, manifest.release, controller.signal);
+    if (controller.signal.aborted) return;
+    fee.textContent = data.fee ? data.fee.amount + ' ' + data.fee.currency : 'Not available';
+    if (data.conditions) $('#destination-copy').textContent = data.conditions;
+    if (data.sourceUrl && new URL(data.sourceUrl).protocol === 'https:') {
+      const link = document.createElement('a');
+      link.href = data.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Source';
+      $('#destination-copy').append(' ', link);
+    }
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    if (error.status === 410 && $('#policy-status').hidden && !refreshed)
+      selectPassport(passport, false, true);
+    else notice(fee, 'Unavailable', loadDetail);
+  }
+}
+
+async function loadRankings(refreshed = false) {
+  rankingRequest?.abort();
+  const controller = new AbortController();
+  rankingRequest = controller;
+  const body = $('#modal-body');
+  if (apiMode) {
+    notice(body, 'Loading rankings…');
+    try {
+      if (!manifest) throw new Error();
+      const data = await readPolicy('rankings', manifest.release, controller.signal);
+      if (controller.signal.aborted) return;
+      if (!data.available) return notice(body, 'Rankings require complete coverage.');
+      rankings = data.items
+        .map(({ code, score, rank }) => {
+          if (!byCode.has(code) || !Number.isInteger(score) || !Number.isInteger(rank))
+            throw new Error();
+          return { ...byCode.get(code), score, rank };
+        })
+        .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      if (error.status === 410 && !refreshed && $('#policy-status').hidden) {
+        await selectPassport(passport, false, true);
+        if (controller.signal.aborted) return;
+      }
+      return notice(body, 'Rankings unavailable.', loadRankings);
+    }
+  }
+  renderRankings();
+  if (apiMode)
+    body.querySelector('.modal-note').textContent =
+      'Archive · ' + manifest.asOf + ' · Ties share the same rank.';
+}
+
+function updatePassport(name, refreshed = false) {
   passport = name;
   const c = meta(name),
-    numbers = counts();
+    numbers = apiMode ? (currentRow?.counts ?? {}) : counts();
   $('#passport-name').textContent = name;
   $('#passport-flag').textContent = flag(c.code);
   $('#book-name').textContent = name === 'India' ? 'REPUBLIC OF INDIA' : name.toUpperCase();
@@ -102,14 +231,16 @@ function updatePassport(name) {
   ].includes(name)
     ? 'linear-gradient(105deg,#482334,#6c3347 10%,#512639 95%)'
     : '';
-  const total = score();
-  $('#score-number').textContent = total;
-  $('#coverage-value').textContent = Math.round((total / (countries.length - 1)) * 100) + '%';
+  const total = apiMode ? currentRow?.score : score();
+  $('#score-number').textContent = total ?? '—';
+  $('#coverage-value').textContent =
+    total == null ? '—' : Math.round((total / (countries.length - 1)) * 100) + '%';
   $('#mobility-track').innerHTML = Object.entries(numbers)
+    .filter(([, n]) => n > 0)
     .map(([k, n]) => `<span style="flex:${n};background:${categories[k].color}"></span>`)
     .join('');
   $('#stats-grid').innerHTML = Object.keys(categories)
-    .filter((k) => k in numbers && k !== 'restricted')
+    .filter((k) => k in numbers && k !== 'restricted' && (k !== 'unknown' || numbers[k]))
     .map(
       (k) =>
         `<button class="stat" data-stat="${k}"><i class="dot ${k}"></i><span>${categories[k].label}</span><strong>${numbers[k]}</strong></button>`,
@@ -120,8 +251,9 @@ function updatePassport(name) {
     .forEach((el) => (el.onclick = () => setFilter(el.dataset.stat)));
   if (destination === passport)
     destination =
-      countries.find((c) => c.name !== passport && access(c.name) === 'free')?.name || 'Thailand';
-  updateDestination();
+      countries.find((c) => c.name !== passport && access(c.name) === 'free')?.name ||
+      countries.find((c) => c.name !== passport).name;
+  updateDestination(refreshed);
   colorCountries();
   if (view === 'list') renderInline();
   (() => {
@@ -133,12 +265,12 @@ function updatePassport(name) {
 function colorCountries() {
   scheduleRender();
 }
-function updateDestination() {
+function updateDestination(refreshed = false) {
   const c = meta(destination);
   if (!c) return;
   const type = access(destination),
     config = categories[type],
-    raw = matrix[passport]?.[destination];
+    raw = apiMode ? currentRow?.destinations[c.code]?.stayDays : matrix[passport]?.[destination];
   $('#destination-card').hidden = false;
   $('#destination-name').textContent = destination;
   $('#destination-flag').textContent = flag(c.code);
@@ -148,7 +280,8 @@ function updateDestination() {
   $('#destination-copy').textContent = config.copy;
   $('#destination-stay').textContent =
     +raw > 0 ? raw + ' days' : type === 'home' ? 'Home country' : 'Check current policy';
-  $('#destination-fee').textContent = 'Not in dataset';
+  $('#destination-fee').textContent = apiMode ? 'Not available' : 'Not in dataset';
+  if (apiMode) loadDetail(refreshed);
   $('#use-passport').disabled = passport === destination;
   colorCountries();
   scheduleRender();
@@ -582,9 +715,7 @@ function bindRows(container) {
       (el.onclick = () => {
         const name = el.dataset.country;
         if (el.dataset.mode === 'passport') {
-          updatePassport(name);
-          const c = meta(name);
-          animateRotation([-c.latlng[1], -c.latlng[0] + 8, 0]);
+          selectPassport(name);
         } else selectDestination(name);
         if ($('#modal').open) $('#modal').close();
       }),
@@ -637,7 +768,13 @@ function setView(next) {
   if (next === 'list') renderInline();
   else resize();
 }
+function renderRankings() {
+  $('#modal-body').innerHTML =
+    `<p class="modal-note">Prototype rankings calculated from the January 2025 dataset. These are not current Henley or Passport Index rankings. Ties share the same rank.</p><div class="country-results">${rankings.map((c) => `<button class="country-row" data-country="${c.name}" data-mode="passport"><span class="row-rank">${c.rank}</span><span class="row-flag">${flag(c.code)}</span><span class="row-main"><strong>${c.name}</strong><small>Accessible destinations</small></span><span class="row-score">${c.score}</span></button>`).join('')}</div>`;
+  bindRows($('#modal-body'));
+}
 function openModal(mode) {
+  rankingRequest?.abort();
   modalMode = mode;
   $('#modal-eyebrow').textContent = mode === 'rankings' ? 'A WORLD OF ACCESS' : 'EXPLORE ATLAS';
   $('#modal-title').textContent = {
@@ -653,9 +790,7 @@ function openModal(mode) {
     renderResults();
     $('#country-search').oninput = (e) => renderResults(e.target.value);
   } else if (mode === 'rankings') {
-    $('#modal-body').innerHTML =
-      `<p class="modal-note">Prototype rankings calculated from the January 2025 dataset. These are not current Henley or Passport Index rankings. Ties share the same rank.</p><div class="country-results">${rankings.map((c) => `<button class="country-row" data-country="${c.name}" data-mode="passport"><span class="row-rank">${c.rank}</span><span class="row-flag">${flag(c.code)}</span><span class="row-main"><strong>${c.name}</strong><small>Accessible destinations</small></span><span class="row-score">${c.score}</span></button>`).join('')}</div>`;
-    bindRows($('#modal-body'));
+    loadRankings();
   } else if (mode === 'score') {
     $('#modal-body').innerHTML =
       `<div class="explanation"><p>Your <strong>access score</strong> adds visa-free, visa-on-arrival and eTA destinations. e-Visas are shown separately, because they require a visa application before departure.</p>${Object.entries(
@@ -668,10 +803,10 @@ function openModal(mode) {
         )
         .join(
           '',
-        )}<p class="modal-note">The percentage uses the 198 other destinations in this dataset. Home country is excluded. Henley and Passport Index have different destination coverage and scoring rules, so their published scores may differ.</p></div>`;
+        )}<p class="modal-note">The percentage uses the ${countries.length - 1} other destinations in this dataset. Home country is excluded. Henley and Passport Index have different destination coverage and scoring rules, so their published scores may differ.</p></div>`;
   } else {
     $('#modal-body').innerHTML =
-      `<div class="explanation"><p>Atlas is a space to explore how a passport connects you to the world. Turn the globe, follow your curiosity, and find a new possibility.</p><p><strong>A frontend prototype.</strong> This version uses an archived January 12, 2025 snapshot covering 199 passports. It has no live visa feed. Fees, processing times and individual eligibility conditions are not included.</p><p>Entry conditions can depend on trip purpose, residence, existing visas and passport validity. Confirm with the destination’s embassy before travel.</p><p><strong>Our references</strong><br><a href="https://www.henleyglobal.com/passport-index/methodology" target="_blank" rel="noopener">Henley Passport Index methodology</a><br><a href="https://www.passportindex.org/faq/" target="_blank" rel="noopener">Passport Index visa categories</a><br><a href="https://github.com/ilyankou/passport-index-dataset" target="_blank" rel="noopener">Ilya Ilyankou’s open passport dataset (MIT)</a><br><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">World Atlas / Natural Earth map geometry</a></p><p class="modal-note">Atlas is independent of Henley, Arton Capital and Apple.</p></div>`;
+      `<div class="explanation"><p>Atlas is a space to explore how a passport connects you to the world. Turn the globe, follow your curiosity, and find a new possibility.</p><p><strong>Historical data.</strong> This version covers ${countries.length} passports. It has no live visa feed. Fees, processing times and individual eligibility conditions are not included.</p><p>Entry conditions can depend on trip purpose, residence, existing visas and passport validity. Confirm with the destination’s embassy before travel.</p><p><strong>Our references</strong><br><a href="https://www.henleyglobal.com/passport-index/methodology" target="_blank" rel="noopener">Henley Passport Index methodology</a><br><a href="https://www.passportindex.org/faq/" target="_blank" rel="noopener">Passport Index visa categories</a><br><a href="https://github.com/ilyankou/passport-index-dataset" target="_blank" rel="noopener">Ilya Ilyankou’s open passport dataset (MIT)</a><br><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">World Atlas / Natural Earth map geometry</a></p><p class="modal-note">Atlas is independent of Henley, Arton Capital and Apple.</p></div>`;
   }
   $('#modal').showModal();
   if (['passport', 'destination'].includes(mode))
@@ -703,9 +838,7 @@ $('#atlas-view').onclick = () => setView('atlas');
 $('#list-view').onclick = () => setView('list');
 $('#inline-search').oninput = renderInline;
 $('#use-passport').onclick = () => {
-  updatePassport(destination);
-  const c = meta(passport);
-  animateRotation([-c.latlng[1], -c.latlng[0] + 8, 0]);
+  selectPassport(destination);
 };
 $('#close-destination').onclick = () => ($('#destination-card').hidden = true);
 document
@@ -738,12 +871,13 @@ async function init() {
     const [world, lowWorld, data, metadata, boundaryOverrides] = await Promise.all([
       d3.json('assets/world.json'),
       d3.json('assets/world-low.json'),
-      d3.csv('assets/matrix.csv'),
+      apiMode ? [] : d3.csv('assets/matrix.csv'),
       d3.json('assets/metadata.json'),
       d3.json('assets/india-boundary.json'),
     ]);
     countries = metadata.sort((a, b) => a.name.localeCompare(b.name));
     countryIndex = new Map(countries.map((c) => [c.name, c]));
+    countries.forEach((c) => byCode.set(c.code, c));
     data.forEach((r) => {
       matrix[r.Passport] = r;
     });
@@ -761,25 +895,32 @@ async function init() {
     features = prepare(world, boundaryOverrides.high);
     lowFeatures = prepare(lowWorld, boundaryOverrides.low);
     setupGestures();
-    rankings = countries
-      .map((c) => ({ ...c, score: score(c.name) }))
-      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-    let rank = 0,
-      lastScore = -1;
-    rankings.forEach((c) => {
-      if (c.score !== lastScore) {
-        rank++;
-        lastScore = c.score;
-      }
-      c.rank = rank;
-    });
+    if (!apiMode) {
+      rankings = countries
+        .map((c) => ({ ...c, score: score(c.name) }))
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+      let rank = 0,
+        lastScore = -1;
+      rankings.forEach((c) => {
+        if (c.score !== lastScore) {
+          rank++;
+          lastScore = c.score;
+        }
+        c.rank = rank;
+      });
+    }
     let saved;
     try {
       saved = localStorage.getItem('atlas-passport');
     } catch {}
-    if (meta(saved)) passport = saved;
+    const initial = meta(saved) ? saved : (byCode.get(saved)?.name ?? 'India');
     resize();
-    updatePassport(passport);
+    if (apiMode) {
+      updatePassport(initial);
+      $('#passport-open small').textContent = 'Policy unavailable';
+      $('#data-info').lastChild.textContent = ' Data information';
+    }
+    selectPassport(initial, false);
     setView('globe');
     $('#loading').style.opacity = 0;
     setTimeout(() => $('#loading').remove(), 350);

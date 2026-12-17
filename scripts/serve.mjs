@@ -4,9 +4,10 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const production = process.argv.includes('--production');
+const api = process.argv.includes('--api');
 const root = fileURLToPath(new URL(production ? '../dist/' : '../apps/web/', import.meta.url));
 const port = Number(process.env.PORT || 3000);
-const host = process.env.HOST || '127.0.0.1';
+const host = api ? '127.0.0.1' : process.env.HOST || '127.0.0.1';
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -24,6 +25,27 @@ createServer(async (req, res) => {
   }
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (api && pathname.startsWith('/api/v1/')) {
+      try {
+        const target = new URL(req.url, 'http://127.0.0.1:3001');
+        if (target.origin !== 'http://127.0.0.1:3001') return res.writeHead(400).end();
+        const upstream = await fetch(target, {
+          redirect: 'error',
+          signal: AbortSignal.timeout(8000),
+          headers: req.headers['if-none-match']
+            ? { 'If-None-Match': req.headers['if-none-match'] }
+            : {},
+        });
+        const body = await upstream.text();
+        for (const key of ['content-type', 'cache-control', 'etag']) {
+          if (upstream.headers.has(key)) res.setHeader(key, upstream.headers.get(key));
+        }
+        res.writeHead(upstream.status).end(body);
+      } catch {
+        res.writeHead(503, { 'Cache-Control': 'no-store' }).end();
+      }
+      return;
+    }
     const file = resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
     if (!file.startsWith(resolve(root) + sep)) {
       res.writeHead(403).end('Forbidden');
@@ -31,7 +53,9 @@ createServer(async (req, res) => {
     }
     const info = await stat(file);
     if (!info.isFile()) throw new Error('Not a file');
-    const body = await readFile(file);
+    let body = await readFile(file);
+    if (api && file.endsWith('index.html'))
+      body = Buffer.from(body.toString().replace('<html lang="en">', '<html lang="en" data-api>'));
     res.writeHead(200, {
       'Content-Type': mime[extname(file)] || 'application/octet-stream',
       'Content-Length': body.length,
