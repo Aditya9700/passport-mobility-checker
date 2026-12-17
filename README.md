@@ -24,7 +24,8 @@ Open http://127.0.0.1:3000. On Windows you can also double-click `start-local.ba
 | `apps/web/app.js`                   | Map rendering, gestures, filtering and country selection             |
 | `apps/web/assets/`                  | Bundled map libraries, geography, metadata and visa snapshot         |
 | `scripts/`                          | Local server, build, checks and optional boundary-generation utility |
-| `infra/`, `compose.yaml`            | Optional Docker/Nginx frontend hosting                               |
+| `apps/api/`                         | Private Fastify API, migrations and archive importer                  |
+| `infra/`, `compose.yaml`            | Private PostgreSQL, Fastify and Nginx stack                          |
 | `requirements.txt`                  | Optional Python dependencies for geographic maintenance              |
 | `requirement.txt`                   | Alias for `requirements.txt`                                         |
 | `package.json`, `package-lock.json` | JavaScript development dependencies and commands                     |
@@ -41,6 +42,6 @@ npm run format        # Format maintained source and documentation
 npm run format:check  # Check formatting
 ```
 
-This is the complete frontend source. No database, API key, production backend or live visa feed is needed to run it. The included Node server only serves local files. Fees and automatic policy updates are not implemented. Visa information uses the archived January 12, 2025 dataset; see [data sources](docs/data-sources.md).
+The default frontend runs independently with the January 12, 2025 archive. For the private database-backed version, see [Docker setup](docs/deployment.md) or [native setup](apps/api/README.md). Both modes use [historical data](docs/data-sources.md).
 
 Map libraries and datasets are bundled locally. Internet access is needed for the initial npm install and for the optional Google Fonts styling; system fonts are used if those fonts cannot load.
