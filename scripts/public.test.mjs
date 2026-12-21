@@ -30,7 +30,7 @@ test('one set of links, breadcrumbs, canonicals and sitemap entries', () => {
   const urls = [
     ...page('/sitemap.xml').body.matchAll(/<loc>https:\/\/passportclarity.com([^<]+)<\/loc>/g),
   ];
-  assert.equal(urls.length, 5);
+  assert.equal(urls.length, 6);
   for (const [, p] of urls) {
     const { body, status } = page(p);
     assert.equal(status, 200);
@@ -53,4 +53,29 @@ test('one set of links, breadcrumbs, canonicals and sitemap entries', () => {
   assert.equal(render(path, [{ ...fixture, evidence: 'javascript:void(0)' }], true).status, 404);
   delete process.env.PUBLIC_ORIGIN;
   assert.doesNotMatch(page(path).body, /canonical/);
+});
+
+import { profiles } from '../apps/api/public.ts';
+import { snapshot } from './snapshot.mjs';
+test('directory links to 199 distinct profiles with complete historical coverage', () => {
+  const directory = render('/passports/').body;
+  const titles = new Set();
+  assert.equal(profiles.size, 199);
+  for (const [url, country] of profiles) {
+    assert.ok(directory.includes('href="' + url + '"'));
+    const entries = snapshot(url);
+    assert.equal(entries.length, 198);
+    assert.ok(!entries.some((e) => e.dest === country.code));
+    const { body, status } = render(url, [], false, entries);
+    assert.equal(status, 200);
+    assert.equal(body.match(/<li>/g).length, 198);
+    assert.match(body, /January 2025 archive/);
+    assert.match(body, /BreadcrumbList/);
+    assert.ok(body.includes('/?passport=' + country.code));
+    assert.equal(render(url.slice(0, -1)).location, url);
+    assert.equal(render(url + 'index.html').location, url);
+    titles.add(body.match(/<title>(.*?)<\/title>/)[1]);
+  }
+  assert.equal(titles.size, 199);
+  assert.equal(render('/passports/unknown/').status, 404);
 });

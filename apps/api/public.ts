@@ -5,14 +5,15 @@ const brand = 'Passport Clarity';
 const hub = '/passports/india/';
 const prefix = '/visa-requirements/india/';
 const home = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
-const countries: { name: string; code: string }[] = JSON.parse(
+const countries: { name: string; code: string; subregion: string }[] = JSON.parse(
   readFileSync(new URL('../web/assets/metadata.json', import.meta.url), 'utf8'),
 );
 const registry = new Map(
-  countries.map(({ code, name }) => [
+  countries.map(({ code, name, subregion }) => [
     code,
     {
       name,
+      subregion,
       path:
         prefix +
         name
@@ -27,6 +28,69 @@ const registry = new Map(
 );
 if (new Set([...registry.values()].map((c) => c.path)).size !== registry.size)
   throw Error('Duplicate country slug');
+const directory = '/passports/';
+export const profiles = new Map(
+  [...registry].map(([code, country]) => [
+    country.path.replace(prefix, directory),
+    { code, name: country.name, subregion: country.subregion },
+  ]),
+);
+const sorted = [...profiles].sort(([, a], [, b]) => a.name.localeCompare(b.name));
+type Entry = { dest: string; status: string };
+export async function archiveEntries(db: Pool, path: string) {
+  const country = profiles.get(path);
+  if (!country) return [];
+  const { rows } = await db.query<Entry>(
+    `SELECT dest,status FROM policy JOIN publication USING(dataset_id) WHERE origin=$1`,
+    [country.code],
+  );
+  if (rows.length !== countries.length - 1) throw Error('Incomplete passport coverage');
+  return rows;
+}
+function directoryList() {
+  const letters = [...new Set(sorted.map(([, c]) => c.name[0]))];
+  return (
+    '<nav aria-label="Jump to letter">' +
+    letters.map((l) => link('#' + l, l)).join(' · ') +
+    '</nav>' +
+    letters
+      .map(
+        (l) =>
+          `<h2 id="${l}">${l}</h2><ul class="columns">${sorted
+            .filter(([, c]) => c.name.startsWith(l))
+            .map(([url, c]) => '<li>' + link(url, c.name) + '</li>')
+            .join('')}</ul>`,
+      )
+      .join('')
+  );
+}
+function historical(entries: Entry[], excluded: Set<string>) {
+  const labels = {
+    free: 'Visa-free',
+    arrival: 'Visa on arrival',
+    eta: 'Electronic travel authorization',
+    evisa: 'e-Visa',
+    required: 'Visa required',
+    restricted: 'No admission',
+    unknown: 'Unknown',
+  };
+  const groups = Object.entries(labels).map(([key, label]) => {
+    const names = entries
+      .filter((r) => r.status === key && !excluded.has(r.dest))
+      .map((r) => registry.get(r.dest)!.name)
+      .sort();
+    return names.length
+      ? `<h3>${label} (${names.length})</h3><ul class="columns">${names.map((name) => '<li>' + escape(name) + '</li>').join('')}</ul>`
+      : '';
+  });
+  return (
+    '<section><h2>January 2025 archive</h2><p>These historical categories may have changed. Confirm the rules with the destination authority before booking. The explorer may include more recent edits.</p>' +
+    groups.join('') +
+    '<p>' +
+    link('/methodology/', 'Data source and category definitions') +
+    '</p></section>'
+  );
+}
 const answers = {
   free: 'Visa-free entry',
   arrival: 'Visa on arrival',
@@ -81,8 +145,16 @@ function production() {
     return '';
   return new URL(value).origin;
 }
-export const staticPaths = ['/', hub, '/about/', '/methodology/', '/robots.txt', '/sitemap.xml'];
-export function render(path: string, rows: Policy[] = [], api = false) {
+export const staticPaths = [
+  '/',
+  directory,
+  ...profiles.keys(),
+  '/about/',
+  '/methodology/',
+  '/robots.txt',
+  '/sitemap.xml',
+];
+export function render(path: string, rows: Policy[] = [], api = false, entries: Entry[] = []) {
   const origin = api ? production() : '';
   const details = rows
     .flatMap((r) => {
@@ -103,6 +175,7 @@ export function render(path: string, rows: Policy[] = [], api = false) {
     .sort((a, b) => a.name.localeCompare(b.name));
   const routes = [
     '/',
+    directory,
     '/about/',
     '/methodology/',
     ...(details.length ? [hub] : []),
@@ -125,12 +198,14 @@ export function render(path: string, rows: Policy[] = [], api = false) {
       'application/xml',
     );
   const clean = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
-  if (clean !== path && (routes.includes(clean) || clean === hub))
+  if (clean !== path && (routes.includes(clean) || profiles.has(clean)))
     return response('', 'text/plain', 308, clean);
   if (path === '/passport-rankings/' || path === '/passport-rankings')
     return response('', 'text/plain', 308, '/#rankings');
   const nav =
     link('/', 'Explorer') +
+    ' · ' +
+    link(directory, 'All passports') +
     ' · ' +
     link(hub, 'Indian passport') +
     ' · ' +
@@ -165,16 +240,48 @@ export function render(path: string, rows: Policy[] = [], api = false) {
     description = '',
     body = '',
     status = 200;
-  if (path === hub) {
-    heading = 'Indian Passport Visa Requirements';
+  const passport = profiles.get(path);
+  if (path === directory) {
+    heading = 'Visa Requirements by Passport';
     description =
-      'Check verified entry rules for short tourist visits with an ordinary Indian passport. Each destination has its own verification date.';
-    body = `<p>${details.length} destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
-    for (const [key, label] of Object.entries(answers)) {
-      const group = details.filter((d) => d.status === key);
-      if (group.length)
-        body += `<h2>${label}</h2><ul>${group.map((d) => '<li>' + link(d.path, d.name) + ' · checked ' + escape(d.verified) + '</li>').join('')}</ul>`;
+      'Browse all ' +
+      profiles.size +
+      ' passports by country. Compare historical entry categories and find verified destination guides where available.';
+    body = directoryList();
+  } else if (passport) {
+    if (path === hub) {
+      heading = 'Indian Passport Visa Requirements';
+      description =
+        'Check verified entry rules for short tourist visits with an ordinary Indian passport. Each destination has its own verification date.';
+      body = `<p>${details.length} verified destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
+      for (const [key, label] of Object.entries(answers)) {
+        const group = details.filter((d) => d.status === key);
+        if (group.length)
+          body += `<h2>${label}</h2><ul>${group.map((d) => '<li>' + link(d.path, d.name) + ' · checked ' + escape(d.verified) + '</li>').join('')}</ul>`;
+      }
+    } else {
+      heading = passport.name + ' Passport Visa Requirements';
+      description =
+        'Explore January 2025 visa requirements for holders of a passport issued by ' +
+        passport.name +
+        '. Compare historical entry categories across ' +
+        (countries.length - 1) +
+        ' destinations.';
     }
+    const related = sorted
+      .filter(([, c]) => c.code !== passport.code && c.subregion === passport.subregion)
+      .slice(0, 4);
+    body =
+      '<p>' +
+      link('/?passport=' + passport.code, 'Explore ' + passport.name + ' on the interactive map') +
+      '</p>' +
+      body +
+      (indexed
+        ? ''
+        : historical(entries, new Set(path === hub ? details.map((d) => d.dest) : []))) +
+      (related.length
+        ? '<h2>Nearby passports</h2>' + related.map(([url, c]) => link(url, c.name)).join(' · ')
+        : '');
   } else if (detail) {
     const d = detail;
     heading = d.name + ' Visa Requirements for Indian Passport Holders';
@@ -205,7 +312,12 @@ export function render(path: string, rows: Policy[] = [], api = false) {
     heading = 'Page unavailable';
     description = 'We have no published guide at this address.';
   }
-  const crumbs = [['/', brand], ...(detail ? [[hub, 'Indian passport']] : []), [path, heading]];
+  const crumbs = [
+    ['/', brand],
+    ...(passport || detail ? [[directory, 'All passports']] : []),
+    ...(detail ? [[hub, 'Indian passport']] : []),
+    [path, heading],
+  ];
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -217,7 +329,7 @@ export function render(path: string, rows: Policy[] = [], api = false) {
     })),
   };
   return response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head(path === '/about/' ? heading : heading + ' | ' + brand, description, schema)}<style>body{background:#edf4f4;color:#143739;font:1.1rem/1.65 system-ui;max-width:44rem;margin:auto;padding:5vh 6vw;overflow-wrap:anywhere}a{color:#066862;text-underline-offset:.2em}h1,h2{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(2rem,6vw,3.6rem)}h2{margin-top:2rem;font-size:1.4rem}nav,footer{font-size:.96rem}footer{border-top:1px solid #b1cdcb;padding-top:1.5rem;margin-top:3rem}</style></head><body><nav aria-label="Breadcrumb">${crumbs
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head(path === '/about/' ? heading : heading + ' | ' + brand, description, schema)}<style>.columns{columns:14rem;column-gap:2rem;padding-left:1.25rem}.columns li{break-inside:avoid;padding:.15rem 0}section{border-top:1px solid #b1cdcb;margin-top:2rem}h3{color:#066862;margin-top:2rem}body{background:#edf4f4;color:#143739;font:1.1rem/1.65 system-ui;max-width:44rem;margin:auto;padding:5vh 6vw;overflow-wrap:anywhere}a{color:#066862;text-underline-offset:.2em}h1,h2{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(2rem,6vw,3.6rem)}h2{margin-top:2rem;font-size:1.4rem}nav,footer{font-size:.96rem}footer{border-top:1px solid #b1cdcb;padding-top:1.5rem;margin-top:3rem}</style></head><body><nav aria-label="Breadcrumb">${crumbs
       .slice(0, -1)
       .map(([u, n]) => link(u, n))
       .join(

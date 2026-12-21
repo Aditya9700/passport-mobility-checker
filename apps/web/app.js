@@ -1552,7 +1552,9 @@ async function init() {
     try {
       saved = localStorage.getItem('atlas-passport');
     } catch {}
-    const initial = meta(saved) ? saved : (byCode.get(saved)?.name ?? 'India');
+    const requested = new URLSearchParams(location.search).get('passport');
+    const initial =
+      byCode.get(requested)?.name ?? (meta(saved) ? saved : (byCode.get(saved)?.name ?? 'India'));
     resize();
     if (apiMode) {
       updatePassport(initial);

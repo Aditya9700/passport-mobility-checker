@@ -1,4 +1,4 @@
-import { render, published } from './public.ts';
+import { render, published, archiveEntries } from './public.ts';
 import { Pool } from 'pg';
 import { buildApi } from './api.ts';
 import { admin } from './admin.ts';
@@ -32,10 +32,15 @@ for (const url of [
     async handler(request, reply) {
       const path = request.url.split('?')[0];
       const needsData =
-        path.startsWith('/passports/') ||
+        path === '/passports/india/' ||
         path.startsWith('/visa-requirements/') ||
         path === '/sitemap.xml';
-      const result = render(path, needsData ? await published(pool) : [], true);
+      const result = render(
+        path,
+        needsData ? await published(pool) : [],
+        true,
+        await archiveEntries(pool, path),
+      );
       if (result.location) reply.header('Location', result.location);
       if (request.url.includes('?')) reply.header('X-Robots-Tag', 'noindex');
       return reply.code(result.status).type(result.type).send(result.body);

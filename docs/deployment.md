@@ -105,3 +105,15 @@ preview local. Use `npm run dev:api` with a local API for live development.
 - Verify the domain property in Search Console, submit `/sitemap.xml` and
   inspect the homepage, India hub and a sample of eligible destination URLs.
   Check canonical selection, indexing and search queries after launch.
+
+### Passport directory
+
+The alphabetical directory at `/passports/` links to 199 profiles. Each profile
+uses the existing country code and a shared country slug. For example,
+`/passports/canada/` opens the Canadian profile and `/?passport=CA` selects it
+in the explorer. Docker reads the historical categories from the active archive.
+Static builds use the matching bundled matrix. These lists describe January 2025
+and exclude manual edits. Archive-only profiles remain available with noindex.
+The directory can enter the production sitemap. When India has eligible guides,
+its indexable page shows the approved list alone. Other passports need verified
+publishing support before they can enter the sitemap.

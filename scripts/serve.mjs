@@ -1,3 +1,4 @@
+import { snapshot } from './snapshot.mjs';
 import { render } from '../apps/api/public.ts';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -31,7 +32,7 @@ createServer(async (req, res) => {
         pathname,
       );
     if (page && !api) {
-      const result = render(pathname);
+      const result = render(pathname, [], false, snapshot(pathname));
       if (result.location) res.setHeader('Location', result.location);
       const body =
         production && result.status === 200
