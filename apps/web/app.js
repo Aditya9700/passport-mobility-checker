@@ -403,7 +403,9 @@ function renderCover(country) {
   }
   book.setAttribute('aria-label', 'Enlarge ' + visual.querySelector('img').alt);
   book.onclick = () => {
-    $('#modal-eyebrow').textContent = entry.illustrated ? 'PASSPORT CLARITY ILLUSTRATION' : 'PASSPORT COVER';
+    $('#modal-eyebrow').textContent = entry.illustrated
+      ? 'PASSPORT CLARITY ILLUSTRATION'
+      : 'PASSPORT COVER';
     $('#modal-title').textContent = country.name;
     const preview = document.createElement('div');
     preview.className = 'cover-preview';
@@ -1431,7 +1433,8 @@ function showPage() {
     if (active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
-  document.title = page === 'explore' ? homeTitle : $('#' + page + ' h1').textContent + ' · Passport Clarity';
+  document.title =
+    page === 'explore' ? homeTitle : $('#' + page + ' h1').textContent + ' · Passport Clarity';
   if (page === 'rankings') {
     if (apiMode && !manifest) showRankingStatus();
     else loadRankings();

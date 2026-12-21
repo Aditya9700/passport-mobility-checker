@@ -68,6 +68,8 @@ $('logout').onclick = async () => {
   location.reload();
 };
 function edit(row) {
+  form.reset();
+  $('verification').open = false;
   selected = row;
   $('destination').textContent = row.name;
   $('error').textContent = '';
@@ -84,25 +86,32 @@ form.onsubmit = async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   data.stay = Number(data.stay) || null;
+  for (const key of ['verified', 'evidence', 'starts', 'ends']) data[key] ||= null;
+  if (data.verified || data.evidence || data.confirmed) {
+    if (!data.confirmed || !data.verified || !data.evidence || !data.conditions.trim()) {
+      $('verification').open = true;
+      $('error').textContent =
+        'Enter the conditions, source and verification date, then confirm your review.';
+      return;
+    }
+    data.confirmed = true;
+  }
   $('publish').disabled = true;
   try {
-    await request(
+    const saved = await request(
       'policies/' + selected.dest,
       {
         ...data,
         base: selected.base,
         auth_type: '',
-        verified: null,
-        evidence: null,
-        note: 'Manual edit',
-        starts: null,
-        ends: null,
+        note: data.verified ? 'Verified tourist entry' : 'Manual edit',
       },
       'PUT',
     );
     $('sheet').close();
     await view('policies');
-    $('message').textContent = selected.name + ' updated.';
+    $('message').textContent =
+      selected.name + ' updated.' + (data.verified ? ' Version ' + saved.version : '');
   } catch (error) {
     if (!$('login').hidden) {
       $('sheet').close();

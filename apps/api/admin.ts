@@ -138,7 +138,7 @@ export async function admin(
           ].includes(dest)
         )
       )
-        return reply.code(400).send({ message: 'Choose an Atlas destination.' });
+        return reply.code(400).send({ message: 'Choose a supported destination.' });
       const result =
         revision === 0
           ? await db.query(

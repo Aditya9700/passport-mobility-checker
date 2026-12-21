@@ -46,7 +46,13 @@ try {
   assert.equal(await site.locator('#inline-results [data-country=Thailand]').count(), 1);
   await selectThailand();
   assert.equal(await page.inputValue('#editor [name=status]'), 'conditional');
-  await page.click('#cancel');
+  await page.click('#verification summary');
+  await page.fill('#editor [name=evidence]', 'https://example.org/fixture');
+  await page.fill('#editor [name=verified]', new Date().toISOString().slice(0, 10));
+  await page.check('#editor [name=confirmed]');
+  await save();
+  await page.waitForSelector('#message:text-matches("Version [a-f0-9-]{36}")');
+  assert.equal((await page.request.get(base + '/visa-requirements/india/thailand/')).status(), 404);
   await page.click('#monitor');
   await page.waitForSelector('#check');
   assert.equal(await page.locator('article').count(), 3);

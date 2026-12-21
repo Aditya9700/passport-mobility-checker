@@ -233,3 +233,14 @@ textarea {
     font-size: 13px;
   }
 }
+
+#verification {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+#verification summary {
+  cursor: pointer;
+}
+#verification input[type='checkbox'] {
+  width: auto;
+}

@@ -107,6 +107,28 @@
         <label
           >Conditions<textarea name="conditions" maxlength="1500" placeholder="Optional"></textarea>
         </label>
+        <details id="verification">
+          <summary>Verify this version (optional)</summary>
+          <p>
+            For a short tourist visit on an ordinary Indian passport, record all material conditions
+            above. Saving without verification creates a manual version and withdraws any previous
+            guide.
+          </p>
+          <label
+            >Official or authorized source<input
+              type="url"
+              name="evidence"
+              maxlength="2048"
+              placeholder="https://"
+          /></label>
+          <label>Date checked (UTC)<input type="date" name="verified" /></label>
+          <label>Effective from<input type="date" name="starts" /></label>
+          <label>Valid through<input type="date" name="ends" /></label>
+          <label
+            ><input type="checkbox" name="confirmed" /> I checked the source and confirmed these
+            rules.</label
+          >
+        </details>
         <p id="error" role="alert"></p>
         <div class="actions">
           <button type="button" id="cancel">Cancel</button

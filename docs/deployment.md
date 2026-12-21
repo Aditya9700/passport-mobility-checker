@@ -67,3 +67,41 @@ fixture. The static build still packages the CSV independently.
 ## Verification
 
 `npm run check` validates JavaScript syntax, local HTML asset references, the passport matrix and representative boundary locations. The frontend has also been checked in a browser across Globe, Atlas and List views and at 320, 390 and 768 px widths. Physical-device performance has not been benchmarked. A Docker runtime is required to validate the container itself.
+
+## Public guides
+
+Use Node 22.18+ and the Docker stack for live routes. The API renders the explorer,
+`/passports/india/`, `/about/`, `/methodology/`, eligible destination guides,
+robots and the sitemap on request. The existing rankings remain at `/#rankings`
+until comparable current data exists. Static dev, build and preview use the same
+templates with an empty approved set and indexing disabled. Keep the archive
+preview local. Use `npm run dev:api` with a local API for live development.
+
+### Publish a correction
+
+1. Review official or authorized evidence for an ordinary Indian passport and a
+   short tourist visit. Check source rights, dates, conditions, stay and links.
+   Never include personal information or private links. Publish through the
+   existing editor. Alerts and pending proposals do not change current data.
+2. Use **Verify this version** when saving and copy the UUID shown after saving. After editorial
+   approval, include it in the comma-separated `PUBLIC_VERSIONS` environment
+   setting, replacing any superseded ID. Only approve genuine, verified versions.
+   Apply the updated environment with `docker compose up -d --no-deps api`.
+3. The app reads the current version on refresh or refocus. The old guide drops
+   from HTML and sitemap on the next request after a replacement. The new guide
+   appears on the next request after approval configuration takes effect.
+   The database checks UTC dates on every request, including the 30-day
+   verification and 14-day expiry review windows. Keep proxy caches revalidating.
+   Check the hub, detail, API and sitemap together. No browser visit triggers publication.
+
+### Launch checklist
+
+- Confirm control of the HTTPS domain and TLS before setting
+  `PUBLIC_ORIGIN=https://passportclarity.com` and `PUBLIC_INDEXING=true` on
+  the production API only. Recreate the API as above. Leave both unset locally.
+- Keep the editor, private archive API and staging behind access controls.
+  Review archive redistribution rights and public exposure before opening the
+  explorer to traffic. The loopback Compose stack is a rehearsal environment.
+- Verify the domain property in Search Console, submit `/sitemap.xml` and
+  inspect the homepage, India hub and a sample of eligible destination URLs.
+  Check canonical selection, indexing and search queries after launch.

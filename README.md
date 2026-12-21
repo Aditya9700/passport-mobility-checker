@@ -1,12 +1,14 @@
-# Passport Clarity — frontend source
+# Passport Clarity — passport mobility explorer
 
 An interactive passport mobility explorer with Globe, Atlas and List views, passport selection, visa filters and destination details.
 
 **Start with [START_HERE.md](START_HERE.md)** for Windows installation, local running and debugging instructions.
 
+See the [Docker release and indexing checklist](docs/deployment.md#public-guides) for the live policy workflow. Static previews have indexing disabled.
+
 ## Quick start
 
-Install Node.js LTS (version 22 or newer), extract this ZIP, and open a terminal in the folder containing this README:
+Install Node.js LTS (version 22.18 or newer), extract this ZIP, and open a terminal in the folder containing this README:
 
 ```sh
 npm ci
@@ -24,7 +26,7 @@ Open http://127.0.0.1:3000. On Windows you can also double-click `start-local.ba
 | `apps/web/app.js`                   | Map rendering, gestures, filtering and country selection             |
 | `apps/web/assets/`                  | Bundled map libraries, geography, metadata and visa snapshot         |
 | `scripts/`                          | Local server, build, checks and optional boundary-generation utility |
-| `apps/api/`                         | Private Fastify API, migrations and archive importer                  |
+| `apps/api/`                         | Private Fastify API, migrations and archive importer                 |
 | `infra/`, `compose.yaml`            | Private PostgreSQL, Fastify and Nginx stack                          |
 | `requirements.txt`                  | Optional Python dependencies for geographic maintenance              |
 | `requirement.txt`                   | Alias for `requirements.txt`                                         |

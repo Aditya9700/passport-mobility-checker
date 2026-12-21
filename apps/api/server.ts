@@ -1,3 +1,4 @@
+import { render, published } from './public.ts';
 import { Pool } from 'pg';
 import { buildApi } from './api.ts';
 import { admin } from './admin.ts';
@@ -8,6 +9,39 @@ if (!connectionString && !process.env.PGHOST)
 const pool = new Pool({ connectionString, connectionTimeoutMillis: 3000, statement_timeout: 5000 });
 pool.on('error', () => console.error('Idle database connection lost'));
 const app = buildApi(pool);
+
+for (const url of [
+  '/',
+  '/index.html',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/about',
+  '/about/*',
+  '/methodology',
+  '/methodology/*',
+  '/passports',
+  '/passports/*',
+  '/passport-rankings',
+  '/passport-rankings/*',
+  '/visa-requirements',
+  '/visa-requirements/*',
+]) {
+  app.route({
+    method: ['GET', 'HEAD'],
+    url,
+    async handler(request, reply) {
+      const path = request.url.split('?')[0];
+      const needsData =
+        path.startsWith('/passports/') ||
+        path.startsWith('/visa-requirements/') ||
+        path === '/sitemap.xml';
+      const result = render(path, needsData ? await published(pool) : [], true);
+      if (result.location) reply.header('Location', result.location);
+      if (request.url.includes('?')) reply.header('X-Robots-Tag', 'noindex');
+      return reply.code(result.status).type(result.type).send(result.body);
+    },
+  });
+}
 if (process.env.ATLAS_ADMIN_HASH) {
   const editor = new Pool(
     process.env.ATLAS_EDITOR_PASSWORD

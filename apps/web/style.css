@@ -3993,5 +3993,22 @@ main[data-view] .intro p {
   }
 }
 
-.brand {font-size: clamp(17px, 2vw, 27px); letter-spacing:-.06em; white-space:nowrap;gap:5px}
-@media(max-width:360px){.brand-mark{display:none}}
+.brand {
+  font-size: clamp(17px, 2vw, 27px);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  gap: 5px;
+}
+@media (max-width: 360px) {
+  .brand-mark {
+    display: none;
+  }
+}
+
+footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+footer > div {
+  text-align: center;
+}

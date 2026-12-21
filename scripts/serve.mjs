@@ -1,3 +1,4 @@
+import { render } from '../apps/api/public.ts';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
@@ -25,19 +26,37 @@ createServer(async (req, res) => {
   }
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    if (api && pathname.startsWith('/api/v1/')) {
+    const page =
+      /^\/(?:$|index\.html$|robots\.txt$|sitemap\.xml$|(?:about|methodology|passports|passport-rankings|visa-requirements)(?:\/|$))/.test(
+        pathname,
+      );
+    if (page && !api) {
+      const result = render(pathname);
+      if (result.location) res.setHeader('Location', result.location);
+      const body =
+        production && result.status === 200
+          ? await readFile(
+              resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : '')),
+            )
+          : result.body;
+      res
+        .writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store' })
+        .end(body);
+      return;
+    }
+    if (api && (page || pathname.startsWith('/api/v1/'))) {
       try {
         const target = new URL(req.url, 'http://127.0.0.1:3001');
         if (target.origin !== 'http://127.0.0.1:3001') return res.writeHead(400).end();
         const upstream = await fetch(target, {
-          redirect: 'error',
+          redirect: 'manual',
           signal: AbortSignal.timeout(8000),
           headers: req.headers['if-none-match']
             ? { 'If-None-Match': req.headers['if-none-match'] }
             : {},
         });
         const body = await upstream.text();
-        for (const key of ['content-type', 'cache-control', 'etag']) {
+        for (const key of ['content-type', 'cache-control', 'etag', 'location', 'x-robots-tag']) {
           if (upstream.headers.has(key)) res.setHeader(key, upstream.headers.get(key));
         }
         res.writeHead(upstream.status).end(body);

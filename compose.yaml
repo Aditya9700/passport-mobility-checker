@@ -46,7 +46,7 @@ services:
       ATLAS_MONITOR_PASSWORD: ${ATLAS_MONITOR_PASSWORD:-}
       PGPASSWORD: ${ATLAS_DB_PASSWORD}
     depends_on:
-      db: {condition: service_healthy}
+      db: { condition: service_healthy }
 
   seed:
     <<: *node
@@ -60,7 +60,7 @@ services:
       PGUSER: atlas_writer
       PGPASSWORD: ${ATLAS_WRITER_PASSWORD}
     depends_on:
-      migrate: {condition: service_completed_successfully}
+      migrate: { condition: service_completed_successfully }
 
   api:
     <<: *node
@@ -68,15 +68,24 @@ services:
       <<: *database
       PGUSER: atlas_reader
       PGPASSWORD: ${ATLAS_READER_PASSWORD}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      PUBLIC_INDEXING: ${PUBLIC_INDEXING:-false}
+      PUBLIC_VERSIONS: ${PUBLIC_VERSIONS:-}
       ATLAS_API_HOST: 0.0.0.0
       ATLAS_EDITOR_PASSWORD: ${ATLAS_EDITOR_PASSWORD:-}
       ATLAS_ADMIN_HASH: ${ATLAS_ADMIN_HASH:-}
       ATLAS_LOCAL_HTTP: ${ATLAS_LOCAL_HTTP:-true}
       ATLAS_UPDATE_HOUR: ${ATLAS_UPDATE_HOUR:-2}
     depends_on:
-      seed: {condition: service_completed_successfully}
+      seed: { condition: service_completed_successfully }
     healthcheck:
-      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3001/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/health/ready').then(r=>process.exit(r.ok?0:1))",
+        ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -88,7 +97,7 @@ services:
     command: ['node', 'worker.ts', '--schedule']
     restart: unless-stopped
     depends_on:
-      seed: {condition: service_completed_successfully}
+      seed: { condition: service_completed_successfully }
     environment:
       <<: *database
       PGUSER: atlas_monitor
@@ -100,7 +109,7 @@ services:
       context: .
       dockerfile: infra/docker/web.Dockerfile
     depends_on:
-      api: {condition: service_healthy}
+      api: { condition: service_healthy }
     ports:
       - '127.0.0.1:${ATLAS_PORT:-8080}:8080'
     restart: unless-stopped

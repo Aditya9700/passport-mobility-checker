@@ -49,6 +49,7 @@ export function buildApi(db: Client | Pool) {
     throw new ApiError(404, 'NOT_FOUND', 'Unknown endpoint');
   });
   app.addHook('onSend', async (request, reply, payload) => {
+    if (/^\/(admin|api\/)/.test(request.url)) reply.header('X-Robots-Tag', 'noindex');
     if (
       reply.statusCode !== 200 ||
       typeof payload !== 'string' ||
