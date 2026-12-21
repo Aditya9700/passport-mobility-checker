@@ -66,4 +66,4 @@ createServer(async (req, res) => {
   } catch (error) {
     res.writeHead(error instanceof URIError ? 400 : 404).end('Not found');
   }
-}).listen(port, host, () => console.log(`Atlas: http://${host}:${port}`));
+}).listen(port, host, () => console.log(`Passport Clarity: http://${host}:${port}`));

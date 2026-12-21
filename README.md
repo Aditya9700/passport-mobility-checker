@@ -1,4 +1,4 @@
-# Atlas — frontend source
+# Passport Clarity — frontend source
 
 An interactive passport mobility explorer with Globe, Atlas and List views, passport selection, visa filters and destination details.
 

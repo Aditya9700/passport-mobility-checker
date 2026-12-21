@@ -403,7 +403,7 @@ function renderCover(country) {
   }
   book.setAttribute('aria-label', 'Enlarge ' + visual.querySelector('img').alt);
   book.onclick = () => {
-    $('#modal-eyebrow').textContent = entry.illustrated ? 'ATLAS ILLUSTRATION' : 'PASSPORT COVER';
+    $('#modal-eyebrow').textContent = entry.illustrated ? 'PASSPORT CLARITY ILLUSTRATION' : 'PASSPORT COVER';
     $('#modal-title').textContent = country.name;
     const preview = document.createElement('div');
     preview.className = 'cover-preview';
@@ -1325,15 +1325,15 @@ function renderRankings() {
   renderRankList();
 }
 $('#rank-help').onclick = () => {
-  $('#modal-eyebrow').textContent = 'ATLAS METHODOLOGY';
+  $('#modal-eyebrow').textContent = 'PASSPORT CLARITY METHODOLOGY';
   $('#modal-title').textContent = 'How rankings work';
   $('#modal-body').innerHTML =
-    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Atlas estimates based on ${manifest?.asOf || 'January 2025'}${apiMode ? ' with manual updates for India' : ''}. Entry rules may have changed.</p></div>`;
+    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Passport Clarity estimates based on ${manifest?.asOf || 'January 2025'}${apiMode ? ' with manual updates for India' : ''}. Entry rules may have changed.</p></div>`;
   $('#modal').showModal();
 };
 function openModal(mode) {
   modalMode = mode;
-  $('#modal-eyebrow').textContent = 'EXPLORE ATLAS';
+  $('#modal-eyebrow').textContent = 'EXPLORE PASSPORT CLARITY';
   $('#modal-title').textContent = {
     passport: 'Choose your passport',
     score: 'Understanding your access',
@@ -1431,7 +1431,7 @@ function showPage() {
     if (active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
-  document.title = page === 'explore' ? homeTitle : $('#' + page + ' h1').textContent + ' · Atlas';
+  document.title = page === 'explore' ? homeTitle : $('#' + page + ' h1').textContent + ' · Passport Clarity';
   if (page === 'rankings') {
     if (apiMode && !manifest) showRankingStatus();
     else loadRankings();

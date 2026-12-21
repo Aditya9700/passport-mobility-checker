@@ -2,9 +2,9 @@
 
 Country flags on the rankings page come from [flag-icons 7.9.0](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis, distributed under the [MIT license](apps/web/assets/flags/LICENSE.txt).
 
-Third-party code and data retain their own licenses. No project-wide open-source license has been selected for the original Atlas code yet.
+Third-party code and data retain their own licenses. No project-wide open-source license has been selected for the original Passport Clarity code yet.
 
-Passport covers and national emblems in `apps/web/assets/passports/` are Wikimedia Commons thumbnails. Keep the [author, file and license records](apps/web/assets/passport-credits.json) with these files. Atlas displays attribution in each enlarged preview and in About Atlas. Rows marked `illustrated` combine the credited emblem with Atlas typography and a colored binding. Those compositions use the emblem's license where applicable. Passport editions vary. Official insignia can have separate usage restrictions.
+Passport covers and national emblems in `apps/web/assets/passports/` are Wikimedia Commons thumbnails. Keep the [author, file and license records](apps/web/assets/passport-credits.json) with these files. Passport Clarity displays attribution in each enlarged preview and in About Passport Clarity. Rows marked `illustrated` combine the credited emblem with Passport Clarity typography and a colored binding. Those compositions use the emblem's license where applicable. Passport editions vary. Official insignia can have separate usage restrictions.
 
 Reference material includes the [passport gallery](https://en.wikipedia.org/wiki/List_of_passports) and [passport colors by country](https://worldpopulationreview.com/country-rankings/passports-by-country).
 

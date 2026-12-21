@@ -3384,7 +3384,7 @@ main[hidden] {
   }
 }
 
-/* About Atlas */
+/* About Passport Clarity */
 #about {
   max-width: 1120px;
   padding: clamp(24px, 3.25vw, 52px) 24px 48px;
@@ -3992,3 +3992,6 @@ main[data-view] .intro p {
     font-size: 10px;
   }
 }
+
+.brand {font-size: clamp(17px, 2vw, 27px); letter-spacing:-.06em; white-space:nowrap;gap:5px}
+@media(max-width:360px){.brand-mark{display:none}}

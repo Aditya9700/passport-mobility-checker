@@ -1,4 +1,4 @@
-# Atlas private archive
+# Passport Clarity private archive
 
 ## India policy desk
 
@@ -7,7 +7,7 @@ From the repository root, create the local database .env as described in
 `npm ci --prefix apps/api` and `node apps/api/setup-local.mjs`. This appends
 editor and monitor credentials to .env and writes the random sign-in password
 to .env.admin. Keep both files private. Run `docker compose up --build -d --wait`.
-Open [Atlas](http://127.0.0.1:8080/) and [the editor](http://127.0.0.1:8080/admin).
+Open [Passport Clarity](http://127.0.0.1:8080/) and [the editor](http://127.0.0.1:8080/admin).
 The static site and development file server have no admin endpoints.
 
 Search Visa policies, choose Edit and save the new category. Stay and
@@ -20,7 +20,7 @@ The API resolves the current applicable Indian version over the archive.
 Expired overrides fall back to dated estimates. Missing data is unknown.
 Visa-free, arrival and eTA count towards mobility. Conditional routes do
 not count. Incomplete coverage disables scores and rankings. Reload or
-refocus Atlas after publication. Responses revalidate using content ETags.
+refocus Passport Clarity after publication. Responses revalidate using content ETags.
 
 ### Monitoring
 
