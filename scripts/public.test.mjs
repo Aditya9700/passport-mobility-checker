@@ -30,7 +30,7 @@ test('one set of links, breadcrumbs, canonicals and sitemap entries', () => {
   const urls = [
     ...page('/sitemap.xml').body.matchAll(/<loc>https:\/\/passportclarity.com([^<]+)<\/loc>/g),
   ];
-  assert.equal(urls.length, 6);
+  assert.equal(urls.length, 204);
   for (const [, p] of urls) {
     const { body, status } = page(p);
     assert.equal(status, 200);
@@ -48,8 +48,21 @@ test('one set of links, breadcrumbs, canonicals and sitemap entries', () => {
   assert.equal(page(path + 'index.html').status, 308);
   assert.equal(page('/visa-requirements/india/unknown/').status, 404);
   assert.equal(render(path, [], true).status, 404);
-  assert.match(render(hub, [], true).body, /noindex/);
-  assert.doesNotMatch(render('/sitemap.xml', [], true).body, /india/);
+  assert.doesNotMatch(render(hub, [], true).body, /noindex/);
+  const xml = render('/sitemap.xml', [], true).body;
+  assert.doesNotMatch(xml, /visa-requirements/);
+  const listed = [
+    ...xml.matchAll(/<loc>https:\/\/passportclarity.com(\/passports\/[^/]+\/)<\/loc>/g),
+  ].map((m) => m[1]);
+  assert.deepEqual(listed.sort(), [...profiles.keys()].sort());
+  for (const url of listed) {
+    const { status, body } = render(url, [], true, snapshot(url));
+    assert.equal(status, 200);
+    assert.ok(body.includes('rel="canonical" href="https://passportclarity.com' + url + '"'));
+    assert.doesNotMatch(body, /noindex/);
+    assert.match(body, /January 2025 archive/);
+    assert.equal(body.match(/<li>/g).length, 198);
+  }
   assert.equal(render(path, [{ ...fixture, evidence: 'javascript:void(0)' }], true).status, 404);
   delete process.env.PUBLIC_ORIGIN;
   assert.doesNotMatch(page(path).body, /canonical/);

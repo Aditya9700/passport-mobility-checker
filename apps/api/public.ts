@@ -178,7 +178,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     directory,
     '/about/',
     '/methodology/',
-    ...(details.length ? [hub] : []),
+    ...profiles.keys(),
     ...details.map((d) => d.path),
   ];
   const response = (body: string, type = 'text/html', status = 200, location = '') => ({
@@ -198,8 +198,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
       'application/xml',
     );
   const clean = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
-  if (clean !== path && (routes.includes(clean) || profiles.has(clean)))
-    return response('', 'text/plain', 308, clean);
+  if (clean !== path && routes.includes(clean)) return response('', 'text/plain', 308, clean);
   if (path === '/passport-rankings/' || path === '/passport-rankings')
     return response('', 'text/plain', 308, '/#rankings');
   const nav =
@@ -252,7 +251,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     if (path === hub) {
       heading = 'Indian Passport Visa Requirements';
       description =
-        'Check verified entry rules for short tourist visits with an ordinary Indian passport. Each destination has its own verification date.';
+        'Compare January 2025 visa requirements for Indian passport holders with separately dated, verified short-visit guides where available.';
       body = `<p>${details.length} verified destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
       for (const [key, label] of Object.entries(answers)) {
         const group = details.filter((d) => d.status === key);
@@ -276,9 +275,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
       link('/?passport=' + passport.code, 'Explore ' + passport.name + ' on the interactive map') +
       '</p>' +
       body +
-      (indexed
-        ? ''
-        : historical(entries, new Set(path === hub ? details.map((d) => d.dest) : []))) +
+      historical(entries, new Set(path === hub ? details.map((d) => d.dest) : [])) +
       (related.length
         ? '<h2>Nearby passports</h2>' + related.map(([url, c]) => link(url, c.name)).join(' · ')
         : '');

@@ -113,7 +113,8 @@ uses the existing country code and a shared country slug. For example,
 `/passports/canada/` opens the Canadian profile and `/?passport=CA` selects it
 in the explorer. Docker reads the historical categories from the active archive.
 Static builds use the matching bundled matrix. These lists describe January 2025
-and exclude manual edits. Archive-only profiles remain available with noindex.
-The directory can enter the production sitemap. When India has eligible guides,
-its indexable page shows the approved list alone. Other passports need verified
-publishing support before they can enter the sitemap.
+and exclude manual edits. With production indexing enabled, the directory and all 199 profiles have
+self-referencing canonical URLs and appear in the sitemap, including profiles
+with only historical data. India shows approved guides separately and omits
+their destinations from the historical list. Individual destination guides
+still require approval. Local and static previews remain noindex.
