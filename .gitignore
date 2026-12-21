@@ -4,6 +4,7 @@ dist/
 .env.*
 !.env.example
 *.log
+*.dump
 *.zip
 *.tar.gz
 __pycache__/

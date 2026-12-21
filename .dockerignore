@@ -6,6 +6,7 @@ dist
 .env
 .env.*
 *.log
+*.dump
 *.zip
 *.tar.gz
 __pycache__

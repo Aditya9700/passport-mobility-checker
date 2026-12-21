@@ -36,16 +36,14 @@ export function buildApi(db: Client | Pool) {
     if (error instanceof ApiError) problem = error;
     else if (error instanceof Error && 'validation' in error)
       problem = new ApiError(400, 'INVALID_REQUEST', 'Invalid country code or release');
-    return reply
-      .code(problem.status)
-      .send({
-        error: {
-          code: problem.code,
-          message: problem.message,
-          requestId: request.id,
-          retryable: problem.status === 503,
-        },
-      });
+    return reply.code(problem.status).send({
+      error: {
+        code: problem.code,
+        message: problem.message,
+        requestId: request.id,
+        retryable: problem.status === 503,
+      },
+    });
   });
   app.setNotFoundHandler(() => {
     throw new ApiError(404, 'NOT_FOUND', 'Unknown endpoint');
@@ -54,7 +52,8 @@ export function buildApi(db: Client | Pool) {
     if (
       reply.statusCode !== 200 ||
       typeof payload !== 'string' ||
-      request.url.startsWith('/health/')
+      request.url.startsWith('/health/') ||
+      request.url.startsWith('/admin')
     ) {
       reply.header('Cache-Control', 'no-store');
       return payload;
@@ -68,11 +67,20 @@ export function buildApi(db: Client | Pool) {
     return payload;
   });
 
+  app.get(
+    prefix + '/visa-routes',
+    async () =>
+      (await db.query('SELECT visa,dest,rule,revision FROM visa_route_override ORDER BY visa,dest'))
+        .rows,
+  );
+
   async function active(requested?: string) {
     const { rows } = await db.query(`SELECT d.id AS release,d.profile,d.as_of::text AS "asOf",
         d.scoring_version AS "scoringVersion",d.source_url AS attribution,
         ARRAY(SELECT code FROM country ORDER BY code) AS "countryCodes",
-        NOT EXISTS (SELECT 1 FROM policy WHERE dataset_id=d.id AND status='unknown') AS "rankingsAvailable"
+        NOT EXISTS (SELECT 1 FROM resolved_policy WHERE dataset_id=d.id AND origin='IN' AND status='unknown')
+        AND (SELECT count(*) FROM policy WHERE dataset_id=d.id AND origin<>'IN' AND status<>'unknown')
+          = (SELECT (count(*)-1)^2 FROM country) AS "rankingsAvailable"
       FROM publication p JOIN dataset d ON d.id=p.dataset_id
       JOIN archive_history h ON h.dataset_id=d.id WHERE d.profile='archive-v1'`);
     const data = rows[0];
@@ -101,7 +109,7 @@ export function buildApi(db: Client | Pool) {
     const { release, rankingsAvailable } = await active(request.query.release);
     if (!rankingsAvailable) return { release, available: false, reason: 'incomplete', items: [] };
     const result = await db.query(
-      `SELECT origin AS code,score,rank FROM archive_rankings
+      `SELECT origin AS code,score,rank FROM resolved_rankings
       WHERE dataset_id=$1 ORDER BY rank,origin`,
       [release],
     );
@@ -120,7 +128,9 @@ export function buildApi(db: Client | Pool) {
       throw new ApiError(404, 'UNKNOWN_COUNTRY', 'Unknown country');
     const { release } = data;
     const { rows } = await db.query(
-      `SELECT dest,status,stay_days AS "stayDays" FROM policy
+      `SELECT dest,status,stay_days AS "stayDays",verification,version,conditions,auth_type AS "authorization",
+          evidence AS "sourceUrl", verified::text AS "checkedAt",starts::text AS "validFrom",
+          ends::text AS "validTo",expired,review_due AS "reviewDue" FROM resolved_policy
       WHERE dataset_id=$1 AND origin=$2 AND ($3::text IS NULL OR dest=$3) ORDER BY dest`,
       [release, origin, destination],
     );
@@ -128,19 +138,14 @@ export function buildApi(db: Client | Pool) {
     if (rows.length !== (destination ? 1 : total))
       throw new ApiError(503, 'INCOMPLETE', 'Missing archive records');
     if (destination) {
-      const { status, stayDays } = rows[0];
+      const { dest, ...policy } = rows[0];
       return {
         release,
         origin,
         destination,
-        status,
-        stayDays,
-        conditions: null,
+        ...policy,
         fee: null,
-        sourceUrl: data.attribution,
-        checkedAt: null,
-        validFrom: null,
-        validTo: null,
+        sourceUrl: policy.verification === 'dataset' ? data.attribution : policy.sourceUrl,
         reviewBy: null,
       };
     }
@@ -154,9 +159,9 @@ export function buildApi(db: Client | Pool) {
       unknown: 0,
     };
     const destinations: Record<string, unknown> = {};
-    for (const { dest, status, stayDays } of rows) {
-      counts[status]++;
-      destinations[dest] = { status, stayDays };
+    for (const { dest, ...policy } of rows) {
+      counts[policy.status] = (counts[policy.status] ?? 0) + 1;
+      destinations[dest] = policy;
     }
     const score = data.rankingsAvailable ? counts.free + counts.arrival + counts.eta : null;
     return { release, origin, total, known: total - counts.unknown, counts, score, destinations };

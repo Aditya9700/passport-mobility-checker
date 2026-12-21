@@ -1,0 +1,1663 @@
+{
+  "DZ": {
+    "illustrated": false,
+    "file": "DZ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Algerian-Passport.png",
+    "author": "Algerian Government",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "AO": {
+    "illustrated": false,
+    "file": "AO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Angolan_passport.svg",
+    "author": "The Radioactive Box",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "BJ": {
+    "illustrated": false,
+    "file": "BJ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Benin_Biometric_Passport.png",
+    "author": "Ajeannoel",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "BF": {
+    "illustrated": false,
+    "file": "BF.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_Burkina_Faso_(version_2025).png",
+    "author": "Yendifa",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "BI": {
+    "illustrated": false,
+    "file": "BI.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%91%D1%83%D1%80%D1%83%D0%BD%D0%B4%D0%B8.png",
+    "author": "Chetoc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CV": {
+    "illustrated": false,
+    "file": "CV.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_of_Cape_Verde_(white_background).jpg",
+    "author": "Waldir",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CM": {
+    "illustrated": false,
+    "file": "CM.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_camerounais.jpg",
+    "author": "Rancherscuckoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "TD": {
+    "illustrated": false,
+    "file": "TD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Chadian_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "CF": {
+    "illustrated": false,
+    "file": "CF.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Central-African-Republic-passport-cover_01.png",
+    "author": "Government of the Central African Republic",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "KM": {
+    "illustrated": false,
+    "file": "KM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Comorian_Passport.png",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "CG": {
+    "illustrated": false,
+    "file": "CG.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Republic_of_Congo_passport_obverse_001.jpg",
+    "author": "Government of the Republic of Congo",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CI": {
+    "illustrated": false,
+    "file": "CI.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_Ivoirien.png",
+    "author": "Soren17",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "DJ": {
+    "illustrated": false,
+    "file": "DJ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Djiboutian_Passport_2022.png",
+    "author": "Skilla1st",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CD": {
+    "illustrated": false,
+    "file": "CD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Congolese_Passport.jpg",
+    "author": "Government of the Democratic Republic of the Congo",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "EG": {
+    "illustrated": false,
+    "file": "EG.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Egyptian_Passport.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "ER": {
+    "illustrated": false,
+    "file": "ER.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Eritrean_Passport.jpeg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "SZ": {
+    "illustrated": false,
+    "file": "SZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Swazi_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "ET": {
+    "illustrated": false,
+    "file": "ET.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Current_Ethiopian_Passport.jpg",
+    "author": "Mbusin",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "GA": {
+    "illustrated": false,
+    "file": "GA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Gabonese_passport.jpg",
+    "author": "Wikola",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "GH": {
+    "illustrated": false,
+    "file": "GH.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ghana_Biometric_Passport.jpg",
+    "author": "Government of Ghana / Ghana Immigration Service",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "GN": {
+    "illustrated": false,
+    "file": "GN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_guin%C3%A9en.jpg",
+    "author": "Aboubacarkhoraa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "GW": {
+    "illustrated": false,
+    "file": "GW.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passaporte_Guin%C3%A9-Bissau.jpg",
+    "author": "User:Dantadd",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "KE": {
+    "illustrated": false,
+    "file": "KE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kenyan_E-passport.jpg",
+    "author": "Travis andre",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "LR": {
+    "illustrated": false,
+    "file": "LR.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Liberian_Passport.jpg",
+    "author": "Kernel NickM",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "LY": {
+    "illustrated": false,
+    "file": "LY.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Libyan_New_Passport.jpg",
+    "author": "Xd silvernickel",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MG": {
+    "illustrated": false,
+    "file": "MG.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Madagascar_passport.webp",
+    "author": "SuperShayan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "MR": {
+    "illustrated": false,
+    "file": "MR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Mauritanian_Biometric_Passport.png",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "MA": {
+    "illustrated": false,
+    "file": "MA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BioPassMaroc.JPG",
+    "author": "Tafounast",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MZ": {
+    "illustrated": false,
+    "file": "MZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Mozambican_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "NA": {
+    "illustrated": false,
+    "file": "NA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Biometric_Namibian_Passport.jpg",
+    "author": "Wells1991",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "NE": {
+    "illustrated": false,
+    "file": "NE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Niger_Passport.JPG",
+    "author": "Bruno Melo",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "NG": {
+    "illustrated": false,
+    "file": "NG.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Nigerian_Enhanced_ePassport.webp",
+    "author": "Peters Temiloluwa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RW": {
+    "illustrated": false,
+    "file": "RW.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Rwandan_Passport.webp",
+    "author": "Moise Segikwiye",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ST": {
+    "illustrated": false,
+    "file": "ST.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Santomean_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "SN": {
+    "illustrated": false,
+    "file": "SN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Senegalese_Passport_2025.jpg",
+    "author": "Benj90",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "SC": {
+    "illustrated": false,
+    "file": "SC.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Edisontd_2022_Passport_Cover_of_Seychelles.jpg",
+    "author": "The National Police of the Netherlands",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "SL": {
+    "illustrated": false,
+    "file": "SL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_Sierra_Leone_biometric_cover.jpg",
+    "author": "Government of Sierra Leone",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SO": {
+    "illustrated": false,
+    "file": "SO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_of_the_Federal_Republic_of_Somalia.png",
+    "author": "Passport Index",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "ZA": {
+    "illustrated": false,
+    "file": "ZA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:SA_Passport_Coat_of_Arms_2010_web.jpg",
+    "author": "Mrllamax",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SD": {
+    "illustrated": false,
+    "file": "SD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sudan_passport_cover.JPG",
+    "author": "Serongadamwiki",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "TZ": {
+    "illustrated": false,
+    "file": "TZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tanzania_e_Passport.jpg",
+    "author": "Zachariahct",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "TG": {
+    "illustrated": false,
+    "file": "TG.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Togo_passport.png",
+    "author": "Stratforder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "TN": {
+    "illustrated": false,
+    "file": "TN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_Tunisie_2014.jpg",
+    "author": "Mohatatou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "UG": {
+    "illustrated": false,
+    "file": "UG.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Uganda_Passport_-_Ordinary_Passport_New_2019.jpg",
+    "author": "AKibombo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "AG": {
+    "illustrated": false,
+    "file": "AG.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ant%C3%ADgua-e-barbuda.passaporte.jpg",
+    "author": "Mateusxw7",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "BZ": {
+    "illustrated": false,
+    "file": "BZ.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Belize.webp",
+    "author": "chatgpt",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CA": {
+    "illustrated": false,
+    "file": "CA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Canadian_passport.svg",
+    "author": "SpinnerLaserzthe2nd",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CR": {
+    "illustrated": false,
+    "file": "CR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Portada_del_Pasaporte_Costarricense_desde_2022.png",
+    "author": "Presidencia de la República de Costa Rica",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CU": {
+    "illustrated": false,
+    "file": "CU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Current_cover_Cuban_passport.JPG",
+    "author": "Rindo75",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "DM": {
+    "illustrated": false,
+    "file": "DM.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dominica_e-Passport.jpg",
+    "author": "Alphacenturia123",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "DO": {
+    "illustrated": false,
+    "file": "DO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Biometric_Dominican_Republic_passport.png",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "GD": {
+    "illustrated": false,
+    "file": "GD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caribbean_Community_Grenada_Passport.jpg",
+    "author": "Jura695",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "GT": {
+    "illustrated": false,
+    "file": "GT.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Guatemalan_passport_(2018_cover).jpg",
+    "author": "Encyclopedia2001",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "HT": {
+    "illustrated": false,
+    "file": "HT.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_Ha%C3%AFti.webp",
+    "author": "Willy509",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "HN": {
+    "illustrated": false,
+    "file": "HN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Honduran_Passport_Front_Cover_2022.jpg",
+    "author": "Ernestosierra04",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "JM": {
+    "illustrated": false,
+    "file": "JM.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamaican_Passport.jpg",
+    "author": "Ebernardez",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MX": {
+    "illustrated": false,
+    "file": "MX.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaporte_electr%C3%B3nico_Mexicano_2021.svg",
+    "author": "Colohisto",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "NI": {
+    "illustrated": false,
+    "file": "NI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dual_Citizenship,_Two_Passports_(cropped).jpg",
+    "author": "LaNicoya-",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "PA": {
+    "illustrated": false,
+    "file": "PA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_cover_of_the_Panamanian_biometric_passport.jpg",
+    "author": "ElliotHewitt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "KN": {
+    "illustrated": false,
+    "file": "KN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A8fef01cb.jpg",
+    "author": "Abhaybrar7",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "LC": {
+    "illustrated": false,
+    "file": "LC.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Lucian_Passport.jpg",
+    "author": "Samueldho",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "VC": {
+    "illustrated": false,
+    "file": "VC.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Vincent_and_the_Grenadines_passport_cover.png",
+    "author": "Hairouna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "TT": {
+    "illustrated": false,
+    "file": "TT.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Trinidad_%26_Tobago_Passport.jpg",
+    "author": "TriniRedMan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "US": {
+    "illustrated": false,
+    "file": "US.png",
+    "source": "https://commons.wikimedia.org/wiki/File:United_States_Passport.svg",
+    "author": "Siirski",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AR": {
+    "illustrated": false,
+    "file": "AR.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Argentine-passport-ecover-front.jpg",
+    "author": "Argentine State portal",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "BR": {
+    "illustrated": false,
+    "file": "BR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Novo_Passaporte_Brasileiro.png",
+    "author": "Casa da Moeda do Brasil",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "BO": {
+    "illustrated": false,
+    "file": "BO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Bolivia_passport.png",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CO": {
+    "illustrated": false,
+    "file": "CO.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaporte_Ordinario_Colombiano_2026.jpg",
+    "author": "Rpou08",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "EC": {
+    "illustrated": false,
+    "file": "EC.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaporte_Ecuatoriano.png",
+    "author": "Fabrizzio Cedeño",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "GY": {
+    "illustrated": false,
+    "file": "GY.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Guyana.webp",
+    "author": "Government of Guyana",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "PE": {
+    "illustrated": false,
+    "file": "PE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Biometric_Passport_Peru.jpg",
+    "author": "Goverment of Peru",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "VE": {
+    "illustrated": false,
+    "file": "VE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaporte_Venezolano_Mercosur.jpeg",
+    "author": "Osmar Rodríguez",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AF": {
+    "illustrated": false,
+    "file": "AF.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Afghan_Passport_first_issued_in_2017.jpg",
+    "author": "Kabul Central Passport Department",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AM": {
+    "illustrated": false,
+    "file": "AM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Proposed_Cover_of_the_Armenian_Biometric_Passport.png",
+    "author": "Vladimir R. Petrosyan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "AZ": {
+    "illustrated": false,
+    "file": "AZ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Azerbaijan_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "BH": {
+    "illustrated": false,
+    "file": "BH.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_front_cover_BHR.png",
+    "author": "Government of Bahrain",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "BD": {
+    "illustrated": false,
+    "file": "BD.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Bangladeshi_E-Passport.svg",
+    "author": "Dr. Editorial at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "BN": {
+    "illustrated": false,
+    "file": "BN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brunei_biometric_passport.jpg",
+    "author": "Globalpasser",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "KH": {
+    "illustrated": false,
+    "file": "KH.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Cambodia%27s_Biometric_Passport.png",
+    "author": "GJX1123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CN": {
+    "illustrated": false,
+    "file": "CN.png",
+    "source": "https://commons.wikimedia.org/wiki/File:People%27s_Republic_of_China_Passport_2012.svg",
+    "author": "Government of the People's Republic of China",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "GE": {
+    "illustrated": false,
+    "file": "GE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Georgian_passport.jpg",
+    "author": "User:David1010",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "HK": {
+    "illustrated": false,
+    "file": "HK.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_SAR_of_P.R.China_Passport.jpg",
+    "author": "中華人民共和國外交部 / Ministry of Foreign Affairs of the People's Republic of China",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "IN": {
+    "illustrated": false,
+    "file": "IN.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Passport_(e-Passport,_2024).svg",
+    "author": "FireDragonValo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ID": {
+    "illustrated": false,
+    "file": "ID.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Indonesian_Passport.png",
+    "author": "Amadhannn",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "IQ": {
+    "illustrated": false,
+    "file": "IQ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:IraqiPassport23.png",
+    "author": "Fareeq Almayoofee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "IR": {
+    "illustrated": false,
+    "file": "IR.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Iranian_Biometric_Passport_Cover.jpg",
+    "author": "Behniar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "IL": {
+    "illustrated": false,
+    "file": "IL.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Israeli_Passport.svg",
+    "author": "Swapnil1101",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "JP": {
+    "illustrated": false,
+    "file": "JP.png",
+    "source": "https://commons.wikimedia.org/wiki/File:JapanpassportNew10y.PNG",
+    "author": "Muttley",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "JO": {
+    "illustrated": false,
+    "file": "JO.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Biometric_Jordanian_Passport.webp",
+    "author": "Thafor3he",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "KZ": {
+    "illustrated": false,
+    "file": "KZ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Kazakhstan_Passport.svg",
+    "author": "Murat Karibay",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "KW": {
+    "illustrated": false,
+    "file": "KW.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuwait_passport.png",
+    "author": "Government of Kuwait",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "KG": {
+    "illustrated": false,
+    "file": "KG.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "LA": {
+    "illustrated": false,
+    "file": "LA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Laos_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "LB": {
+    "illustrated": false,
+    "file": "LB.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_New_Lebanese_Biometric_Passport.jpg",
+    "author": "Da3ouk",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MO": {
+    "illustrated": false,
+    "file": "MO.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Macau_Biom_Passport.jpg",
+    "author": "澳門特別行政區身份證明局 / Identification Services Bureau, Macao Special Administrative Region",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MY": {
+    "illustrated": false,
+    "file": "MY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Malaysia_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "MV": {
+    "illustrated": false,
+    "file": "MV.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Maldives_ePassport2016.png",
+    "author": "Department of Immigration & Emigration of Maldives",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "MN": {
+    "illustrated": false,
+    "file": "MN.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Mongolia_Passport_2023.svg",
+    "author": "Chinneeb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "MM": {
+    "illustrated": false,
+    "file": "MM.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Burmese_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "NP": {
+    "illustrated": false,
+    "file": "NP.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:NepaliEpassportcover.jpg",
+    "author": "Kinsu08",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "KP": {
+    "illustrated": false,
+    "file": "KP.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Democratic_People%27s_Republic_of_Korea_Biometric_passport.jpg",
+    "author": "Government of the Democratic People's Republic of Korea",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "PK": {
+    "illustrated": false,
+    "file": "PK.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Pakistani_e-Passport_Front_New.png",
+    "author": "MuhammadSarimShoukat",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "PS": {
+    "illustrated": false,
+    "file": "PS.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Palestinian_Authority_Biometric_Passport.jpg",
+    "author": "Dylam X",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "PH": {
+    "illustrated": false,
+    "file": "PH.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Regular_Philippine_Passport.svg",
+    "author": "Department of Foreign Affairs Vectorization: Sean Ronquillo (Ubediplomacy)",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "QA": {
+    "illustrated": false,
+    "file": "QA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Qa.png",
+    "author": "Bs980",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SA": {
+    "illustrated": false,
+    "file": "SA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SG": {
+    "illustrated": false,
+    "file": "SG.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Singapore_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "KR": {
+    "illustrated": false,
+    "file": "KR.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:KOR_ePassport.jpg",
+    "author": "Globalpasser",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "LK": {
+    "illustrated": false,
+    "file": "LK.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Passport_-_P_Series.jpg",
+    "author": "Themanlk",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "SY": {
+    "illustrated": false,
+    "file": "SY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Syrian_passport.svg",
+    "author": "JohnGold6000",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "TW": {
+    "illustrated": false,
+    "file": "TW.png",
+    "source": "https://commons.wikimedia.org/wiki/File:REPUBLIC_OF_CHINA_(TAIWAN)_PASSPORT_2020.png",
+    "author": "中華民國外交部 Ministry of Foreign Affairs, Republic of China (Taiwan)",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "TJ": {
+    "illustrated": false,
+    "file": "TJ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:P_TJK_NEW.jpg",
+    "author": "Ejence",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "TH": {
+    "illustrated": false,
+    "file": "TH.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Thai_Passport_V.3_(2020-2021).svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "TL": {
+    "illustrated": false,
+    "file": "TL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:East_Timorese_Electronic_Passport.jpg",
+    "author": "Kelsey Veira via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "TM": {
+    "illustrated": false,
+    "file": "TM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Turkmen_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AE": {
+    "illustrated": false,
+    "file": "AE.png",
+    "source": "https://commons.wikimedia.org/wiki/File:UAE_Passport.svg",
+    "author": "Swapnil1101",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "UZ": {
+    "illustrated": false,
+    "file": "UZ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Uzbekistan_passport.svg",
+    "author": "Government of Uzbekistan",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "VN": {
+    "illustrated": false,
+    "file": "VN.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_Biometric_passport.jpg",
+    "author": "Vietnamese Government",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "YE": {
+    "illustrated": false,
+    "file": "YE.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Yemen_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "AL": {
+    "illustrated": false,
+    "file": "AL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Albanian_biometric_passport_(crop).jpg",
+    "author": "Government of Albania",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AD": {
+    "illustrated": false,
+    "file": "AD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passaport_andorr%C3%A0.jpg",
+    "author": "Boigandorra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "AT": {
+    "illustrated": false,
+    "file": "AT.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_of_Austria_(2024).png",
+    "author": "Government of Austria",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "BY": {
+    "illustrated": false,
+    "file": "BY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Belarus_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "BE": {
+    "illustrated": false,
+    "file": "BE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Belgian_Passport_2008_cover.jpg",
+    "author": "Eurokid238",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "BA": {
+    "illustrated": false,
+    "file": "BA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Bosnia_and_Herzegovina_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "BG": {
+    "illustrated": false,
+    "file": "BG.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passportbg.jpg",
+    "author": "Preprolog",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "HR": {
+    "illustrated": false,
+    "file": "HR.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croatian_biometric_passport.jpg",
+    "author": "Government of Croatia",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CY": {
+    "illustrated": false,
+    "file": "CY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Cypriot_passport.png",
+    "author": "Kxeon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CZ": {
+    "illustrated": false,
+    "file": "CZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_of_the_Czech_Republic.jpg",
+    "author": "Martin Cvrgy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "DK": {
+    "illustrated": false,
+    "file": "DK.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DK_Passport_Cover.jpg",
+    "author": "The original uploader was PZFUN at English Wikipedia .",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "EE": {
+    "illustrated": false,
+    "file": "EE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eesti_pass_2021.jpg",
+    "author": "Eesti valitsus",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "FI": {
+    "illustrated": false,
+    "file": "FI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Finnish_passport_cover_PRADO.jpg",
+    "author": "Finnish Government",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "FR": {
+    "illustrated": false,
+    "file": "FR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:French_Passport_Cover.svg",
+    "author": "RainbowSilver2ndBackup & Futurhit12",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "DE": {
+    "illustrated": false,
+    "file": "DE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Reisepass_Bundesrepublik_Deutschland_%E2%80%93_Einband_Vorderseite_2017.jpg",
+    "author": "Bundesrepublik Deutschland, Bundesministerium des Innern",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "HU": {
+    "illustrated": false,
+    "file": "HU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hungarian_passport.jpg",
+    "author": "Udv 21:59, 25 June 2006 (UTC)",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "IS": {
+    "illustrated": false,
+    "file": "IS.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icelandic_Passport_Front_Cover.jpg",
+    "author": "Gumol ( talk )",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "IE": {
+    "illustrated": false,
+    "file": "IE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eirepas.JPG",
+    "author": "The original uploader was Classicalgas at English Wikipedia .",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "IT": {
+    "illustrated": false,
+    "file": "IT.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passaportoitaliano2006.jpg",
+    "author": "Albanian_Italian_biometric_Passport.JPG : Alblefter derivative work: Fred the Oyster ( talk )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "XK": {
+    "illustrated": false,
+    "file": "XK.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_page_Kosovo_Passport.jpg",
+    "author": "Front page of the Passport of the Republic of Kosovo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "LV": {
+    "illustrated": false,
+    "file": "LV.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LR_Pase.jpg",
+    "author": "Office of Citizenship and Migration Affairs of the Government of Latvia",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "CH": {
+    "illustrated": false,
+    "file": "CH.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schweizer_Pass_22.jpg",
+    "author": "Schweizerische Eidgenossenschaft , Bundesamt für Polizei (fedpol)",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "TR": {
+    "illustrated": false,
+    "file": "TR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Turkish_Passport.svg",
+    "author": "Swapnil1101",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "UA": {
+    "illustrated": false,
+    "file": "UA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_passport_2015.jpg",
+    "author": "ДП «Поліграфічний комбінат «Україна»",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "GB": {
+    "illustrated": false,
+    "file": "GB.png",
+    "source": "https://commons.wikimedia.org/wiki/File:British_Passport_December_2025.svg",
+    "author": "Thepekinite",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "VA": {
+    "illustrated": false,
+    "file": "VA.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Vatican_City_State_Passport.png",
+    "author": "Vatican City State",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "AU": {
+    "illustrated": false,
+    "file": "AU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:R-series-cover-front.jpg",
+    "author": "Australian Passport Office",
+    "license": "CC BY 3.0 au",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/au/deed.en"
+  },
+  "MH": {
+    "illustrated": false,
+    "file": "MH.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RMI_passport_cover.jpg",
+    "author": "Marshall Islands government",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "FM": {
+    "illustrated": false,
+    "file": "FM.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Micronesia_passport.jpg",
+    "author": "Blagomeni",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "PG": {
+    "illustrated": false,
+    "file": "PG.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Papua_New_Guinean_Passport.png",
+    "author": "Papua New Guine government",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "TV": {
+    "illustrated": false,
+    "file": "TV.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cover_of_Tuvaluan_Passport.jpg",
+    "author": "Noble",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "LI": {
+    "illustrated": false,
+    "file": "LI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:F%C3%BCrstentumLiechtensteinReisepassCover.jpg",
+    "author": "The original uploader was PZFUN at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "LT": {
+    "illustrated": false,
+    "file": "LT.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasas2008.gif",
+    "author": "Government of Lithuania",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "LU": {
+    "illustrated": false,
+    "file": "LU.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxembourg_Passport.svg",
+    "author": "Jonas Magnus Lystad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "MT": {
+    "illustrated": false,
+    "file": "MT.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Malta_passport.png",
+    "author": "Government of Malta",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MD": {
+    "illustrated": false,
+    "file": "MD.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moldovan_passport_2023.jpg",
+    "author": "https://www.legis.md/",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "MC": {
+    "illustrated": false,
+    "file": "MC.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passeport_mon%C3%A9gasque.jpg",
+    "author": "Starcis",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "ME": {
+    "illustrated": false,
+    "file": "ME.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_of_Montenegro.png",
+    "author": "Government of Montenegro",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "NL": {
+    "illustrated": false,
+    "file": "NL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nederlanden_paspoort_2011.jpg",
+    "author": "Blagomeni",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "MK": {
+    "illustrated": false,
+    "file": "MK.png",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Macedonian_Passport.png",
+    "author": "North Macedonian government",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "NO": {
+    "illustrated": false,
+    "file": "NO.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Norwegian_Passport,_New_Design.jpg",
+    "author": "Government of Norway, Neue Design Studio",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "PL": {
+    "illustrated": false,
+    "file": "PL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Polska_ePaszport_2019.jpg",
+    "author": "Gnesener1900",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "PT": {
+    "illustrated": false,
+    "file": "PT.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passaporte_Portugu%C3%AAs_.jpg",
+    "author": "Drd97",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RO": {
+    "illustrated": false,
+    "file": "RO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Romania_Passport_(2024).svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "RU": {
+    "illustrated": false,
+    "file": "RU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_ePassport.jpg",
+    "author": "The original uploader was AndrewSamuel at English Wikipedia .",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SM": {
+    "illustrated": false,
+    "file": "SM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Captura_de_Pantalla_2022-03-27_a_la(s)_12.56.29.png",
+    "author": "AndresvaAeditarUwU",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RS": {
+    "illustrated": false,
+    "file": "RS.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Serbian_Passport.svg",
+    "author": "มองโกเลีย๔๔",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "SK": {
+    "illustrated": false,
+    "file": "SK.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Slovak_passport_biometric.jpg",
+    "author": "Julianaldn1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SI": {
+    "illustrated": false,
+    "file": "SI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Slovenian_Passport.jpg",
+    "author": "Reneturk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ES": {
+    "illustrated": false,
+    "file": "ES.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaporte_ES.svg",
+    "author": "Spain Government vectorized by: Amartin2671",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SE": {
+    "illustrated": false,
+    "file": "SE.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Nya_svensk_pass.png",
+    "author": "Pandrej01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "PY": {
+    "illustrated": true,
+    "file": "PY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Paraguay.svg",
+    "author": "Original: User:Ysangkok",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Mercosur\nRepública del Paraguay",
+    "caption": "Pasaporte",
+    "color": "#142e53"
+  },
+  "UY": {
+    "illustrated": true,
+    "file": "UY.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Uruguay.svg",
+    "author": "Unknown (original 1829 emblem) User:Tatoute (SVG file)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Mercosur\nRepública Oriental del Uruguay",
+    "caption": "Pasaporte",
+    "color": "#142e53"
+  },
+  "VU": {
+    "illustrated": false,
+    "file": "VU.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vanuatu_passport_2020.jpg",
+    "author": "Alphacenturia123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "NZ": {
+    "illustrated": false,
+    "file": "NZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:NzE-passport.jpg",
+    "author": "Qlinz at the English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "GR": {
+    "illustrated": false,
+    "file": "GR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Greek_Passport.svg",
+    "author": "Friday divine",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "SS": {
+    "illustrated": false,
+    "file": "SS.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B8%D0%BD%D0%B0_%D0%AE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE_%D0%A1%D1%83%D0%B4%D0%B0%D0%BD%D0%B0.png",
+    "author": "Chetoc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "CL": {
+    "illustrated": false,
+    "file": "CL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chilean_passport_1992.JPG",
+    "author": "Edwardx",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "ZW": {
+    "illustrated": false,
+    "file": "ZW.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zim_Passport.jpg",
+    "author": "Flagmanbruce1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "BS": {
+    "illustrated": true,
+    "file": "BS.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Bahamas.svg",
+    "author": "Autor of SVG image: Ivangricenko",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Commonwealth of The Bahamas",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "BB": {
+    "illustrated": true,
+    "file": "BB.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Barbados.svg",
+    "author": "Tinynanorobots",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Barbados",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "BT": {
+    "illustrated": true,
+    "file": "BT.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Bhutan.svg",
+    "author": "Original Author: Vector-Images.com Converted to SVG by: Oren neu dag",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Kingdom of Bhutan",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "BW": {
+    "illustrated": true,
+    "file": "BW.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Botswana.svg",
+    "author": "Wikimedia Commons · see file history",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republic of Botswana",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "SV": {
+    "illustrated": true,
+    "file": "SV.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_El_Salvador.svg",
+    "author": "Wikimedia Commons · see file history",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "República de El Salvador",
+    "caption": "Pasaporte",
+    "color": "#142e53"
+  },
+  "GQ": {
+    "illustrated": true,
+    "file": "GQ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Equatorial_Guinea.svg",
+    "author": "Szczepan dyskusja Mail 08:10, 2 April 2007 (UTC)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "República de Guinea Ecuatorial",
+    "caption": "Pasaporte",
+    "color": "#782032"
+  },
+  "FJ": {
+    "illustrated": true,
+    "file": "FJ.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Fiji.svg",
+    "author": "Simi Tukidia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Republic of Fiji",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "GM": {
+    "illustrated": true,
+    "file": "GM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_The_Gambia.svg",
+    "author": "Original design by Nicholas Potin , vectorised by user:Fenn-O-maniC",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Republic of The Gambia",
+    "caption": "Passport",
+    "color": "#10493e"
+  },
+  "KI": {
+    "illustrated": true,
+    "file": "KI.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Kiribati.svg",
+    "author": "Wikimedia Commons · see file history",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republic of Kiribati",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "LS": {
+    "illustrated": true,
+    "file": "LS.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Lesotho.svg",
+    "author": "Vectorised by user:Fenn-O-maniC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Kingdom of Lesotho",
+    "caption": "Passport",
+    "color": "#10493e"
+  },
+  "MW": {
+    "illustrated": true,
+    "file": "MW.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Malawi.svg",
+    "author": "Sodacan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Republic of Malawi",
+    "caption": "Passport",
+    "color": "#242529"
+  },
+  "ML": {
+    "illustrated": true,
+    "file": "ML.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Mali.svg",
+    "author": "Unknown Unknown , vectorized by Perhelion",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "République du Mali",
+    "caption": "Passeport",
+    "color": "#10493e"
+  },
+  "MU": {
+    "illustrated": true,
+    "file": "MU.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Mauritius.svg",
+    "author": "User:Escondites",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Republic of Mauritius",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "NR": {
+    "illustrated": true,
+    "file": "NR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Nauru.svg",
+    "author": "Hk_kng",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republic of Nauru",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "OM": {
+    "illustrated": true,
+    "file": "OM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:National_emblem_of_Oman.svg",
+    "author": "Sultanate of Oman · contributors listed in file history",
+    "license": "OGL-om 1.0",
+    "licenseUrl": "https://www.oman.om/en/home-footer-level/faq/open-government-licence-oman",
+    "heading": "سلطنة عمان\nSultanate of Oman",
+    "caption": "جواز سفر\nPassport",
+    "color": "#782032"
+  },
+  "PW": {
+    "illustrated": true,
+    "file": "PW.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Seal_of_Palau.svg",
+    "author": "originally Washiucho",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republic of Palau",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "WS": {
+    "illustrated": true,
+    "file": "WS.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Public_Seal_of_Samoa.svg",
+    "author": "Simitukidia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Samoa",
+    "caption": "Passport",
+    "color": "#142e53"
+  },
+  "SB": {
+    "illustrated": true,
+    "file": "SB.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Solomon_Islands.svg",
+    "author": "Prez001",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "heading": "Solomon Islands",
+    "caption": "Passport",
+    "color": "#10493e"
+  },
+  "SR": {
+    "illustrated": true,
+    "file": "SR.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Suriname.svg",
+    "author": "Coat_of_arms_of_Suriname.png : Brokopondo derivative work: Completefailure ( talk )",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republiek Suriname",
+    "caption": "Paspoort",
+    "color": "#142e53"
+  },
+  "TO": {
+    "illustrated": true,
+    "file": "TO.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Tonga.svg",
+    "author": "Original design attributed to Reverend Shirley Baker (1836 - 1903). SVG by Tauʻolunga",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Kingdom of Tonga",
+    "caption": "Passport",
+    "color": "#10493e"
+  },
+  "ZM": {
+    "illustrated": true,
+    "file": "ZM.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Zambia.svg",
+    "author": "FXXX",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "heading": "Republic of Zambia",
+    "caption": "Passport",
+    "color": "#10493e"
+  }
+}

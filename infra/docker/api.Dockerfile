@@ -8,6 +8,9 @@ WORKDIR /app/apps/api
 ENV NODE_ENV=production
 COPY --from=dependencies /app/apps/api/node_modules ./node_modules
 COPY apps/api/package.json apps/api/api.ts apps/api/server.ts ./
+COPY apps/api/admin.ts apps/api/editor.ts ./
+COPY apps/api/updates.ts apps/api/worker.ts ./
+COPY apps/api/admin ./admin
 USER node
 CMD ["node", "server.ts"]
 

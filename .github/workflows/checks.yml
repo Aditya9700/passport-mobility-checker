@@ -29,10 +29,14 @@ jobs:
           npm run check --prefix apps/api
       - name: Start the private stack
         run: |
-          for role in DB WRITER READER; do
+          for role in DB WRITER READER EDITOR MONITOR; do
             echo "ATLAS_${role}_PASSWORD=$(openssl rand -hex 32)" >> .env
           done
-          docker compose up --build --wait --wait-timeout 180
+          export ATLAS_TEST_PASSWORD=$(openssl rand -hex 24)
+          echo "::add-mask::$ATLAS_TEST_PASSWORD"
+          echo "ATLAS_TEST_PASSWORD=$ATLAS_TEST_PASSWORD" >> "$GITHUB_ENV"
+          node -e "console.log('ATLAS_ADMIN_HASH='+Buffer.from(require('./apps/api/node_modules/bcryptjs').hashSync(process.env.ATLAS_TEST_PASSWORD,12)).toString('base64'))" >> .env
+          docker compose --profile editor up --build --wait --wait-timeout 180
       - name: Compare PostgreSQL and API results with the frontend archive
         run: |
           docker compose run --rm --no-deps \
@@ -44,6 +48,11 @@ jobs:
         env:
           ATLAS_TEST_PORT: '8080'
         run: npm run test:browser
+      - name: Test manual edits and monitoring in the disposable database
+        env:
+          ATLAS_TEST_PORT: '8080'
+          ATLAS_DISPOSABLE: 'yes'
+        run: node scripts/editor-test.mjs
       - name: Show service status on failure
         if: failure()
         run: docker compose ps -a

@@ -8,6 +8,9 @@ import { Client } from 'pg';
 import { countries, csv, parseArchive } from './archive.ts';
 import { activateArchive, migrate, seedArchive } from './database.ts';
 import { buildApi } from './api.ts';
+import { admin } from './admin.ts';
+import { hash } from 'bcryptjs';
+import { runUpdates } from './updates.ts';
 
 test('rejects duplicate, missing and invalid cells and names', () => {
   const lines = csv.trimEnd().split('\n');
@@ -33,13 +36,16 @@ function frontendReference() {
   const d3 = createRequire(import.meta.url)('../web/assets/d3.min.js');
   const matrix: Record<string, Record<string, string>> = {};
   for (const row of d3.csvParse(csv)) matrix[row.Passport] = row;
-  const functions = app.slice(app.indexOf('function access('), app.indexOf('let manifest,'));
+  const functions =
+    app.slice(app.indexOf('function baseAccess('), app.indexOf('function matchesFilter(')) +
+    app.slice(app.indexOf('function counts('), app.indexOf('let manifest,'));
   const ranking = app.slice(
     app.indexOf('rankings = countries'),
     app.indexOf('});', app.indexOf('rankings.forEach(')) + 3,
   );
   return runInNewContext(`${functions}\nlet rankings;\n${ranking}\n({access,rankings,matrix})`, {
     apiMode: false,
+    visaRoutes: new Map(),
     countries,
     matrix,
   });
@@ -99,6 +105,7 @@ test('private PostgreSQL archive matches every frontend route, score and dense r
       if (row.origin === 'IN')
         assert.deepEqual([row.score, Math.round((row.score / 198) * 100), row.rank], [58, 29, 69]);
     }
+    await verifyEditor(db, id);
   } finally {
     try {
       await db.query('DROP SCHEMA IF EXISTS ' + schema + ' CASCADE');
@@ -107,6 +114,141 @@ test('private PostgreSQL archive matches every frontend route, score and dense r
     }
   }
 });
+
+async function verifyEditor(db: Client, id: string) {
+  const app = buildApi(db);
+  const password = randomUUID();
+  app.register(admin, { db, hash: await hash(password, 4), secure: false, hour: 2 });
+  try {
+    const path = '/admin/policies/TH';
+    const row = async () => (await app.inject('/api/v1/passports/IN?release=' + id)).json();
+    assert.equal((await app.inject('/admin/policies')).statusCode, 401);
+    assert.equal(
+      (await app.inject({ method: 'POST', url: '/admin/login', payload: { password } })).statusCode,
+      403,
+    );
+    const login = await app.inject({
+      method: 'POST',
+      url: '/admin/login',
+      headers: { 'x-atlas-editor': '1' },
+      payload: { password },
+    });
+    assert.equal(login.statusCode, 200, login.body);
+    const headers = {
+      cookie: login.headers['set-cookie']!.toString().split(';')[0],
+      'x-atlas-editor': '1',
+    };
+    const send = (
+      url: string,
+      payload: Record<string, unknown> = {},
+      method: 'POST' | 'PUT' = 'POST',
+    ) => app.inject({ url, method, headers, payload });
+    const list = async (url: string) => (await app.inject({ url, headers })).json();
+    assert.equal((await list('/admin/policies')).length, 198);
+    const before = await row();
+    const route = '/admin/visa-routes';
+    const rule = { status: 'arrival', stay: '14 days', conditions: 'Test', source: null };
+    const add = { visa: 'us', dest: 'AE', revision: 0, rule };
+    assert.equal(
+      (
+        await app.inject({
+          method: 'PUT',
+          url: route,
+          headers: { 'x-atlas-editor': '1' },
+          payload: add,
+        })
+      ).statusCode,
+      401,
+    );
+    assert.equal((await send(route, { ...add, dest: 'IN' }, 'PUT')).statusCode, 400);
+    assert.equal(
+      (await send(route, { ...add, rule: { ...rule, source: 'http://example.org' } }, 'PUT'))
+        .statusCode,
+      400,
+    );
+    assert.equal((await send(route, add, 'PUT')).statusCode, 200);
+    assert.equal((await send(route, add, 'PUT')).statusCode, 409);
+    assert.equal(
+      (await send(route, { ...add, revision: 1, rule: { ...rule, stay: '10 days' } }, 'PUT'))
+        .statusCode,
+      200,
+    );
+    assert.equal((await list('/api/v1/visa-routes'))[0].rule.stay, '10 days');
+    assert.equal((await send(route, { ...add, revision: 2, rule: null }, 'PUT')).statusCode, 200);
+    assert.equal((await list('/api/v1/visa-routes'))[0].rule, null);
+    assert.deepEqual(await row(), before);
+    const data = {
+      status: 'conditional',
+      base: null,
+      stay: 10,
+      auth_type: '',
+      conditions: 'Test only',
+      evidence: 'https://example.org/fixture',
+      verified: '2025-01-01',
+      starts: null,
+      ends: null,
+      note: 'Test only',
+      confirmed: true,
+    };
+    assert.equal((await send(path, { ...data, confirmed: false }, 'PUT')).statusCode, 400);
+    assert.equal((await send(path, { ...data, starts: '2099-01-01' }, 'PUT')).statusCode, 409);
+    assert.equal((await send(path, { ...data, ends: '2020-01-01' }, 'PUT')).statusCode, 409);
+    await send('/admin/flag/TH');
+    const [lead] = await list('/admin/changes');
+    assert.deepEqual(await row(), before);
+    const first = await send(path, data, 'PUT');
+    assert.equal(first.statusCode, 200, first.body);
+    const after = await row();
+    assert.equal(after.destinations.TH.verification, 'verified');
+    assert.equal(after.destinations.TH.status, 'conditional');
+    assert.equal(after.counts.conditional, 1);
+    const ranks = (await app.inject('/api/v1/rankings?release=' + id)).json();
+    assert.equal(ranks.items.find((r: { code: string }) => r.code === 'IN').score, after.score);
+    assert.equal((await send(path, data, 'PUT')).statusCode, 409);
+    const base = first.json().version;
+    assert.equal((await send(path, { ...data, base, candidate: lead.id }, 'PUT')).statusCode, 409);
+    await send('/admin/flag/TH');
+    const [next] = await list('/admin/changes');
+    assert.equal(
+      (await send(path, { ...data, base, candidate: next.id, status: 'required' }, 'PUT'))
+        .statusCode,
+      200,
+    );
+    assert.equal((await list(path)).length, 2);
+    await db.query("UPDATE visa_version SET ends='2025-01-02'");
+    assert.equal((await row()).destinations.TH.verification, 'dataset');
+    assert.equal((await row()).destinations.TH.expired, true);
+    await db.query("UPDATE visa_source SET enabled=true WHERE id='travelnow'");
+    const feed = async () => ({
+      body: 'passport_iso2,destination_iso2,date,from,to\nIN,HK,2025-01-01,vr,vf\nUS,HK,2025-01-01,vr,vf',
+    });
+    assert.equal(await runUpdates(db, feed), 'success');
+    const pending = await list('/admin/changes');
+    assert.equal(pending.length, 2);
+    const hk = pending.find((lead: { dest: string }) => lead.dest === 'HK');
+    assert.equal(
+      (await send('/admin/reject', { id: hk.id, reason: 'Fixture rejection' })).statusCode,
+      200,
+    );
+    assert.equal(await runUpdates(db, feed), 'success');
+    assert.equal((await list('/admin/changes')).length, 1);
+    assert.equal(await runUpdates(db, async () => ({ body: '' })), 'failure');
+    assert.equal((await list('/admin/changes')).length, 1);
+    assert.equal((await row()).destinations.HK.verification, 'dataset');
+    const other = new Client({ connectionString: process.env.ATLAS_PRIVATE_DATABASE_URL });
+    await other.connect();
+    try {
+      await other.query("SELECT pg_advisory_lock(hashtext('atlas-update-IN'))");
+      assert.equal(await runUpdates(db, feed), 'busy');
+    } finally {
+      await other.end();
+    }
+    assert.equal(await seedArchive(db), id);
+    assert.equal((await list(path)).length, 2);
+  } finally {
+    await app.close();
+  }
+}
 
 async function verifyApi(db: Client, id: string, reference: ReturnType<typeof frontendReference>) {
   const app = buildApi(db);
@@ -153,12 +295,30 @@ async function verifyApi(db: Client, id: string, reference: ReturnType<typeof fr
         const status = reference.access(dest.name, name);
         counts[status]++;
         const stayDays = Number(reference.matrix[name][dest.name]) || null;
-        assert.deepEqual(row.destinations[dest.code], { status, stayDays });
+        assert.deepEqual(row.destinations[dest.code], {
+          status,
+          stayDays,
+          verification: 'dataset',
+          version: null,
+          conditions: null,
+          authorization: null,
+          sourceUrl: null,
+          checkedAt: null,
+          validFrom: null,
+          validTo: null,
+          expired: false,
+          reviewDue: false,
+        });
         if (code === 'IN' || dest.code === 'IN') {
           const info = (
             await get('/passports/' + code + '/destinations/' + dest.code + release)
           ).json();
           assert.deepEqual(info, {
+            verification: 'dataset',
+            version: null,
+            authorization: null,
+            expired: false,
+            reviewDue: false,
             origin: code,
             destination: dest.code,
             release: id,
@@ -202,6 +362,11 @@ async function verifyApi(db: Client, id: string, reference: ReturnType<typeof fr
       assert.equal((await get('/rankings' + release)).json().available, false);
       assert.equal((await app.inject(url)).json().score, null);
       assert.equal((await get('/passports/IN/destinations/TH' + release)).json().status, 'unknown');
+      await db.query("DELETE FROM policy WHERE origin='IN' AND dest='TH'");
+      assert.equal(
+        (await get('/passports/IN/destinations/TH' + release)).json().verification,
+        'unavailable',
+      );
       await db.query('DELETE FROM publication');
       assert.equal((await conditional()).statusCode, 410);
     } finally {
