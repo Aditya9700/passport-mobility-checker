@@ -1,6 +1,14 @@
+FROM node:22-alpine AS site
+WORKDIR /site
+COPY apps/web/style.css apps/web/app.js apps/web/policy-client.js apps/web/visa-rules.js ./
+COPY apps/web/assets/*.json apps/web/assets/*.js ./assets/
+COPY apps/web/assets/passports ./assets/passports
+COPY apps/web/assets/flags ./assets/flags
+
+
 FROM nginxinc/nginx-unprivileged:stable-alpine
 COPY infra/nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY apps/web/ /usr/share/nginx/html/
+COPY --from=site /site/ /usr/share/nginx/html/
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=3s --retries=3 \
   CMD wget -q -O - http://127.0.0.1:8080/healthz || exit 1

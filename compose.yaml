@@ -1,15 +1,122 @@
+name: atlas-private
+
+x-node: &node
+  build:
+    context: .
+    dockerfile: infra/docker/api.Dockerfile
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  tmpfs: [/tmp]
+
+x-database: &database
+  PGHOST: db
+  PGDATABASE: atlas
+  PGPORT: '5432'
+
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_PASSWORD: ${ATLAS_DB_PASSWORD:?Set ATLAS_DB_PASSWORD}
+      ATLAS_READER_PASSWORD: ${ATLAS_READER_PASSWORD:?Set ATLAS_READER_PASSWORD}
+      ATLAS_WRITER_PASSWORD: ${ATLAS_WRITER_PASSWORD:?Set ATLAS_WRITER_PASSWORD}
+    volumes:
+      - atlas-data:/var/lib/postgresql/data
+      - ./infra/docker/roles.sql:/docker-entrypoint-initdb.d/roles.sql:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'atlas']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *node
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      target: migration
+    command: ['node', 'cli.ts', 'migrate-private']
+    environment:
+      <<: *database
+      PGUSER: postgres
+      ATLAS_EDITOR_PASSWORD: ${ATLAS_EDITOR_PASSWORD:-}
+      ATLAS_MONITOR_PASSWORD: ${ATLAS_MONITOR_PASSWORD:-}
+      PGPASSWORD: ${ATLAS_DB_PASSWORD}
+    depends_on:
+      db: { condition: service_healthy }
+
+  seed:
+    <<: *node
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      target: importer
+    command: ['node', 'cli.ts', 'prepare-archive']
+    environment:
+      <<: *database
+      PGUSER: atlas_writer
+      PGPASSWORD: ${ATLAS_WRITER_PASSWORD}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    <<: *node
+    environment:
+      <<: *database
+      PGUSER: atlas_reader
+      PGPASSWORD: ${ATLAS_READER_PASSWORD}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      PUBLIC_INDEXING: ${PUBLIC_INDEXING:-false}
+      PUBLIC_VERSIONS: ${PUBLIC_VERSIONS:-}
+      ATLAS_API_HOST: 0.0.0.0
+      ATLAS_EDITOR_PASSWORD: ${ATLAS_EDITOR_PASSWORD:-}
+      ATLAS_ADMIN_HASH: ${ATLAS_ADMIN_HASH:-}
+      ATLAS_LOCAL_HTTP: ${ATLAS_LOCAL_HTTP:-true}
+      ATLAS_UPDATE_HOUR: ${ATLAS_UPDATE_HOUR:-2}
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/health/ready').then(r=>process.exit(r.ok?0:1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  monitor:
+    <<: *node
+    profiles: [editor]
+    command: ['node', 'worker.ts', '--schedule']
+    restart: unless-stopped
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    environment:
+      <<: *database
+      PGUSER: atlas_monitor
+      PGPASSWORD: ${ATLAS_MONITOR_PASSWORD:-}
+      ATLAS_UPDATE_HOUR: ${ATLAS_UPDATE_HOUR:-2}
+
   web:
     build:
       context: .
       dockerfile: infra/docker/web.Dockerfile
+    depends_on:
+      api: { condition: service_healthy }
     ports:
-      - '${ATLAS_BIND_ADDRESS:-127.0.0.1}:${ATLAS_PORT:-8080}:8080'
+      - '127.0.0.1:${ATLAS_PORT:-8080}:8080'
     restart: unless-stopped
     read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+volumes:
+  atlas-data:

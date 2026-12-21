@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Passport Clarity · Visa policies</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/visa-rules.js"></script>
+    <script defer src="/admin/admin.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Passport Clarity home"
+        ><span class="brand-mark"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18M5 6.5h14M5 17.5h14" /></svg></span
+        >Passport Clarity<span class="brand-period">.</span></a
+      >
+      <nav id="tabs" class="glass nav" hidden>
+        <button class="nav-item" id="policies">Visa policies</button
+        ><button class="nav-item" id="routes">Visa routes</button
+        ><button class="nav-item" id="monitor">Monitoring</button>
+      </nav>
+      <button class="glass search-button" id="logout" hidden>Sign out</button>
+    </header>
+    <div class="workspace">
+      <p id="message" role="status"></p>
+      <form id="login" class="glass" hidden>
+        <h1>Admin <em>sign in</em></h1>
+        <label
+          >Password<input required type="password" id="password" autocomplete="current-password"
+        /></label>
+        <button class="primary">Sign in</button>
+      </form>
+      <section id="desk" hidden>
+        <div class="heading">
+          <div>
+            <small>INDIAN PASSPORT · TOURISM</small>
+            <h1 id="title"></h1>
+          </div>
+          <input
+            type="search"
+            placeholder="Search destinations"
+            aria-label="Search destinations"
+            id="search"
+          />
+          <button class="primary" id="check" hidden>Check now</button>
+        </div>
+        <div id="route-controls" hidden>
+          <select id="visa-select" aria-label="Supporting visa"></select>
+          <button class="primary" id="add-route">+ Add destination</button>
+        </div>
+        <div class="glass panel" id="list"></div>
+      </section>
+    </div>
+    <dialog id="route-sheet" class="glass">
+      <form id="route-form">
+        <small id="route-visa"></small>
+        <h2 id="route-title"></h2>
+        <label>Destination<select name="dest" required></select></label>
+        <label>Entry type<select name="status" required></select></label>
+        <label
+          >Permitted stay<input
+            name="stay"
+            required
+            maxlength="120"
+            placeholder="e.g. 90 days in 180 or Stay not specified"
+        /></label>
+        <label
+          >Requirements and conditions<textarea
+            name="conditions"
+            rows="4"
+            maxlength="1500"
+          ></textarea>
+        </label>
+        <label
+          >Source link (optional)<input
+            name="source"
+            type="url"
+            pattern="https://.+"
+            maxlength="2048"
+            placeholder="https://"
+        /></label>
+        <p id="route-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="route-cancel">Cancel</button
+          ><button class="primary" id="route-save">Save route</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sheet" class="glass">
+      <form id="editor">
+        <small>INDIAN PASSPORT</small>
+        <h2 id="destination"></h2>
+        <label>Visa policy<select name="status" required></select></label>
+        <label
+          >Maximum stay in days<input
+            name="stay"
+            type="number"
+            min="1"
+            max="3650"
+            placeholder="Optional"
+        /></label>
+        <label
+          >Conditions<textarea name="conditions" maxlength="1500" placeholder="Optional"></textarea>
+        </label>
+        <details id="verification">
+          <summary>Verify this version (optional)</summary>
+          <p>
+            For a short tourist visit on an ordinary Indian passport, record all material conditions
+            above. Saving without verification creates a manual version and withdraws any previous
+            guide.
+          </p>
+          <label
+            >Official or authorized source<input
+              type="url"
+              name="evidence"
+              maxlength="2048"
+              placeholder="https://"
+          /></label>
+          <label>Date checked (UTC)<input type="date" name="verified" /></label>
+          <label>Effective from<input type="date" name="starts" /></label>
+          <label>Valid through<input type="date" name="ends" /></label>
+          <label
+            ><input type="checkbox" name="confirmed" /> I checked the source and confirmed these
+            rules.</label
+          >
+        </details>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="publish">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

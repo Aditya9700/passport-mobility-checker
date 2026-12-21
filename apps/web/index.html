@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#edf4f4" />
-    <title>Atlas — A world of possibilities</title>
+    <title>Passport Clarity | Visa Requirements by Passport</title>
     <meta
       name="description"
       content="Explore the world through your passport. An interactive globe of visa-free travel, visas on arrival, e-visas and more."
@@ -12,11 +12,14 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="assets/d3.min.js"></script>
     <script defer src="assets/topojson.min.js"></script>
+    <script defer src="policy-client.js"></script>
+    <script defer src="visa-rules.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
     <svg class="icon-library" aria-hidden="true">
       <defs>
+        <symbol id="rank-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
         <symbol id="globe-icon" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9" />
           <ellipse cx="12" cy="12" rx="4" ry="9" />
@@ -53,59 +56,97 @@
       </defs>
     </svg>
     <header class="topbar">
-      <a href="./" class="brand" aria-label="Atlas home"
+      <a href="./" class="brand" aria-label="Passport Clarity home"
         ><span class="brand-mark"
           ><svg><use href="#globe-icon" /></svg></span
-        >atlas<span class="brand-period">.</span></a
+        >Passport Clarity<span class="brand-period">.</span></a
       >
       <nav aria-label="Main navigation" class="glass nav">
         <button class="nav-item active" id="explore-nav">Explore</button
         ><button class="nav-item" id="rankings-nav">Passport rankings</button
-        ><button class="nav-item" id="about-nav">About Atlas</button>
+        ><button class="nav-item" id="about-nav">About</button>
       </nav>
-      <button class="glass search-button" id="search-open" aria-label="Find a destination">
+      <button
+        class="glass search-button"
+        id="search-open"
+        popovertarget="destination-search"
+        aria-label="Find a destination"
+      >
         <svg><use href="#search-icon" /></svg><span>Find a destination</span><kbd>/</kbd>
       </button>
     </header>
+    <div popover id="destination-search" role="search">
+      <input
+        type="search"
+        autofocus
+        id="destination-query"
+        class="modal-input"
+        placeholder="Find a destination…"
+        aria-label="Search destinations"
+        autocomplete="off"
+      />
+      <div class="country-results" id="suggestions"></div>
+    </div>
     <main data-view="globe">
       <div class="sidebar">
         <section class="intro">
           <div class="eyebrow"><span></span> CURIOSITY HAS NO BORDERS</div>
-          <h1>One passport.<br />A world of <em>possibilities.</em></h1>
-          <p>See where your passport can take you.</p>
+          <h1>Check visa requirements <em>by passport</em></h1>
+          <p>
+            Choose a passport and destination to compare entry rules. Historical data may be
+            outdated.
+          </p>
         </section>
         <section class="passport-panel glass" aria-label="Your passport">
-          <div class="section-label">YOUR PASSPORT <span class="tiny-globe">↗</span></div>
-          <button class="passport-picker" id="passport-open">
-            <span id="passport-flag" class="flag">🇮🇳</span
-            ><span><strong id="passport-name">India</strong><small>Ordinary passport</small></span
-            ><svg><use href="#chevron-icon" /></svg>
-          </button>
+          <div class="section-label">Your passport</div>
           <div class="passport-summary">
-            <div class="passport-book" id="passport-book">
-              <div class="passport-country" id="book-name">REPUBLIC OF INDIA</div>
-              <svg class="passport-emblem"><use href="#globe-icon" /></svg>
-              <div class="passport-title">PASSPORT</div>
-              <div class="passport-chip">▣</div>
-            </div>
-            <div class="score">
-              <div class="score-number" id="score-number">—</div>
-              <span>destinations accessible</span
-              ><button class="score-help" id="score-help">
-                <svg><use href="#info-icon" /></svg> How we calculate this
+            <button
+              class="passport-book"
+              id="passport-book"
+              aria-haspopup="dialog"
+              aria-label="View passport cover"
+            ></button>
+            <div class="passport-info">
+              <button class="passport-picker" id="passport-open">
+                <span id="passport-flag" class="flag"></span
+                ><span
+                  ><strong id="passport-name">India</strong><small>Ordinary passport</small></span
+                ><svg><use href="#chevron-icon" /></svg>
               </button>
+              <div class="score">
+                <div class="score-number" id="score-number">—</div>
+                <span id="score-caption">destinations accessible</span
+                ><button class="score-help" id="score-help">
+                  <svg><use href="#info-icon" /></svg> How it works
+                </button>
+              </div>
             </div>
           </div>
+          <div id="policy-status" role="status" hidden></div>
+          <small id="route-warning" hidden>Visa combinations unavailable. Refresh to retry.</small>
           <div class="mobility-track" id="mobility-track"></div>
           <div class="coverage">
-            <span>World within reach</span><strong id="coverage-value">—</strong>
+            <span>World coverage</span><strong id="coverage-value">—</strong>
           </div>
+          <section id="visa-panel" hidden aria-label="Additional visas">
+            <strong>Add a visa</strong> <span class="optional-visa">Optional</span>
+            <p>Select your valid multiple-entry visitor visas.</p>
+            <div id="visa-options"></div>
+            <div id="visa-summary" hidden>
+              <button id="visa-results" aria-pressed="false"></button>
+              <button id="visa-clear">Clear</button>
+              <p>
+                Guide estimates only. Select a destination for dates and conditions. Territories
+                appear in the list only.
+              </p>
+            </div>
+          </section>
         </section>
-        <section class="access-panel" aria-label="Access breakdown">
-          <div class="breakdown-title">A LITTLE LESS PAPERWORK.<br />A LOT MORE WORLD.</div>
+        <section class="access-panel glass" aria-label="Access breakdown">
+          <div class="breakdown-title">Access breakdown</div>
           <div class="stats-grid" id="stats-grid"></div>
           <button class="all-destinations" id="destinations-open">
-            Explore all destinations <svg><use href="#list-icon" /></svg>
+            View all destinations <svg><use href="#list-icon" /></svg>
           </button>
         </section>
       </div>
@@ -136,8 +177,8 @@
             </button>
           </div>
           <div class="globe-hint" id="map-hint">
-            <svg><use href="#compass-icon" /></svg> Drag to explore <span>·</span> Scroll to zoom
-            <span>·</span> Click a country
+            <svg><use href="#compass-icon" /></svg> Drag to explore <span>·</span> Ctrl + scroll to
+            zoom <span>·</span> Click a country
           </div>
           <div id="inline-list" hidden>
             <div class="inline-list-top">
@@ -174,7 +215,7 @@
             </button>
           </div>
           <div class="destination-title">
-            <span id="destination-flag">🇹🇭</span>
+            <span id="destination-flag"></span>
             <div>
               <h2 id="destination-name">Thailand</h2>
               <span id="destination-region">Southeast Asia</span>
@@ -188,21 +229,232 @@
             <div><span>Visa fee</span><strong id="destination-fee">Not in dataset</strong></div>
           </div>
           <button class="use-passport" id="use-passport">
-            Explore with this passport <svg><use href="#globe-icon" /></svg></button
+            Use this passport <svg><use href="#globe-icon" /></svg></button
           ><small class="snapshot-note">Snapshot data · Verify before travel</small>
         </aside>
       </div>
     </main>
+    <main class="info-page" id="rankings" hidden>
+      <div class="rank-intro">
+        <div>
+          <span class="eyebrow"><span></span> GLOBAL MOBILITY</span>
+          <h1>Passport <em>rankings</em></h1>
+        </div>
+        <button id="rank-help">
+          <svg><use href="#info-icon" /></svg> How rankings work
+        </button>
+      </div>
+      <div id="ranking-results"></div>
+      <template id="rank-template">
+        <section id="comparison" aria-label="Compare two passports">
+          <div class="compare-grid"></div>
+          <p id="compare-summary" aria-live="polite"></p>
+        </section>
+        <section class="rank-board glass" aria-label="World rankings">
+          <div class="rank-tools">
+            <h2>All passports <span id="rank-count" aria-live="polite"></span></h2>
+            <label
+              ><svg><use href="#search-icon" /></svg
+              ><input
+                id="rank-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Find a passport"
+                aria-label="Find a passport"
+            /></label>
+            <select id="rank-region" aria-label="Filter by region">
+              <option value="">All regions</option>
+            </select>
+          </div>
+          <div class="rank-columns">
+            <button data-order="rank">Rank</button>
+            <button data-order="name">Passport</button>
+            <span>World coverage</span>
+            <button data-order="score">Destinations</button>
+            <span>Compare</span>
+          </div>
+          <div id="rank-list"></div>
+          <div id="rank-empty" hidden>
+            No passports match your search. <button>Clear filters</button>
+          </div>
+        </section>
+      </template>
+    </main>
+    <main class="info-page" id="about" hidden>
+      <section class="about-hero glass">
+        <div class="about-intro">
+          <span class="eyebrow"><span></span> PASSPORT EXPLORER</span>
+          <h1>About <em>Passport Clarity</em></h1>
+          <p>
+            Where can your passport take you? Explore entry requirements for
+            <strong id="passport-count"></strong> passports, compare destinations and see which
+            visas you can use on your next trip.
+          </p>
+          <div class="about-actions">
+            <button id="about-explore">
+              <svg><use href="#globe-icon" /></svg>Explore the globe
+            </button>
+            <button id="about-compare">Compare passports <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <svg class="about-earth" viewBox="0 0 480 360" aria-hidden="true">
+          <defs>
+            <radialGradient id="sea" cx="37%" cy="31%" r="70%">
+              <stop stop-color="#fff" />
+              <stop offset=".78" stop-color="#e4f1ef" />
+              <stop offset="1" stop-color="#aed3cf" />
+            </radialGradient>
+          </defs>
+          <circle
+            cx="264"
+            cy="215"
+            r="213"
+            stroke="#8bbfb9"
+            stroke-opacity=".36"
+            stroke-width="1"
+          />
+          <circle cx="264" cy="215" r="192" fill="url(#sea)" stroke="white" />
+          <path id="about-grid" stroke="#6da19d" opacity=".3" stroke-width=".7" />
+          <g id="about-land" stroke="#f4faf9" stroke-width=".65"></g>
+          <path
+            d="M58 259 Q102 65 327 103"
+            stroke="#256e67"
+            stroke-dasharray="5 7"
+            stroke-width="2"
+          />
+          <circle cx="58" cy="259" r="6" fill="#256e67" stroke="white" stroke-width="3" />
+          <g transform="translate(329 103) rotate(50)">
+            <circle r="24" fill="#236e67" stroke="#ffffff" stroke-width="3" />
+            <use
+              href="#plane-icon"
+              x="-12"
+              y="-12"
+              width="24"
+              height="24"
+              stroke="white"
+              fill="white"
+            />
+          </g>
+        </svg>
+      </section>
+      <div class="about-guides">
+        <section class="glass">
+          <h2>Reading the map</h2>
+          <p>
+            Choose a passport, then select a country to see the permitted stay and conditions in
+            Destination Spotlight.
+          </p>
+          <dl class="access-key">
+            <div>
+              <dt><i class="dot free"></i>Visa-free</dt>
+              <dd>No visa application needed.</dd>
+            </div>
+            <div>
+              <dt><i class="dot arrival"></i>Visa on arrival</dt>
+              <dd>Apply at the border.</dd>
+            </div>
+            <div>
+              <dt><i class="dot eta"></i>eTA</dt>
+              <dd>Get travel authorization online.</dd>
+            </div>
+            <div>
+              <dt><i class="dot evisa"></i>e-Visa</dt>
+              <dd>Get a visa online before travel.</dd>
+            </div>
+            <div>
+              <dt><i class="dot required"></i>Visa required</dt>
+              <dd>Arrange a visa before departure.</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="glass">
+          <h2>How the score works</h2>
+          <p>
+            Each destination counts once. The score adds visa-free, visa-on-arrival and eTA
+            destinations. Passports with equal scores share a rank.
+          </p>
+          <div id="about-score" hidden>
+            <div class="about-example">
+              <div id="example-book"></div>
+              <div>
+                <strong id="example-country"></strong>
+                <div><b id="example-total"></b> destinations</div>
+              </div>
+            </div>
+            <div class="compare-types" id="example-types"></div>
+          </div>
+          <p class="score-note">
+            Rankings exclude the issuing country, e-Visas and any extra visas you add.
+          </p>
+        </section>
+      </div>
+      <section class="glass about-questions">
+        <h2>Before you travel</h2>
+        <details>
+          <summary>Can I include a visa I already hold?</summary>
+          <p>
+            With an Indian passport selected, add a valid multiple-entry US B1/B2, Schengen or UK
+            Visitor visa. Choose “View visa routes” to see possible destinations. Check whether your
+            visa needs prior use or a minimum remaining validity. Transit access only applies to an
+            eligible onward journey.
+          </p>
+        </details>
+        <details>
+          <summary>How current are the entry requirements?</summary>
+          <p>
+            Passport Clarity starts with a historical passport dataset. Some Indian passport routes
+            have manual updates. Rules can change, and fees, processing times and exemptions may be
+            incomplete. Confirm your trip purpose, passport validity and entry conditions with the
+            destination’s immigration authority or embassy before booking.
+          </p>
+        </details>
+        <details>
+          <summary>Where does the information come from?</summary>
+          <p>
+            Passport Clarity uses open passport and map data. Other indexes use different scoring
+            methods, so their rankings may differ.
+          </p>
+          <p class="about-links">
+            <a
+              href="https://www.henleyglobal.com/passport-index/methodology"
+              target="_blank"
+              rel="noopener"
+              >Henley Passport Index methodology</a
+            ><br /><a href="https://www.passportindex.org/faq/" target="_blank" rel="noopener"
+              >Passport Index visa categories</a
+            ><br /><a
+              href="https://github.com/ilyankou/passport-index-dataset"
+              target="_blank"
+              rel="noopener"
+              >Ilya Ilyankou’s open passport dataset (MIT)</a
+            ><br /><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener"
+              >World Atlas / Natural Earth map geometry</a
+            >
+          </p>
+          <p>Passport Clarity is independent of Henley, Arton Capital and Apple.</p>
+        </details>
+        <details id="cover-credits">
+          <summary>Passport cover credits</summary>
+          <p>
+            Wikimedia Commons thumbnails show different editions. Where a reusable cover was
+            unavailable, Passport Clarity created an illustration using the credited national
+            emblem. Illustrations use the emblem’s license where applicable.
+          </p>
+          <ul></ul>
+        </details>
+      </section>
+    </main>
     <footer>
-      <span>More places. More possibilities.</span
+      <span>Passport Clarity</span
       ><button id="data-info">
-        <svg><use href="#info-icon" /></svg> Prototype · January 2025 data</button
-      ><span>Made for the curious.</span>
+        <svg><use href="#info-icon" /></svg> Prototype · January 2025 data
+      </button>
+      <div><!-- guides --></div>
     </footer>
     <dialog id="modal" class="glass">
       <div class="modal-header">
         <div>
-          <span class="eyebrow" id="modal-eyebrow">EXPLORE ATLAS</span>
+          <span class="eyebrow" id="modal-eyebrow">EXPLORE PASSPORT CLARITY</span>
           <h2 id="modal-title">Choose your passport</h2>
         </div>
         <button class="icon-button" id="modal-close" aria-label="Close dialog">
