@@ -114,3 +114,41 @@ uses the existing country code and a shared country slug. For example,
 in the explorer. Public Docker serves only approved independent records. Static
 previews contain no visa entries. All 199 canonical profiles stay in the
 production sitemap. See [release restrictions](data-sources.md).
+
+## Cloudflare Pages preview
+
+The [live preview](https://passport-clarity-preview.pages.dev/) uses Direct Upload.
+With Node 22.19.0, run `npm ci`, `npm run build:pages`, then
+`npx wrangler@4.177.0 pages dev dist-pages --port 8797`. In another terminal run
+`node scripts/pages-test.mjs` with Chrome installed. The preview uses the empty
+approved release described in [data sources](data-sources.md). It shows unknown
+coverage, no rankings and no archive records. The explorer runs entirely in the
+browser. The build excludes the API, admin, matrix and supplemental rules.
+
+To update the existing project after testing, use
+`npx wrangler@4.177.0 pages deploy dist-pages --project-name passport-clarity-preview --branch codex/cloudflare-pages`.
+Check it with `node scripts/pages-test.mjs https://passport-clarity-preview.pages.dev`.
+Do not upload the repository or the normal dist folder.
+
+### Automatic Git builds
+
+[Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
+requires a separate project from [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+After the reviewed branch is pushed, open Workers & Pages → Create application →
+Pages (or Continue to Pages) → Import an existing Git repository. Connect GitHub
+and select Aditya9700/passport-mobility-checker. Use the following settings and
+select Save and Deploy. Limit automatic builds to the reviewed branch.
+
+| Setting                                                                              | Value                                            |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Project                                                                              | passport-clarity if available                    |
+| Production branch                                                                    | codex/cloudflare-pages                           |
+| Framework preset                                                                     | None                                             |
+| Root                                                                                 | Leave blank for repository root                  |
+| Build command                                                                        | npm run build:pages                              |
+| Build output directory                                                               | dist-pages                                       |
+| [Build variable](https://developers.cloudflare.com/pages/configuration/build-image/) | NODE_VERSION=22.19.0 for production and previews |
+
+No secrets are needed. Keep the [noindex header](https://developers.cloudflare.com/pages/configuration/headers/)
+and [top-level 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
+The build checks the [Free plan limits](https://developers.cloudflare.com/pages/platform/limits/).
