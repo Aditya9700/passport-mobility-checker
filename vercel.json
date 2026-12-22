@@ -4,6 +4,7 @@
   "git": {
     "deploymentEnabled": {
       "codex/private-archive": false,
+      "codex/cloudflare-pages": false,
       "codex/passport-clarity-launch": false
     }
   },

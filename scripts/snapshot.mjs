@@ -25,6 +25,6 @@ export function snapshot(path) {
       const value = row[c.name];
       const status = Number(value) > 0 ? 'free' : statuses[value];
       if (!status) throw Error('Unknown archive category for ' + country.code + ' to ' + c.code);
-      return { dest: c.code, status };
+      return { dest: c.code, status, stay_days: Number(value) > 0 ? Number(value) : null };
     });
 }

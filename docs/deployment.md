@@ -115,15 +115,12 @@ in the explorer. Public Docker serves only approved independent records. Static
 previews contain no visa entries. All 199 canonical profiles stay in the
 production sitemap. See [release restrictions](data-sources.md).
 
-## Cloudflare Pages preview
+## Cloudflare Pages production
 
-The [live preview](https://passport-clarity-preview.pages.dev/) uses Direct Upload.
+The [live site](https://passport-clarity-preview.pages.dev/) uses Direct Upload.
 With Node 22.19.0, run `npm ci`, `npm run build:pages`, then
 `npx wrangler@4.177.0 pages dev dist-pages --port 8797`. In another terminal run
-`node scripts/pages-test.mjs` with Chrome installed. The preview uses the empty
-approved release described in [data sources](data-sources.md). It shows unknown
-coverage, no rankings and no archive records. The explorer runs entirely in the
-browser. The build excludes the API, admin, matrix and supplemental rules.
+`node scripts/pages-test.mjs` with Chrome installed. The owner-authorized [data release](data-sources.md) powers the explorer and profiles. The build excludes the original CSV, admin and API. Changes to saved corrections must be carried into scripts/pages.mjs and rebuilt. The production hostname is fixed for canonical URLs, robots and the sitemap.
 
 To update the existing project after testing, use
 `npx wrangler@4.177.0 pages deploy dist-pages --project-name passport-clarity-preview --branch codex/cloudflare-pages`.
@@ -149,6 +146,5 @@ select Save and Deploy. Limit automatic builds to the reviewed branch.
 | Build output directory                                                               | dist-pages                                       |
 | [Build variable](https://developers.cloudflare.com/pages/configuration/build-image/) | NODE_VERSION=22.19.0 for production and previews |
 
-No secrets are needed. Keep the [noindex header](https://developers.cloudflare.com/pages/configuration/headers/)
-and [top-level 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
+No secrets are needed. Keep production indexable and retain the [top-level 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 The build checks the [Free plan limits](https://developers.cloudflare.com/pages/platform/limits/).

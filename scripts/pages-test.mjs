@@ -25,11 +25,22 @@ try {
   ]) {
     const res = await p.goto(base + path, { waitUntil: 'domcontentloaded' });
     assert.equal(res.status(), path.includes('not-a-passport') ? 404 : 200, path);
-    assert.match(res.headers()['x-robots-tag'] || '', /noindex/);
+    assert.doesNotMatch(res.headers()['x-robots-tag'] || '', /noindex/);
+    if (res.status() === 200)
+      assert.equal(
+        await p.locator('link[rel=canonical]').getAttribute('href'),
+        'https://passport-clarity-preview.pages.dev' + path,
+      );
     assert.match(await p.innerText('body'), /12 January 2025/);
     if (path === '/passports/canada/') assert.equal((await p.reload()).status(), 200);
   }
   await p.waitForSelector('#passport-book[data-code="IN"] img');
+  await p.waitForSelector('#score-number:text-is("58")');
+  await p.keyboard.press('/');
+  await p.fill('#destination-query', 'Hong Kong');
+  await p.keyboard.press('Enter');
+  await p.waitForSelector('#destination-stay:text-is("14 days")');
+  assert.match(await p.innerText('#destination-copy'), /PAR/);
   await p.click('#passport-open');
   await p.click('#modal [data-country="Canada"]');
   await p.waitForSelector('#passport-name:text-is("Canada")');
@@ -39,6 +50,19 @@ try {
   await p.click('#globe-view');
   await p.goto(base + '/?passport=JP');
   await p.waitForSelector('#passport-name:text-is("Japan")');
+  await p.click('#rankings-nav');
+  await p.waitForSelector('#rank-list .rank-open');
+  const xml = await (await p.request.get(base + '/sitemap.xml')).text();
+  assert.equal(
+    new Set(
+      [
+        ...xml.matchAll(
+          /<loc>https:\/\/passport-clarity-preview\.pages\.dev(\/passports\/[^/]+\/)<\/loc>/g,
+        ),
+      ].map((m) => m[1]),
+    ).size,
+    199,
+  );
   assert.deepEqual(issues, []);
   console.log('Pages checks passed', base);
 } finally {

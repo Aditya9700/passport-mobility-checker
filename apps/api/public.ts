@@ -118,7 +118,7 @@ function historical(entries: Entry[], excluded: Set<string>) {
   });
   return (
     (updates ? '<h2>Editorial updates</h2>' + updates : '') +
-    '<section><h2>12 January 2025 archive</h2><p>These historical categories may have changed. Confirm the rules with the destination authority before booking. The explorer may include more recent edits.</p>' +
+    '<section><h2>12 January 2025 archive</h2><p>These historical categories may have changed. Confirm the rules with the destination authority before booking. Editorial updates are listed separately.</p>' +
     groups.join('') +
     '<p>' +
     link('/methodology/', 'Data source and category definitions') +
@@ -298,7 +298,9 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
       heading = 'Indian Passport Visa Requirements';
       description =
         'Check visa information for Indian passport holders and review separately dated short-visit guides where available.';
-      body = `<p>${details.length} verified destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
+      body = entries.length
+        ? ''
+        : `<p>${details.length} verified destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
       for (const [key, label] of Object.entries(answers)) {
         const group = details.filter((d) => d.status === key);
         if (group.length)
@@ -307,7 +309,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     } else {
       heading = passport.name + ' Passport Visa Requirements';
       description =
-        'Check visa information and publication coverage for passport holders from ' +
+        'Explore visa requirements and destination categories for passport holders from ' +
         passport.name +
         '. Confirm current requirements with the destination authority.';
     }
@@ -342,7 +344,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     heading = 'How we check visa rules and score passports';
     description =
       'Learn how Passport Clarity separates current evidence from historical visa data and calculates mobility scores.';
-    body = `<h2>Evidence and updates</h2><p>Public results exclude archive estimates. The private archive uses the ${link('https://github.com/ilyankou/passport-index-dataset', '12 January 2025 passport dataset')}. Manual edits may lack supporting evidence. Unknown means we cannot determine the rule. Neither the archive nor an unverified edit qualifies for a destination guide.</p><p>Guides require editorial approval for ordinary Indian passports, dated official or authorized evidence and current conditions. We withdraw them when superseded, 30 days after verification or within 14 days of expiry, whichever comes first. An alert alone never changes a rule.</p><h2>What counts toward a score?</h2><p>One point per destination for visa-free entry, a visa obtained on arrival or electronic travel authorization before departure. An e-Visa is a visa applied for online and earns no point. Other advance visas, conditional access, restricted entry and extra visas earn none. We exclude the issuing country and give equal scores the same rank.</p><p>${link('/#rankings', 'Explorer rankings')} mix historical data with India updates. They are unsuitable for a current global comparison.</p>`;
+    body = `<h2>Evidence and updates</h2><p>The original snapshot comes from the ${link('https://github.com/ilyankou/passport-index-dataset', '12 January 2025 passport dataset')}. Manual edits may lack supporting evidence. Unknown means we cannot determine the rule. Neither the archive nor an unverified edit qualifies for a destination guide.</p><p>Guides require editorial approval for ordinary Indian passports, dated official or authorized evidence and current conditions. We withdraw them when superseded, 30 days after verification or within 14 days of expiry, whichever comes first. An alert alone never changes a rule.</p><h2>What counts toward a score?</h2><p>One point per destination for visa-free entry, a visa obtained on arrival or electronic travel authorization before departure. An e-Visa is a visa applied for online and earns no point. Other advance visas, conditional access, restricted entry and extra visas earn none. We exclude the issuing country and give equal scores the same rank.</p><p>${link('/#rankings', 'Explorer rankings')} mix historical data with India updates. They are unsuitable for a current global comparison.</p>`;
   } else if (path === '/about/') {
     heading = 'About ' + brand;
     description =

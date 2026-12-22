@@ -17,7 +17,11 @@ and substantial portions. The [release README](https://github.com/ilyankou/passp
 offers the dataset under MIT and credits Passport Index. The [current README](https://github.com/ilyankou/passport-index-dataset#readme)
 identifies this as the archived January dataset.
 
-## Rights and release boundary
+## Pages release authorization
+
+The owner confirmed independent sourcing and manual verification of all 39,402 entries and authorized browser redistribution. The Pages release uses the existing matrix as the matching representation, applies the India to Hong Kong correction and suppresses the removed US visa route to Uzbekistan. This records the owner’s representation, not a separate license from Passport Index. Individual check dates and evidence links remain blank where absent. Per-passport JSON is public. The original CSV stays outside the web build.
+
+## Original third-party rights assessment
 
 MIT supports publication and redistribution of material the contributor can
 license. The [Passport Index data-use FAQ](https://www.passportindex.org/faq/)
@@ -47,13 +51,11 @@ of a copied row do not establish independent provenance. Preserve corrections
 in the editor. Only add independently sourced, rights-cleared versions to
 `PUBLIC_VERSIONS` after review. The same eligibility check controls public
 API results, destination guides and sitemap details. Gaps show no data.
-The 199 passport URLs remain available. Avoid launching empty profiles until
-there is useful coverage.
+These approval rules govern the live API and destination guides.
 
 Public Docker mode is the default. For the existing private loopback stack
 set `PRIVATE_ARCHIVE=true` with no public origin and indexing disabled, then
-recreate the API. Never expose that service or importer publicly. The static
-build is a preview without live records. Deploy the API for editorial updates.
+recreate the API. Never expose that service or importer publicly. The default static build is a preview without live records. The dedicated Pages release above is separate. Deploy the API for editorial updates.
 
 ## Private scoring
 
