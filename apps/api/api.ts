@@ -26,7 +26,7 @@ class ApiError extends Error {
   }
 }
 
-export function buildApi(db: Client | Pool) {
+export function buildApi(db: Client | Pool, approved?: () => Promise<Set<string>>) {
   const app = Fastify({
     exposeHeadRoutes: false,
     ajv: { customOptions: { removeAdditional: false } },
@@ -68,11 +68,14 @@ export function buildApi(db: Client | Pool) {
     return payload;
   });
 
-  app.get(
-    prefix + '/visa-routes',
-    async () =>
-      (await db.query('SELECT visa,dest,rule,revision FROM visa_route_override ORDER BY visa,dest'))
-        .rows,
+  app.get(prefix + '/visa-routes', async () =>
+    approved
+      ? []
+      : (
+          await db.query(
+            'SELECT visa,dest,rule,revision FROM visa_route_override ORDER BY visa,dest',
+          )
+        ).rows,
   );
 
   async function active(requested?: string) {
@@ -93,7 +96,13 @@ export function buildApi(db: Client | Pool) {
       throw new ApiError(404, 'UNKNOWN_RELEASE', 'Unknown release');
     }
     if (!data) throw new ApiError(503, 'UNAVAILABLE', 'No active archive');
-    return { ...data, mode: 'archive', reviewBy: null };
+    return {
+      ...data,
+      ...(approved
+        ? { rankingsAvailable: false, mode: 'public', attribution: null }
+        : { mode: 'archive' }),
+      reviewBy: null,
+    };
   }
 
   app.get('/health/live', async () => ({ status: 'ok' }));
@@ -138,6 +147,26 @@ export function buildApi(db: Client | Pool) {
     const total = data.countryCodes.length - 1;
     if (rows.length !== (destination ? 1 : total))
       throw new ApiError(503, 'INCOMPLETE', 'Missing archive records');
+    if (approved) {
+      const versions = origin === 'IN' ? await approved() : new Set<string>();
+      for (const [i, r] of rows.entries())
+        if (!versions.has(r.version))
+          rows[i] = {
+            dest: r.dest,
+            status: 'unknown',
+            verification: 'unavailable',
+            version: null,
+            stayDays: null,
+            conditions: null,
+            authorization: null,
+            sourceUrl: null,
+            checkedAt: null,
+            validFrom: null,
+            validTo: null,
+            expired: false,
+            reviewDue: false,
+          };
+    }
     if (destination) {
       const { dest, ...policy } = rows[0];
       return {

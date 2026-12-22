@@ -1,6 +1,7 @@
 FROM node:22-alpine AS site
 WORKDIR /site
 COPY apps/web/style.css apps/web/app.js apps/web/policy-client.js apps/web/visa-rules.js ./
+COPY apps/web/assets/LICENSE-dataset ./assets/
 COPY apps/web/assets/*.json apps/web/assets/*.js ./assets/
 COPY apps/web/assets/passports ./assets/passports
 COPY apps/web/assets/flags ./assets/flags

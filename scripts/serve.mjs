@@ -1,4 +1,3 @@
-import { snapshot } from './snapshot.mjs';
 import { render } from '../apps/api/public.ts';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -32,7 +31,7 @@ createServer(async (req, res) => {
         pathname,
       );
     if (page && !api) {
-      const result = render(pathname, [], false, snapshot(pathname));
+      const result = render(pathname, [], false);
       if (result.location) res.setHeader('Location', result.location);
       const body =
         production && result.status === 200
@@ -72,7 +71,7 @@ createServer(async (req, res) => {
       return;
     }
     const info = await stat(file);
-    if (!info.isFile()) throw new Error('Not a file');
+    if (file.toLowerCase().includes('matrix.csv') || !info.isFile()) throw new Error('Not a file');
     let body = await readFile(file);
     if (api && file.endsWith('index.html'))
       body = Buffer.from(body.toString().replace('<html lang="en">', '<html lang="en" data-api>'));

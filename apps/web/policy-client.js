@@ -1,6 +1,24 @@
 const apiMode = document.documentElement.hasAttribute('data-api');
 
 async function readPolicy(path, release, signal) {
+  if (document.documentElement.hasAttribute('data-preview')) {
+    const codes = countries.map((c) => c.code);
+    if (path === 'manifest')
+      return { release: 'preview', countryCodes: codes, mode: 'public', asOf: '2025-01-12' };
+    if (path === 'rankings') return { available: false };
+    const [, origin, , dest] = path.split('/');
+    const empty = { status: 'unknown', verification: 'unavailable', version: null };
+    if (dest) return empty;
+    return {
+      origin,
+      release,
+      total: codes.length - 1,
+      known: 0,
+      counts: { unknown: codes.length - 1 },
+      score: null,
+      destinations: Object.fromEntries(codes.filter((c) => c !== origin).map((c) => [c, empty])),
+    };
+  }
   const url = new URL('/api/v1/' + path, location.origin);
   if (release) url.searchParams.set('release', release);
   for (let attempt = 0; attempt < 2; attempt++) {

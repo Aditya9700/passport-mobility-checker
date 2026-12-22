@@ -1,4 +1,4 @@
-import { render, published, archiveEntries } from './public.ts';
+import { render, published, archiveEntries, privateArchive } from './public.ts';
 import { Pool } from 'pg';
 import { buildApi } from './api.ts';
 import { admin } from './admin.ts';
@@ -8,7 +8,10 @@ if (!connectionString && !process.env.PGHOST)
   throw new Error('Set ATLAS_PRIVATE_DATABASE_URL or PGHOST');
 const pool = new Pool({ connectionString, connectionTimeoutMillis: 3000, statement_timeout: 5000 });
 pool.on('error', () => console.error('Idle database connection lost'));
-const app = buildApi(pool);
+const app = buildApi(
+  pool,
+  privateArchive ? undefined : async () => new Set((await published(pool)).map((r) => r.version)),
+);
 
 for (const url of [
   '/',
@@ -47,7 +50,7 @@ for (const url of [
     },
   });
 }
-if (process.env.ATLAS_ADMIN_HASH) {
+if (privateArchive && process.env.ATLAS_ADMIN_HASH) {
   const editor = new Pool(
     process.env.ATLAS_EDITOR_PASSWORD
       ? {

@@ -6,6 +6,8 @@ An interactive passport mobility explorer with Globe, Atlas and List views, pass
 
 See the [Docker release and indexing checklist](docs/deployment.md#public-guides) for the live policy workflow. Static previews have indexing disabled.
 
+Read the [visa data release decision](docs/data-sources.md) before deployment. Static builds exclude visa records. Use private Docker mode for archive access and editing.
+
 ## Quick start
 
 Install Node.js LTS (version 22.18 or newer), extract this ZIP, and open a terminal in the folder containing this README:

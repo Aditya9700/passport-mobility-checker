@@ -17,11 +17,11 @@ npm run build
 npm run preview
 ```
 
-Deploy the contents of `dist/` to a static host, preserving asset paths. No provider credentials or environment variables are required. Google Fonts are loaded externally; map libraries and datasets are served locally.
+Deploy the contents of `dist/` to a static host, preserving asset paths. No provider credentials or environment variables are required. Google Fonts are loaded externally; map libraries are served locally. The preview excludes the visa matrix.
 
 ## Private Docker rehearsal
 
-Use a Linux container engine with Compose v2. From the repository root,
+For private rehearsal only, set `PRIVATE_ARCHIVE=true` in your ignored .env and leave PUBLIC_ORIGIN empty and PUBLIC_INDEXING disabled. This enables both the archive and the editor. Use a Linux container engine with Compose v2. From the repository root,
 generate a local .env once. The command refuses to overwrite an existing file.
 For an existing .env, add the missing settings shown in .env.example with
 separate random passwords.
@@ -111,10 +111,6 @@ preview local. Use `npm run dev:api` with a local API for live development.
 The alphabetical directory at `/passports/` links to 199 profiles. Each profile
 uses the existing country code and a shared country slug. For example,
 `/passports/canada/` opens the Canadian profile and `/?passport=CA` selects it
-in the explorer. Docker reads the historical categories from the active archive.
-Static builds use the matching bundled matrix. These lists describe January 2025
-and exclude manual edits. With production indexing enabled, the directory and all 199 profiles have
-self-referencing canonical URLs and appear in the sitemap, including profiles
-with only historical data. India shows approved guides separately and omits
-their destinations from the historical list. Individual destination guides
-still require approval. Local and static previews remain noindex.
+in the explorer. Public Docker serves only approved independent records. Static
+previews contain no visa entries. All 199 canonical profiles stay in the
+production sitemap. See [release restrictions](data-sources.md).

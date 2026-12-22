@@ -134,7 +134,11 @@ function matchesFilter(name) {
 }
 function updateVisaRoutes() {
   visaRoutes.clear();
-  const enabled = passport === 'India' && (!apiMode || currentRow?.origin === 'IN') && rules;
+  const enabled =
+    manifest?.mode !== 'public' &&
+    passport === 'India' &&
+    (!apiMode || currentRow?.origin === 'IN') &&
+    rules;
   $('#visa-panel').hidden = !enabled;
   if (enabled)
     for (const rule of rules.values()) {
@@ -245,7 +249,8 @@ async function selectPassport(name, rotate = true, refresh = false) {
         )
       )
         throw new Error('Invalid passport result');
-      if (code === 'IN') {
+      if (next.mode === 'public') rules = new Map();
+      else if (code === 'IN') {
         try {
           const edits = await readPolicy('visa-routes', null, signal);
           if (signal.aborted) return;
@@ -269,7 +274,7 @@ async function selectPassport(name, rotate = true, refresh = false) {
     const label =
       manifest.mode === 'archive'
         ? 'Dataset · ' + manifest.asOf
-        : 'Verified routes · ' + currentRow.known + '/' + currentRow.total;
+        : 'Published routes · ' + currentRow.known + '/' + currentRow.total;
     $('#passport-open small')?.remove();
     $('#data-info').lastChild.textContent = ' ' + label;
     $('.snapshot-note').textContent = label + ' · Verify before travel';
@@ -526,6 +531,8 @@ function updateDestination(refreshed = false) {
     $('.snapshot-note').textContent = 'Verify before travel';
     $('#destination-copy').textContent = [
       policy.conditions || config.copy,
+      policy.checkedAt && 'Checked ' + policy.checkedAt,
+      policy.validFrom && 'Effective ' + policy.validFrom,
       policy.authorization && 'Required authorization · ' + policy.authorization,
       policy.validTo && 'Through ' + policy.validTo,
     ]
@@ -1330,7 +1337,7 @@ $('#rank-help').onclick = () => {
   $('#modal-eyebrow').textContent = 'PASSPORT CLARITY METHODOLOGY';
   $('#modal-title').textContent = 'How rankings work';
   $('#modal-body').innerHTML =
-    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Passport Clarity estimates based on ${manifest?.asOf || 'January 2025'}${apiMode ? ' with manual updates for India' : ''}. Entry rules may have changed.</p></div>`;
+    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Passport Clarity estimates based on ${manifest?.asOf || '12 January 2025'}${manifest?.mode === 'archive' ? ' with manual updates for India' : ''}. Entry rules may have changed.</p></div>`;
   $('#modal').showModal();
 };
 function openModal(mode) {
@@ -1508,7 +1515,7 @@ async function init() {
     const [world, lowWorld, data, metadata, boundaryOverrides, credits] = await Promise.all([
       d3.json('assets/world.json'),
       d3.json('assets/world-low.json'),
-      apiMode ? [] : d3.csv('assets/matrix.csv'),
+      [],
       d3.json('assets/metadata.json'),
       d3.json('assets/india-boundary.json'),
       d3.json('assets/passport-credits.json'),

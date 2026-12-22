@@ -19,6 +19,7 @@ test('static output cannot enable indexing', () => {
     const { body } = render(p);
     assert.match(body, /noindex/);
     assert.doesNotMatch(body, /canonical/);
+    assert.doesNotMatch(body, /January 2025 archive<\/h2>|matrix\.csv/);
   }
   assert.doesNotMatch(render('/sitemap.xml').body, /<loc>/);
   assert.doesNotMatch(render('/robots.txt').body, /Sitemap:/);
@@ -56,12 +57,12 @@ test('one set of links, breadcrumbs, canonicals and sitemap entries', () => {
   ].map((m) => m[1]);
   assert.deepEqual(listed.sort(), [...profiles.keys()].sort());
   for (const url of listed) {
-    const { status, body } = render(url, [], true, snapshot(url));
+    const { status, body } = render(url, [], true);
     assert.equal(status, 200);
     assert.ok(body.includes('rel="canonical" href="https://passportclarity.com' + url + '"'));
     assert.doesNotMatch(body, /noindex/);
-    assert.match(body, /January 2025 archive/);
-    assert.equal(body.match(/<li>/g).length, 198);
+    assert.match(body, /12 January 2025/);
+    assert.doesNotMatch(body, /<li>/);
   }
   assert.equal(render(path, [{ ...fixture, evidence: 'javascript:void(0)' }], true).status, 404);
   delete process.env.PUBLIC_ORIGIN;

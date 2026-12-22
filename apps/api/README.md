@@ -2,6 +2,8 @@
 
 ## India policy desk
 
+Set `PRIVATE_ARCHIVE=true` only on the private loopback stack. Leave the public origin unset and indexing disabled. See [data sources](../../docs/data-sources.md).
+
 From the repository root, create the local database .env as described in
 [Docker setup](../../docs/deployment.md). On first setup only, run
 `npm ci --prefix apps/api` and `node apps/api/setup-local.mjs`. This appends

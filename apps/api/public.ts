@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import type { Pool } from 'pg';
 
+export const privateArchive =
+  process.env.PRIVATE_ARCHIVE === 'true' &&
+  process.env.PUBLIC_INDEXING !== 'true' &&
+  !process.env.PUBLIC_ORIGIN;
 const brand = 'Passport Clarity';
 const hub = '/passports/india/';
 const prefix = '/visa-requirements/india/';
@@ -36,12 +40,20 @@ export const profiles = new Map(
   ]),
 );
 const sorted = [...profiles].sort(([, a], [, b]) => a.name.localeCompare(b.name));
-type Entry = { dest: string; status: string };
+type Entry = {
+  dest: string;
+  status: string;
+  verification?: string;
+  conditions?: string;
+  stay_days?: number;
+  verified?: string;
+  evidence?: string;
+};
 export async function archiveEntries(db: Pool, path: string) {
   const country = profiles.get(path);
-  if (!country) return [];
+  if (!country || !privateArchive) return [];
   const { rows } = await db.query<Entry>(
-    `SELECT dest,status FROM policy JOIN publication USING(dataset_id) WHERE origin=$1`,
+    `SELECT dest,status,verification,conditions,stay_days,verified::text,evidence FROM resolved_policy JOIN publication USING(dataset_id) WHERE origin=$1`,
     [country.code],
   );
   if (rows.length !== countries.length - 1) throw Error('Incomplete passport coverage');
@@ -65,6 +77,27 @@ function directoryList() {
   );
 }
 function historical(entries: Entry[], excluded: Set<string>) {
+  if (!entries.length)
+    return '<p>The original snapshot is dated 12 January 2025. Archive data is private. Destinations without a published record have no public answer.</p>';
+  const edits = entries.filter(
+    (r) => ['manual', 'verified'].includes(r.verification || '') && !excluded.has(r.dest),
+  );
+  for (const edit of edits) excluded.add(edit.dest);
+  const updates = edits
+    .map(
+      (r) =>
+        '<p>' +
+        escape(registry.get(r.dest)!.name) +
+        ' · ' +
+        escape(r.status) +
+        (r.stay_days ? ' · ' + r.stay_days + ' days' : '') +
+        ' ' +
+        escape(r.conditions || '') +
+        (r.verified ? ' · checked ' + escape(r.verified) : '') +
+        (r.evidence?.startsWith('https://') ? ' ' + link(r.evidence, 'Source') : '') +
+        '</p>',
+    )
+    .join('');
   const labels = {
     free: 'Visa-free',
     arrival: 'Visa on arrival',
@@ -84,7 +117,8 @@ function historical(entries: Entry[], excluded: Set<string>) {
       : '';
   });
   return (
-    '<section><h2>January 2025 archive</h2><p>These historical categories may have changed. Confirm the rules with the destination authority before booking. The explorer may include more recent edits.</p>' +
+    (updates ? '<h2>Editorial updates</h2>' + updates : '') +
+    '<section><h2>12 January 2025 archive</h2><p>These historical categories may have changed. Confirm the rules with the destination authority before booking. The explorer may include more recent edits.</p>' +
     groups.join('') +
     '<p>' +
     link('/methodology/', 'Data source and category definitions') +
@@ -101,6 +135,7 @@ const answers = {
   conditional: 'Entry depends on the conditions below',
 };
 type Policy = {
+  version: string;
   dest: string;
   status: keyof typeof answers;
   stay_days: number | null;
@@ -117,13 +152,21 @@ export async function published(db: Pool) {
   )
     throw Error('No active publication');
   const { rows } = await db.query<Policy>(
-    `SELECT dest,status,stay_days,auth_type,conditions,evidence,verified::text,starts::text,ends::text
+    `SELECT version,dest,status,stay_days,auth_type,conditions,evidence,verified::text,starts::text,ends::text
  FROM publication p JOIN resolved_policy r ON r.dataset_id=p.dataset_id
  WHERE origin='IN' AND verification='verified' AND NOT expired AND NOT review_due
  AND verified <= timezone('UTC',now())::date AND version::text=ANY($1::text[])`,
     [(process.env.PUBLIC_VERSIONS || '').split(',')],
   );
-  return rows;
+  return rows.filter(
+    (r) =>
+      r.conditions?.trim() &&
+      Object.hasOwn(answers, r.status) &&
+      URL.canParse(r.evidence) &&
+      r.evidence.startsWith('https://') &&
+      !new URL(r.evidence).username &&
+      !new URL(r.evidence).password,
+  );
 }
 function escape(s: string) {
   return s
@@ -218,12 +261,15 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
   if (path === '/')
     return response(
       home
-        .replace('<html lang="en">', api ? '<html lang="en" data-api>' : '<html lang="en">')
+        .replace(
+          '<html lang="en">',
+          api ? '<html lang="en" data-api>' : '<html lang="en" data-api data-preview>',
+        )
         .replace(
           /<title>[\s\S]*?<link rel="stylesheet"/,
           head(
             brand + ' | Visa Requirements by Passport',
-            'Choose a passport to explore historical entry rules and compare destinations. Check verified coverage for Indian travellers.',
+            'Choose a passport to check available entry information. Check verified coverage for Indian travellers.',
             {
               '@context': 'https://schema.org',
               '@type': 'WebSite',
@@ -245,13 +291,13 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     description =
       'Browse all ' +
       profiles.size +
-      ' passports by country. Compare historical entry categories and find verified destination guides where available.';
+      ' passports by country. Find verified destination guides where available.';
     body = directoryList();
   } else if (passport) {
     if (path === hub) {
       heading = 'Indian Passport Visa Requirements';
       description =
-        'Compare January 2025 visa requirements for Indian passport holders with separately dated, verified short-visit guides where available.';
+        'Check visa information for Indian passport holders and review separately dated short-visit guides where available.';
       body = `<p>${details.length} verified destination${details.length === 1 ? '' : 's'} currently listed. This is partial coverage. Missing destinations have no confirmed answer here.</p>`;
       for (const [key, label] of Object.entries(answers)) {
         const group = details.filter((d) => d.status === key);
@@ -261,11 +307,9 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     } else {
       heading = passport.name + ' Passport Visa Requirements';
       description =
-        'Explore January 2025 visa requirements for holders of a passport issued by ' +
+        'Check visa information and publication coverage for passport holders from ' +
         passport.name +
-        '. Compare historical entry categories across ' +
-        (countries.length - 1) +
-        ' destinations.';
+        '. Confirm current requirements with the destination authority.';
     }
     const related = sorted
       .filter(([, c]) => c.code !== passport.code && c.subregion === passport.subregion)
@@ -298,7 +342,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     heading = 'How we check visa rules and score passports';
     description =
       'Learn how Passport Clarity separates current evidence from historical visa data and calculates mobility scores.';
-    body = `<h2>Evidence and updates</h2><p>The explorer starts with the ${link('https://github.com/ilyankou/passport-index-dataset', 'January 2025 passport dataset')}. Manual edits may lack supporting evidence. Unknown means we cannot determine the rule. Neither the archive nor an unverified edit qualifies for a destination guide.</p><p>Guides require editorial approval for ordinary Indian passports, dated official or authorized evidence and current conditions. We withdraw them when superseded, 30 days after verification or within 14 days of expiry, whichever comes first. An alert alone never changes a rule.</p><h2>What counts toward a score?</h2><p>One point per destination for visa-free entry, a visa obtained on arrival or electronic travel authorization before departure. An e-Visa is a visa applied for online and earns no point. Other advance visas, conditional access, restricted entry and extra visas earn none. We exclude the issuing country and give equal scores the same rank.</p><p>${link('/#rankings', 'Explorer rankings')} mix historical data with India updates. They are unsuitable for a current global comparison.</p>`;
+    body = `<h2>Evidence and updates</h2><p>Public results exclude archive estimates. The private archive uses the ${link('https://github.com/ilyankou/passport-index-dataset', '12 January 2025 passport dataset')}. Manual edits may lack supporting evidence. Unknown means we cannot determine the rule. Neither the archive nor an unverified edit qualifies for a destination guide.</p><p>Guides require editorial approval for ordinary Indian passports, dated official or authorized evidence and current conditions. We withdraw them when superseded, 30 days after verification or within 14 days of expiry, whichever comes first. An alert alone never changes a rule.</p><h2>What counts toward a score?</h2><p>One point per destination for visa-free entry, a visa obtained on arrival or electronic travel authorization before departure. An e-Visa is a visa applied for online and earns no point. Other advance visas, conditional access, restricted entry and extra visas earn none. We exclude the issuing country and give equal scores the same rank.</p><p>${link('/#rankings', 'Explorer rankings')} mix historical data with India updates. They are unsuitable for a current global comparison.</p>`;
   } else if (path === '/about/') {
     heading = 'About ' + brand;
     description =
