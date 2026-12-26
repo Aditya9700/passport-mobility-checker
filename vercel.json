@@ -5,6 +5,7 @@
     "deploymentEnabled": {
       "codex/private-archive": false,
       "codex/cloudflare-pages": false,
+      "codex/neon-serverless-launch": false,
       "codex/passport-clarity-launch": false
     }
   },
