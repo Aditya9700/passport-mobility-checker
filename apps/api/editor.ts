@@ -55,7 +55,12 @@ export async function lockRoute(db: Connection, dest: string) {
   return current.rows[0]?.version ?? null;
 }
 
-export async function publish(db: Database, dest: string, input: Static<typeof edit>) {
+export async function publish(
+  db: Database,
+  dest: string,
+  input: Static<typeof edit>,
+  actor = 'admin',
+) {
   const today = new Date().toISOString().slice(0, 10);
   const {
     status,
@@ -86,13 +91,14 @@ export async function publish(db: Database, dest: string, input: Static<typeof e
   )
     throw new ReviewError('Check evidence, conditions and applicable dates');
   return atomic(db, async (client) => {
+    if (actor !== 'admin') await client.query("select set_config('app.actor',$1,true)", [actor]);
     if ((await lockRoute(client, dest)) !== base)
       throw new ReviewError('Version changed. Reload and review again.');
     const version = randomUUID();
     await client.query(
       `INSERT INTO visa_version
-      (id,origin,dest,status,stay,auth_type,conditions,evidence,verified,starts,ends,note)
-      VALUES ($1,'IN',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      (id,origin,dest,status,stay,auth_type,conditions,evidence,verified,starts,ends,note,editor)
+      VALUES ($1,'IN',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
       [
         version,
         dest,
@@ -105,13 +111,14 @@ export async function publish(db: Database, dest: string, input: Static<typeof e
         starts,
         ends,
         note,
+        actor,
       ],
     );
     if (candidate) {
       const approval = await client.query(
-        `UPDATE visa_candidate SET state='approved',reviewer='admin',reason=$4,decided=now(),published_version=$5
+        `UPDATE visa_candidate SET state='approved',reviewer=$6,reason=$4,decided=now(),published_version=$5
         WHERE id=$1 AND origin='IN' AND dest=$2 AND base IS NOT DISTINCT FROM $3 AND state='pending'`,
-        [candidate, dest, base, note, version],
+        [candidate, dest, base, note, version, actor],
       );
       if (!approval.rowCount) throw new ReviewError('Proposal changed. Reload and review again.');
     }

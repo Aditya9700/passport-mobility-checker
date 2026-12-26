@@ -2,3 +2,7 @@ node_modules/
 dist/
 apps/web/assets/
 dist-pages/
+
+serverless/private-ui/
+.wrangler/
+serverless/.wrangler/

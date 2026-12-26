@@ -14,3 +14,7 @@ Thumbs.db
 
 dist-pages/
 .wrangler/
+
+serverless/private-ui/
+.dev.vars*
+serverless/.dev.vars*

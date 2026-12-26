@@ -65,10 +65,13 @@ $('login').onsubmit = async (event) => {
 };
 $('logout').onclick = async () => {
   await request('logout', {});
-  location.reload();
+  if (document.documentElement.hasAttribute('data-access'))
+    location.assign('/cdn-cgi/access/logout');
+  else location.reload();
 };
-function edit(row) {
+function edit(row, candidate) {
   form.reset();
+  form.dataset.candidate = candidate || '';
   $('verification').open = false;
   selected = row;
   $('destination').textContent = row.name;
@@ -102,6 +105,7 @@ form.onsubmit = async (event) => {
       'policies/' + selected.dest,
       {
         ...data,
+        candidate: form.dataset.candidate || undefined,
         base: selected.base,
         auth_type: '',
         note: data.verified ? 'Verified tourist entry' : 'Manual edit',
@@ -155,6 +159,27 @@ function destinations() {
       badge,
       action('Edit', () => edit(row)),
     );
+    if (row.base)
+      item.append(
+        action('History', async () => {
+          const versions = await request('policies/' + row.dest);
+          for (const past of versions) {
+            const version = entry(names[past.status], date(past.published) + ' · ' + past.note);
+            version.append(
+              action('Review copy', () =>
+                edit({
+                  ...row,
+                  status: past.status,
+                  stay: past.stay,
+                  auth_type: past.auth_type,
+                  conditions: past.conditions,
+                }),
+              ),
+            );
+            list.append(version);
+          }
+        }),
+      );
     list.append(item);
   }
   if (!list.children.length) list.append(element('p', 'No matching destinations.'));
@@ -269,9 +294,21 @@ function monitor(data, changes) {
   $('check').disabled = busy;
   $('check').textContent = busy ? 'Checking…' : 'Check now';
   const next = new Date();
-  next.setUTCHours(data.hour, 0, 0, 0);
+  next.setUTCHours(data.hour, data.minute || 0, 0, 0);
   if (next <= new Date()) next.setUTCDate(next.getUTCDate() + 1);
   list.append(element('p', 'Next daily check · ' + date(next)));
+  if (data.release)
+    list.append(
+      element(
+        'p',
+        'Release ' +
+          data.release.revision +
+          ' · deployed ' +
+          data.release.published +
+          ' · ' +
+          (data.release.failure || data.release.last_success || 'Waiting for publication'),
+      ),
+    );
   for (const source of data.sources) {
     const label =
       {
@@ -299,7 +336,7 @@ function monitor(data, changes) {
     const item = entry(row.name, date(change.detected) + ' · ' + change.proposal);
     if (change.evidence) item.append(link(change.evidence));
     item.append(
-      action('Edit', () => edit(row)),
+      action('Edit', () => edit(row, change.id)),
       action('Dismiss', async () => {
         await request('reject', { id: change.id, reason: 'Dismissed' });
         await view('monitor');
