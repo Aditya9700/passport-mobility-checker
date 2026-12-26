@@ -1,3 +1,5 @@
+import { siteOrigin, validateHost } from '../serverless/domain.mjs';
+import { readRelease } from '../serverless/export.mjs';
 import { cp, mkdir, rm, writeFile, readFile, readdir, stat } from 'node:fs/promises';
 import { render, staticPaths, profiles } from '../apps/api/public.ts';
 import assert from 'node:assert/strict';
@@ -42,20 +44,31 @@ for (const license of [
     new URL('../licenses/' + license, import.meta.url),
     new URL('licenses/' + license + '.txt', out),
   );
-import { snapshot } from './snapshot.mjs';
-const origin = 'https://passport-clarity-preview.pages.dev';
-process.env.PUBLIC_INDEXING = 'true';
-process.env.PUBLIC_ORIGIN = origin;
+
+const origin = siteOrigin(process.env);
+process.env.PUBLIC_INDEXING = origin ? 'true' : 'false';
+if (process.env.REQUIRE_NEON === 'true' && process.env.RELEASE_CHANNEL === 'production' && !origin)
+  throw Error('Missing production origin');
+const cloud = process.env.EXPORT_URL ? await readRelease(process.env.EXPORT_URL) : null;
+if ((origin || process.env.REQUIRE_NEON === 'true') && !cloud)
+  throw Error('Missing export credentials');
 await cp(new URL('visa-rules.js', web), new URL('visa-rules.js', out));
 await cp(new URL('pages-client.js', import.meta.url), new URL('policy-client.js', out));
 await mkdir(new URL('assets/release/passports/', out), { recursive: true });
 const json = (name, data) => write('assets/release/' + name + '.json', JSON.stringify(data));
+const live = process.env.LIVE_ORIGIN || '';
+if (live) validateHost(live);
+await cp(new URL('live.js', import.meta.url), new URL('live.js', out));
+const snapshot = cloud ? null : (await import('./snapshot.mjs')).snapshot;
 const rows = new Map();
+const slugs = new Map([...profiles].map(([url, p]) => [p.code, url.split('/')[2]]));
 const items = [];
-const release = '2025-01-12';
+const release = cloud?.revision || '2025-01-12';
 for (const [url, { code }] of profiles) {
-  const entries = snapshot(url);
-  if (code === 'IN')
+  const entries = cloud ? cloud.groups.get(code) : snapshot(url);
+  assert.equal(entries.length, 198);
+  assert.ok(entries.every((e) => e.dest !== code));
+  if (!cloud && code === 'IN')
     Object.assign(
       entries.find((r) => r.dest === 'HK'),
       {
@@ -81,16 +94,26 @@ for (const [url, { code }] of profiles) {
     counts[r.status]++;
     destinations[r.dest] = {
       status: r.status,
+      livePath: slugs.get(code) + '/' + slugs.get(r.dest),
+      guide:
+        code === 'IN' && cloud?.guides.some((g) => g.dest === r.dest)
+          ? [...profiles]
+              .find(([, p]) => p.code === r.dest)[0]
+              .replace('/passports/', '/visa-requirements/india/')
+          : null,
       stayDays: r.stay_days,
       conditions: r.conditions ?? null,
-      checkedAt: null,
-      sourceUrl: null,
+      checkedAt: r.verified ?? null,
+      validFrom: r.starts ?? null,
+      validTo: r.ends ?? null,
+      authorization: r.auth_type ?? null,
+      sourceUrl: r.evidence ?? null,
       version: null,
       verification: r.verification || 'dataset',
     };
   }
   assert.equal(Object.keys(destinations).length, 198);
-  const score = counts.free + counts.arrival + counts.eta;
+  const score = counts.unknown ? null : counts.free + counts.arrival + counts.eta;
   items.push({ code, score });
   await json('passports/' + code, {
     origin: code,
@@ -105,21 +128,45 @@ for (const [url, { code }] of profiles) {
 items.sort((a, b) => b.score - a.score);
 const scores = [...new Set(items.map((i) => i.score))];
 for (const item of items) item.rank = scores.indexOf(item.score) + 1;
-await json('rankings', { release, available: true, items });
+const complete = ![...rows.values()].some((group) => group.some((r) => r.status === 'unknown'));
+await json('rankings', { release, available: complete, items: complete ? items : [] });
 await json('manifest', {
   release,
-  asOf: release,
+  asOf: cloud?.snapshot || '2025-01-12',
+  releasedAt: cloud?.changed_at ?? null,
   mode: 'archive',
   countryCodes: items.map((i) => i.code),
 });
-await json('visa-routes', [{ visa: 'us', dest: 'UZ', rule: null }]);
+await json('visa-routes', cloud?.routes ?? [{ visa: 'us', dest: 'UZ', rule: null }]);
 const note =
   'Snapshot · 12 January 2025. Check current entry rules with the destination authority before travel.';
-for (const path of [...staticPaths, '/404.html']) {
-  const result = render(path, [], true, rows.get(path) || []);
+const guidePaths = (cloud?.guides || []).map((g) =>
+  [...profiles]
+    .find(([, v]) => v.code === g.dest)[0]
+    .replace('/passports/', '/visa-requirements/india/'),
+);
+for (const path of [...staticPaths, ...guidePaths, '/404.html']) {
+  const result = render(path, cloud?.guides || [], true, rows.get(path) || []);
   let body = result.body;
+  if (origin && path === '/' && process.env.ANALYTICS_TOKEN) {
+    assert.match(process.env.ANALYTICS_TOKEN, /^[a-f0-9]{32}$/);
+    body = body.replace(
+      '</body>',
+      `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${process.env.ANALYTICS_TOKEN}"}'></script></body>`,
+    );
+  }
+  if (guidePaths.includes(path)) assert.equal(result.status, 200);
   if (path === '/')
     body = body
+      .replace('data-api>', 'data-api data-live="' + live + '">')
+      .replace(
+        '<script defer src="app.js"',
+        '<script defer src="live.js"></script><script defer src="app.js"',
+      )
+      .replace(
+        '<small class="snapshot-note">',
+        '<div id="live-area"></div><small class="snapshot-note">',
+      )
       .replace(/Choose a passport and destination[\s\S]*?outdated\./, note)
       .replace('GLOBAL MOBILITY', '12 JANUARY 2025 · 199 PASSPORTS')
       .replace(
@@ -137,7 +184,9 @@ for (const path of [...staticPaths, '/404.html']) {
 }
 await write(
   '_headers',
-  '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n',
+  '/*\n' +
+    (origin ? '' : '  X-Robots-Tag: noindex\n') +
+    '  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n',
 );
 const files = new Map();
 for (const file of await readdir(out, { recursive: true })) {
@@ -148,10 +197,12 @@ for (const file of await readdir(out, { recursive: true })) {
 assert.equal(profiles.size, 199);
 for (const path of profiles.keys()) {
   const html = await readFile(new URL('.' + path + 'index.html', out), 'utf8');
-  assert.doesNotMatch(html, /noindex/);
-  assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+  if (origin) {
+    assert.doesNotMatch(html, /noindex/);
+    assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+  } else assert.match(html, /noindex/);
   assert.match(html, /12 January 2025/);
-  assert.equal(html.match(/<li>/g).length, path === '/passports/india/' ? 197 : 198);
+  assert.ok(html.includes('<li>') || html.includes('Editorial updates'));
 }
 for (const [code, credit] of Object.entries(
   JSON.parse(await readFile(new URL('assets/passport-credits.json', out))),

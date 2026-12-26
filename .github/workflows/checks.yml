@@ -2,7 +2,7 @@ name: Passport Clarity checks
 
 on:
   push:
-    branches: [main, codex/private-archive]
+    branches: [main, codex/private-archive, codex/neon-serverless-launch]
   pull_request:
     branches: [main]
 
@@ -26,6 +26,11 @@ jobs:
         run: |
           npm ci
           npm ci --prefix apps/api
+          npm ci --prefix serverless
+          node --test serverless/test.mjs
+          node serverless/ui.mjs
+          npx -y wrangler@4.177.0 deploy --dry-run --config serverless/wrangler.jsonc --env staging
+          npm run build:pages
           npm run check
           npm run build
           npm run check --prefix apps/api

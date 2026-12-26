@@ -12,21 +12,14 @@ const home = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8')
 const countries: { name: string; code: string; subregion: string }[] = JSON.parse(
   readFileSync(new URL('../web/assets/metadata.json', import.meta.url), 'utf8'),
 );
+import { slug } from './slug.ts';
 const registry = new Map(
   countries.map(({ code, name, subregion }) => [
     code,
     {
       name,
       subregion,
-      path:
-        prefix +
-        name
-          .normalize('NFD')
-          .replace(/\p{Mark}/gu, '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, '') +
-        '/',
+      path: prefix + slug(name) + '/',
     },
   ]),
 );
@@ -48,12 +41,13 @@ type Entry = {
   stay_days?: number;
   verified?: string;
   evidence?: string;
+  ends?: string;
 };
 export async function archiveEntries(db: Pool, path: string) {
   const country = profiles.get(path);
   if (!country || !privateArchive) return [];
   const { rows } = await db.query<Entry>(
-    `SELECT dest,status,verification,conditions,stay_days,verified::text,evidence FROM resolved_policy JOIN publication USING(dataset_id) WHERE origin=$1`,
+    `SELECT dest,status,verification,conditions,stay_days,verified::text,ends::text,evidence FROM resolved_policy JOIN publication USING(dataset_id) WHERE origin=$1`,
     [country.code],
   );
   if (rows.length !== countries.length - 1) throw Error('Incomplete passport coverage');
@@ -89,10 +83,11 @@ function historical(entries: Entry[], excluded: Set<string>) {
         '<p>' +
         escape(registry.get(r.dest)!.name) +
         ' · ' +
-        escape(r.status) +
+        escape(answers[r.status as keyof typeof answers] || 'Unknown') +
         (r.stay_days ? ' · ' + r.stay_days + ' days' : '') +
         ' ' +
         escape(r.conditions || '') +
+        (r.ends ? ' · through ' + escape(r.ends) : '') +
         (r.verified ? ' · checked ' + escape(r.verified) : '') +
         (r.evidence?.startsWith('https://') ? ' ' + link(r.evidence, 'Source') : '') +
         '</p>',
@@ -256,7 +251,7 @@ export function render(path: string, rows: Policy[] = [], api = false, entries: 
     link('/about/', 'About');
   const indexed = origin && routes.includes(path);
   function head(title: string, description: string, schema: object) {
-    return `<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">${indexed ? '<link rel="canonical" href="' + origin + path + '">' : '<meta name="robots" content="noindex">'}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
+    return `<title>${escape(title)}</title><meta name="description" content="${escape(description)}">${indexed ? '<meta property="og:url" content="' + origin + path + '">' : ''}<meta property="og:site_name" content="${brand}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">${indexed ? '<link rel="canonical" href="' + origin + path + '">' : '<meta name="robots" content="noindex">'}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
   }
   if (path === '/')
     return response(

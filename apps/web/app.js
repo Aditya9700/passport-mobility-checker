@@ -379,6 +379,7 @@ function createCover(country) {
   visual.className = 'cover-art';
   const image = new Image();
   image.alt = country.name + (entry.illustrated ? ' passport illustration' : ' passport cover');
+  image.decoding = 'async';
   image.src = 'assets/passports/' + entry.file;
   if (entry.illustrated) {
     visual.classList.add('illustrated');
@@ -528,7 +529,10 @@ function updateDestination(refreshed = false) {
     $('.snapshot-note').textContent = 'Guide only · Confirm current requirements before booking';
   } else if (apiMode && currentRow && type !== 'home') {
     const policy = currentRow.destinations[c.code];
-    $('.snapshot-note').textContent = 'Verify before travel';
+    $('.snapshot-note').textContent =
+      policy.verification === 'dataset'
+        ? 'Historical · ' + manifest.asOf + ' · Verify before travel'
+        : 'Confirm with the destination authority before travel';
     $('#destination-copy').textContent = [
       policy.conditions || config.copy,
       policy.checkedAt && 'Checked ' + policy.checkedAt,
@@ -550,6 +554,8 @@ function updateDestination(refreshed = false) {
         : 'Check current policy';
   $('#destination-fee').textContent = apiMode ? 'Not available' : 'Not in dataset';
   if (apiMode && !route) loadDetail(refreshed);
+  if (typeof offerCheck === 'function')
+    offerCheck(currentRow?.origin, c.code, currentRow?.destinations[c.code], route);
   $('#use-passport').disabled = passport === destination || !meta(destination);
   colorCountries();
   scheduleRender();
@@ -1513,8 +1519,8 @@ window.addEventListener('resize', resize);
 async function init() {
   try {
     const [world, lowWorld, data, metadata, boundaryOverrides, credits] = await Promise.all([
-      d3.json('assets/world.json'),
-      d3.json('assets/world-low.json'),
+      d3.json('assets/world.json').catch(() => null),
+      d3.json('assets/world-low.json').catch(() => null),
       [],
       d3.json('assets/metadata.json'),
       d3.json('assets/india-boundary.json'),
@@ -1538,8 +1544,9 @@ async function init() {
           return f;
         });
     }
-    features = prepare(world, boundaryOverrides.high);
-    lowFeatures = prepare(lowWorld, boundaryOverrides.low);
+    features = world ? prepare(world, boundaryOverrides.high) : [];
+    lowFeatures = lowWorld ? prepare(lowWorld, boundaryOverrides.low) : features;
+    if (!world) features = lowFeatures;
     setupGestures();
     if (!apiMode) {
       rankings = countries
@@ -1572,7 +1579,7 @@ async function init() {
     window.addEventListener('hashchange', showPage);
     showPage();
     selectPassport(initial, false);
-    setView('globe');
+    setView(features.length ? 'globe' : 'list');
     $('#loading').style.opacity = 0;
     setTimeout(() => $('#loading').remove(), 350);
   } catch (error) {

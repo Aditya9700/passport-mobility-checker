@@ -4012,3 +4012,14 @@ footer a {
 footer > div {
   text-align: center;
 }
+
+#live-area button,
+#live-area a {
+  color: #07595a;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 6px 0;
+}
+#live-area p:empty {
+  display: none;
+}

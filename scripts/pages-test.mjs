@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 const base = process.argv[2] || 'http://127.0.0.1:8797';
+const origin =
+  process.env.PUBLIC_ORIGIN ||
+  (base.startsWith('https:') && !base.includes('neon-stage.') ? base : '');
 const browser = await chromium.launch({ channel: process.env.ATLAS_BROWSER || 'chrome' });
 try {
   const p = await browser.newPage();
@@ -25,12 +28,11 @@ try {
   ]) {
     const res = await p.goto(base + path, { waitUntil: 'domcontentloaded' });
     assert.equal(res.status(), path.includes('not-a-passport') ? 404 : 200, path);
-    assert.doesNotMatch(res.headers()['x-robots-tag'] || '', /noindex/);
-    if (res.status() === 200)
-      assert.equal(
-        await p.locator('link[rel=canonical]').getAttribute('href'),
-        'https://passport-clarity-preview.pages.dev' + path,
-      );
+    if (origin) {
+      assert.doesNotMatch(res.headers()['x-robots-tag'] || '', /noindex/);
+      if (res.status() === 200)
+        assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'), origin + path);
+    } else assert.match(res.headers()['x-robots-tag'] || '', /noindex/);
     assert.match(await p.innerText('body'), /12 January 2025/);
     if (path === '/passports/canada/') assert.equal((await p.reload()).status(), 200);
   }
@@ -54,14 +56,8 @@ try {
   await p.waitForSelector('#rank-list .rank-open');
   const xml = await (await p.request.get(base + '/sitemap.xml')).text();
   assert.equal(
-    new Set(
-      [
-        ...xml.matchAll(
-          /<loc>https:\/\/passport-clarity-preview\.pages\.dev(\/passports\/[^/]+\/)<\/loc>/g,
-        ),
-      ].map((m) => m[1]),
-    ).size,
-    199,
+    (xml.match(/<loc>[^<]+\/passports\/[^/]+\/<\/loc>/g) || []).length,
+    origin ? 199 : 0,
   );
   assert.deepEqual(issues, []);
   console.log('Pages checks passed', base);
