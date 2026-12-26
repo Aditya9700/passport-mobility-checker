@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 const { Client } = createRequire(new URL('../apps/api/package.json', import.meta.url))('pg');
 export async function readRelease(url) {
+  if (!URL.canParse(url)) throw Error('Invalid export configuration');
   const conn = new URL(url);
   assert.equal(conn.username, 'pc_export');
   assert.ok(conn.hostname.endsWith('.neon.tech'));

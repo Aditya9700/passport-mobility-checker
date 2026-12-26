@@ -3,6 +3,11 @@ const staticCache = new Map();
 async function readPolicy(path) {
   const [, origin, , dest] = path.split('/');
   const key = origin ? 'passports/' + origin : path;
+  const day = new Date().toISOString().slice(0, 10);
+  if (staticCache.get('day') !== day) {
+    staticCache.clear();
+    staticCache.set('day', day);
+  }
   if (!staticCache.has(key)) {
     const response = await fetch('/assets/release/' + key + '.json');
     if (!response.ok) throw Error('Missing passport data');

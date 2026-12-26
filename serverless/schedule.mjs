@@ -50,7 +50,30 @@ export async function observe(source, get = fetch) {
     .trim();
   if (text.length < 500 || !/visa|pre-arrival registration/i.test(text))
     throw Error('Unexpected layout');
-  return { digest: hash(text), etag: response.headers.get('etag') };
+  const topics = {
+    registration: /registration|pre-arrival/i,
+    duration: /days?|months?|duration/i,
+    eligibility: /indian?|passport|eligib/i,
+    application: /apply|application/i,
+  };
+  const signatures = Object.entries(topics).map(([, pattern]) =>
+    hash(
+      text
+        .split(/[.!?]\s+/)
+        .filter((line) => pattern.test(line))
+        .join(' '),
+    ),
+  );
+  const prior = source.digest?.split(':') || [];
+  const changed =
+    prior.length === 5
+      ? Object.keys(topics).filter((key, i) => prior[i + 1] !== signatures[i])
+      : [];
+  return {
+    digest: [hash(text), ...signatures].join(':'),
+    changed,
+    etag: response.headers.get('etag'),
+  };
 }
 export async function schedule(db, event, env, get = fetch) {
   const daily = event.cron === '30 3 * * *';
@@ -131,7 +154,11 @@ export async function schedule(db, event, env, get = fetch) {
             [
               s.dest,
               s.url,
-              'Guidance text changed at ' + s.id + '. Review before changing any rule.',
+              'Review ' +
+                s.id +
+                ' · changed sections: ' +
+                (result.changed.join(', ') || 'general wording or layout') +
+                '. No rule inferred.',
               hash(s.id + s.digest + result.digest),
             ],
           );

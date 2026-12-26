@@ -33,6 +33,8 @@ function offerCheck(from, to, policy, route) {
       if (!res.ok && res.status !== 404) throw Error();
       const data = res.ok ? await res.json() : { status: 'unknown' };
       if (controller.signal.aborted) return;
+      if (res.ok && (data.origin !== from || data.destination !== to))
+        throw Error('Route mismatch');
       const uncertain = data.expired || data.status === 'unknown' || !categories[data.status];
       document.getElementById('destination-status').textContent = uncertain
         ? 'Unconfirmed'

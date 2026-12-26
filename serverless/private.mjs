@@ -40,7 +40,9 @@ export async function adminRequest(req, e, actor, send, connected) {
     req.method === 'GET' &&
     ['/admin', '/admin/admin.js', '/admin/admin.css', '/style.css', '/visa-rules.js'].includes(path)
   ) {
-    const r = await e.UI.fetch(new URL(path === '/admin' ? '/admin/admin.html' : path, req.url));
+    const r = await e.UI.fetch(
+      new URL(path === '/admin' ? '/admin/admin.html' : path, req.url).href,
+    );
     return new Response(r.body, {
       status: r.status,
       headers: {

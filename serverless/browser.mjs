@@ -23,7 +23,9 @@ try {
   await p.click('#live-area button');
   await p.waitForSelector('#live-area p:has-text("unavailable")');
   await p.unroute('**/api/visa/**');
-  await p.route('**/api/visa/**', (r) => r.fulfill({ json: { status: 'unknown', expired: true } }));
+  await p.route('**/api/visa/**', (r) =>
+    r.fulfill({ json: { origin: 'IN', destination: 'HK', status: 'unknown', expired: true } }),
+  );
   await p.click('#live-area button');
   await p.waitForSelector('#destination-status:text-is("Unconfirmed")');
   assert.ok(!(await p.innerText('#destination-stay')).includes('14'));

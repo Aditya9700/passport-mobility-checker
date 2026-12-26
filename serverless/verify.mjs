@@ -18,6 +18,7 @@ for (const file of readdirSync(root, { recursive: true, withFileTypes: true })) 
     assert.doesNotMatch(
       text,
       /postgres(?:ql)?:\/\/|-----BEGIN [A-Z ]*PRIVATE KEY|ATLAS_ADMIN_HASH|visa_candidate|pc_editor|NEON_API_KEY/,
+      'Restricted content detected in ' + file.name,
     );
   }
 }

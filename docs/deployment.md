@@ -1,5 +1,7 @@
 # Deployment
 
+See [serverless operations](serverless.md), [migration evidence](reconciliation.md) and [custom-domain launch](domain-launch.md) for the proposed cutover. The production site stays on the previous deployment until approval.
+
 ## Local development
 
 ```sh
@@ -117,34 +119,8 @@ production sitemap. See [release restrictions](data-sources.md).
 
 ## Cloudflare Pages production
 
-The [live site](https://passport-clarity-preview.pages.dev/) uses Direct Upload.
-With Node 22.19.0, run `npm ci`, `npm run build:pages`, then
-`npx wrangler@4.177.0 pages dev dist-pages --port 8797`. In another terminal run
-`node scripts/pages-test.mjs` with Chrome installed. The owner-authorized [data release](data-sources.md) powers the explorer and profiles. The build excludes the original CSV, admin and API. Changes to saved corrections must be carried into scripts/pages.mjs and rebuilt. The production hostname is fixed for canonical URLs, robots and the sitemap.
-
-To update the existing project after testing, use
-`npx wrangler@4.177.0 pages deploy dist-pages --project-name passport-clarity-preview --branch codex/cloudflare-pages`.
-Check it with `node scripts/pages-test.mjs https://passport-clarity-preview.pages.dev`.
-Do not upload the repository or the normal dist folder.
-
-### Automatic Git builds
-
-[Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
-requires a separate project from [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
-After the reviewed branch is pushed, open Workers & Pages → Create application →
-Pages (or Continue to Pages) → Import an existing Git repository. Connect GitHub
-and select Aditya9700/passport-mobility-checker. Use the following settings and
-select Save and Deploy. Limit automatic builds to the reviewed branch.
-
-| Setting                                                                              | Value                                            |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| Project                                                                              | passport-clarity if available                    |
-| Production branch                                                                    | codex/cloudflare-pages                           |
-| Framework preset                                                                     | None                                             |
-| Root                                                                                 | Leave blank for repository root                  |
-| Build command                                                                        | npm run build:pages                              |
-| Build output directory                                                               | dist-pages                                       |
-| [Build variable](https://developers.cloudflare.com/pages/configuration/build-image/) | NODE_VERSION=22.19.0 for production and previews |
-
-No secrets are needed. Keep production indexable and retain the [top-level 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
-The build checks the [Free plan limits](https://developers.cloudflare.com/pages/platform/limits/).
+Use the [protected release workflow](serverless.md) for production after cutover.
+Local Pages builds are noindex by default. The existing production branch label
+belongs to Cloudflare Direct Upload and does not select the code being built.
+Never upload a local preview to that production branch. See the
+[domain migration checklist](domain-launch.md) for origin settings.

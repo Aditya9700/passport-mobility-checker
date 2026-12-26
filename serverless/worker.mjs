@@ -5,6 +5,7 @@ import { adminRequest, authorize } from './private.mjs';
 import { schedule } from './schedule.mjs';
 const codes = new Map(metadata.map((c) => [slug(c.name), c.code]));
 export async function connected(url, work) {
+  if (!['pc_editor', 'pc_monitor'].includes(new URL(url).username)) throw Error('Invalid role');
   const db = new Client({
     connectionString: url,
     connectionTimeoutMillis: 4000,
@@ -48,7 +49,7 @@ export async function handle(request, env, ctx) {
       to = codes.get(match?.[3]);
     if (!from || from === to || (match[1] === 'passports' ? !!match[3] : !to))
       return send({ error: 'Unknown route' }, 404);
-    if (!env.READER_URL) return fail();
+    if (!env.READER_URL || new URL(env.READER_URL).username !== 'pc_reader') return fail();
     const sql = neon(env.READER_URL, { fetchOptions: { signal: AbortSignal.timeout(5500) } });
     const [meta] = await sql`select * from public_release`;
     if (!meta) return fail();

@@ -6,7 +6,7 @@ An interactive passport mobility explorer with Globe, Atlas and List views, pass
 
 See the [Docker release and indexing checklist](docs/deployment.md#public-guides) for the live policy workflow. Static previews have indexing disabled.
 
-Read the [visa data release decision](docs/data-sources.md) before deployment. The default static preview excludes visa records. Use `npm run build:pages` for the indexable release with 199 passports. Use private Docker mode for archive access and editing.
+Read the [visa data release decision](docs/data-sources.md) before deployment. The default static preview excludes visa records. Use `npm run build:pages` for a 199-passport preview. Only a configured production export enables indexing. See [serverless operations](docs/serverless.md) and the [custom domain checklist](docs/domain-launch.md). Use private Docker mode for archive access and editing.
 
 ## Quick start
 

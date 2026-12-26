@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 const { Client } = createRequire(new URL('../apps/api/package.json', import.meta.url))('pg');
 const url = new URL(process.env.STAGE_URL);
+if (url.hostname !== process.env.STAGE_HOST) throw Error('Verify target host');
 if (!url.hostname.endsWith('.neon.tech') || url.hostname.includes('-pooler'))
   throw Error('Direct TLS required');
 url.searchParams.set('sslmode', 'verify-full');

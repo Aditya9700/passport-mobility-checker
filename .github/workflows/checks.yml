@@ -31,6 +31,7 @@ jobs:
           node serverless/ui.mjs
           npx -y wrangler@4.177.0 deploy --dry-run --config serverless/wrangler.jsonc --env staging
           npm run build:pages
+          npm run format:check
           npm run check
           npm run build
           npm run check --prefix apps/api

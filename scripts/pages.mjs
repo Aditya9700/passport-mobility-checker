@@ -4,6 +4,13 @@ import { cp, mkdir, rm, writeFile, readFile, readdir, stat } from 'node:fs/promi
 import { render, staticPaths, profiles } from '../apps/api/public.ts';
 import assert from 'node:assert/strict';
 
+const origin = siteOrigin(process.env);
+process.env.PUBLIC_INDEXING = origin ? 'true' : 'false';
+if (process.env.REQUIRE_NEON === 'true' && process.env.RELEASE_CHANNEL === 'production' && !origin)
+  throw Error('Missing production origin');
+const cloud = process.env.EXPORT_URL ? await readRelease(process.env.EXPORT_URL) : null;
+if ((origin || process.env.REQUIRE_NEON === 'true') && !cloud)
+  throw Error('Missing export credentials');
 const out = new URL('../dist-pages/', import.meta.url);
 const web = new URL('../apps/web/', import.meta.url);
 await rm(out, { recursive: true, force: true });
@@ -45,13 +52,6 @@ for (const license of [
     new URL('licenses/' + license + '.txt', out),
   );
 
-const origin = siteOrigin(process.env);
-process.env.PUBLIC_INDEXING = origin ? 'true' : 'false';
-if (process.env.REQUIRE_NEON === 'true' && process.env.RELEASE_CHANNEL === 'production' && !origin)
-  throw Error('Missing production origin');
-const cloud = process.env.EXPORT_URL ? await readRelease(process.env.EXPORT_URL) : null;
-if ((origin || process.env.REQUIRE_NEON === 'true') && !cloud)
-  throw Error('Missing export credentials');
 await cp(new URL('visa-rules.js', web), new URL('visa-rules.js', out));
 await cp(new URL('pages-client.js', import.meta.url), new URL('policy-client.js', out));
 await mkdir(new URL('assets/release/passports/', out), { recursive: true });
