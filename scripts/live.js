@@ -61,14 +61,13 @@ function offerCheck(from, to, policy, route) {
       message.textContent = uncertain
         ? 'Earlier snapshot answer withdrawn or unavailable.'
         : data.verification === 'dataset'
-          ? 'Historical snapshot · ' + data.asOf
+          ? 'Saved requirement · Confirm before travel'
           : data.checkedAt
             ? 'Checked ' + data.checkedAt + (data.reviewDue ? ' · review due' : '')
             : 'Manual update · review date unrecorded';
     } catch {
       if (!controller.signal.aborted)
-        message.textContent =
-          'Live checks unavailable. Snapshot dated 12 January 2025. Confirm before travel.';
+        message.textContent = 'Live checks unavailable. Confirm before travel.';
     } finally {
       check.disabled = false;
     }

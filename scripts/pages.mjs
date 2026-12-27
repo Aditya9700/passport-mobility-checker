@@ -138,8 +138,23 @@ await json('manifest', {
   countryCodes: items.map((i) => i.code),
 });
 await json('visa-routes', cloud?.routes ?? [{ visa: 'us', dest: 'UZ', rule: null }]);
+
+const verification = 'googlef2c130f2cf350563.html';
+if (origin === 'https://passport-clarity-preview.pages.dev')
+  await cp(new URL(verification, web), new URL(verification, out));
+await write(
+  '_redirects',
+  [...profiles]
+    .flatMap(([path, { code }]) =>
+      ['/' + slugs.get(code), '/passport/' + slugs.get(code)].flatMap((alias) =>
+        [alias, alias + '/'].map((from) => from + ' ' + path + ' 301'),
+      ),
+    )
+    .join('\n') + '\n',
+);
+let explorer;
 const note =
-  'Snapshot · 12 January 2025. Check current entry rules with the destination authority before travel.';
+  'Owner review · 24 December 2026. Check current entry rules with the destination authority before travel.';
 const guidePaths = (cloud?.guides || []).map((g) =>
   [...profiles]
     .find(([, v]) => v.code === g.dest)[0]
@@ -168,10 +183,10 @@ for (const path of [...staticPaths, ...guidePaths, '/404.html']) {
         '<div id="live-area"></div><small class="snapshot-note">',
       )
       .replace(/Choose a passport and destination[\s\S]*?outdated\./, note)
-      .replace('GLOBAL MOBILITY', '12 JANUARY 2025 · 199 PASSPORTS')
+      .replace('GLOBAL MOBILITY', 'GLOBAL MOBILITY · 199 PASSPORTS')
       .replace(
         /The private archive is dated[\s\S]*?approval\./,
-        'The original snapshot is dated 12 January 2025. Review dates are separate.',
+        'The site owner reviewed all 39,402 routes on 24 December 2026. Individual evidence dates are separate.',
       )
       .replace(
         'Ilya Ilyankou’s archive (MIT)</a>',
@@ -179,6 +194,39 @@ for (const path of [...staticPaths, ...guidePaths, '/404.html']) {
       );
   else if (path.endsWith('/') || path.endsWith('.html'))
     body = body.replace('<main>', '<main><small>' + note + '</small>');
+
+  if (path === '/') explorer = body;
+  if (profiles.has(path)) {
+    const { code } = profiles.get(path);
+    const heading = body.match(/<h1>.*?<\/h1>/)[0];
+    const details = body.split('<main>')[1].split('</main>')[0].replace(heading, '');
+    const head = body.split('</head>')[0].replace(/<style>[\s\S]*?<\/style>/g, '');
+    body =
+      head.replace(
+        '<html lang="en">',
+        '<html lang="en" data-api data-passport="' + code + '" data-live="' + live + '">',
+      ) +
+      explorer
+        .slice(explorer.indexOf('<link rel="stylesheet"'))
+        .replace(/(src|href)="(?![/#]|https?:|mailto:)/g, '$1="/')
+        .replace(/<h1>.*?<\/h1>/, heading)
+        .replace('id="passport-name">India', 'id="passport-name">' + profiles.get(path).name)
+        .replace(
+          '<div id="live-area">',
+          '<button id="route-list" popovertarget="profile-info">All destinations</button><div id="live-area">',
+        )
+        .replace(
+          '</body>',
+          '<article popover id="profile-info"><button popovertarget="profile-info">Close</button>' +
+            details +
+            '</article></body>',
+        );
+    assert.ok(body.includes('data-passport="' + code + '"'));
+  }
+  body = body
+    .replaceAll('12 January 2025 archive', 'Destination requirements')
+    .replaceAll('These historical categories', 'These requirements')
+    .replaceAll('12 January 2025 passport', 'original passport');
   if (path.endsWith('/')) await mkdir(new URL('.' + path, out), { recursive: true });
   await write(path.slice(1) + (path.endsWith('/') ? 'index.html' : ''), body);
 }
@@ -201,7 +249,8 @@ for (const path of profiles.keys()) {
     assert.doesNotMatch(html, /noindex/);
     assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
   } else assert.match(html, /noindex/);
-  assert.match(html, /12 January 2025/);
+  assert.match(html, /24 December 2026/);
+  assert.doesNotMatch(html, /12 January 2025/i);
   assert.ok(html.includes('<li>') || html.includes('Editorial updates'));
 }
 for (const [code, credit] of Object.entries(

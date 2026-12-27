@@ -75,7 +75,7 @@ let lowFeatures = [],
 function flag(code) {
   // flag-icons groups Bonaire, Saba and Sint Eustatius under Caribbean Netherlands.
   const id = ['BON', 'SAB', 'EUX'].includes(code) ? 'bq' : code.toLowerCase();
-  return `<img class="rank-flag" alt="" width="32" height="24" src="assets/flags/${id}.svg">`;
+  return `<img class="rank-flag" alt="" width="32" height="24" src="/assets/flags/${id}.svg">`;
 }
 const meta = (name) => countryIndex.get(name);
 const selectedVisas = new Set();
@@ -263,6 +263,11 @@ async function selectPassport(name, rotate = true, refresh = false) {
       $('#route-warning').hidden = code !== 'IN' || !!rules;
       manifest = next;
       currentRow = row;
+      const profile = document.documentElement.dataset.passport;
+      if (profile) {
+        $('#route-list').hidden = profile !== code;
+        $('h1').textContent = name + ' Passport Visa Requirements';
+      }
     } catch (error) {
       if (signal.aborted) return;
       if (error.status === 410 && !refresh) return selectPassport(name, rotate, true);
@@ -273,7 +278,7 @@ async function selectPassport(name, rotate = true, refresh = false) {
     notice(status, '');
     const label =
       manifest.mode === 'archive'
-        ? 'Dataset · ' + manifest.asOf
+        ? 'Reviewed · 24 Dec 2026'
         : 'Published routes · ' + currentRow.known + '/' + currentRow.total;
     $('#passport-open small')?.remove();
     $('#data-info').lastChild.textContent = ' ' + label;
@@ -380,7 +385,7 @@ function createCover(country) {
   const image = new Image();
   image.alt = country.name + (entry.illustrated ? ' passport illustration' : ' passport cover');
   image.decoding = 'async';
-  image.src = 'assets/passports/' + entry.file;
+  image.src = '/assets/passports/' + entry.file;
   if (entry.illustrated) {
     visual.classList.add('illustrated');
     visual.style.setProperty('--binding', entry.color);
@@ -500,7 +505,7 @@ function updateDestination(refreshed = false) {
   $('#destination-status').className = 'status-badge ' + type;
   $('#destination-copy').textContent = config.copy;
   const route = visaRoutes.get(destination);
-  $('.snapshot-note').textContent = 'Snapshot data · Verify before travel';
+  $('.snapshot-note').textContent = 'Guide only · Verify before travel';
   if (route) {
     details?.abort();
     const copy = $('#destination-copy');
@@ -531,7 +536,7 @@ function updateDestination(refreshed = false) {
     const policy = currentRow.destinations[c.code];
     $('.snapshot-note').textContent =
       policy.verification === 'dataset'
-        ? 'Historical · ' + manifest.asOf + ' · Verify before travel'
+        ? 'Reviewed · 24 Dec 2026' + ' · Verify before travel'
         : 'Confirm with the destination authority before travel';
     $('#destination-copy').textContent = [
       policy.conditions || config.copy,
@@ -1343,7 +1348,7 @@ $('#rank-help').onclick = () => {
   $('#modal-eyebrow').textContent = 'PASSPORT CLARITY METHODOLOGY';
   $('#modal-title').textContent = 'How rankings work';
   $('#modal-body').innerHTML =
-    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Passport Clarity estimates based on ${manifest?.asOf || '12 January 2025'}${manifest?.mode === 'archive' ? ' with manual updates for India' : ''}. Entry rules may have changed.</p></div>`;
+    `<div class="explanation"><p>Each passport earns one point for every destination accessible visa-free, with a visa on arrival or with an eTA. The maximum is ${countries.length - 1}, excluding the issuing country.</p><p>Equal scores share a global rank. Region filters keep that rank. Coverage is the percentage of destinations included in the score. Extra visas, e-Visas and conditional routes are excluded.</p><p>Choose either passport above the list to change it. The plus button compares a row against the first passport. Select the country name to explore it on the map.</p><p class="modal-note">Owner review completed on 24 December 2026. Entry rules may have changed.</p></div>`;
   $('#modal').showModal();
 };
 function openModal(mode) {
@@ -1519,12 +1524,12 @@ window.addEventListener('resize', resize);
 async function init() {
   try {
     const [world, lowWorld, data, metadata, boundaryOverrides, credits] = await Promise.all([
-      d3.json('assets/world.json').catch(() => null),
-      d3.json('assets/world-low.json').catch(() => null),
+      d3.json('/assets/world.json').catch(() => null),
+      d3.json('/assets/world-low.json').catch(() => null),
       [],
-      d3.json('assets/metadata.json'),
-      d3.json('assets/india-boundary.json'),
-      d3.json('assets/passport-credits.json'),
+      d3.json('/assets/metadata.json'),
+      d3.json('/assets/india-boundary.json'),
+      d3.json('/assets/passport-credits.json'),
     ]);
     coverCredits = credits;
     countries = metadata.sort((a, b) => a.name.localeCompare(b.name));
@@ -1566,7 +1571,9 @@ async function init() {
     try {
       saved = localStorage.getItem('atlas-passport');
     } catch {}
-    const requested = new URLSearchParams(location.search).get('passport');
+    const requested =
+      document.documentElement.dataset.passport ||
+      new URLSearchParams(location.search).get('passport');
     const initial =
       byCode.get(requested)?.name ?? (meta(saved) ? saved : (byCode.get(saved)?.name ?? 'India'));
     resize();

@@ -47,7 +47,7 @@ try {
           assert.equal(response.status(), 200, path);
           const html = await response.text();
           assert.match(html, /BreadcrumbList/);
-          assert.match(html, /12 January 2025/);
+          assert.match(html, /24 December 2026/);
           assert.match(html, /noindex/);
           titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
           heads.add(html.match(/<h1>(.*?)<\/h1>/)[1]);
