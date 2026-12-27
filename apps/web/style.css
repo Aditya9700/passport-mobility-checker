@@ -4023,3 +4023,43 @@ footer > div {
 #live-area p:empty {
   display: none;
 }
+
+#profile-info {
+  margin: auto;
+  width: min(92vw, 680px);
+  max-height: 80dvh;
+  overflow: auto;
+  padding: 24px;
+  background: white;
+  color: #163b40;
+  border: 0;
+  border-radius: 18px;
+  line-height: 1.6;
+}
+#profile-info::backdrop {
+  background: #092e3766;
+}
+#profile-info button,
+#route-list {
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: #075e61;
+  color: white;
+  cursor: pointer;
+}
+#profile-info button {
+  position: sticky;
+  top: 0;
+  float: right;
+}
+#profile-info ul {
+  padding-left: 20px;
+}
+@media (scripting: none) {
+  #profile-info {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+  }
+}

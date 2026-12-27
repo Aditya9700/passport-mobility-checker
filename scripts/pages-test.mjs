@@ -33,7 +33,12 @@ try {
       if (res.status() === 200)
         assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'), origin + path);
     } else assert.match(res.headers()['x-robots-tag'] || '', /noindex/);
-    assert.match(await p.innerText('body'), /12 January 2025/);
+    assert.match(await p.content(), /24 December 2026/);
+    if (path === '/passports/canada/') {
+      await p.waitForSelector('#passport-name:text-is("Canada")');
+      await p.click('#route-list');
+      await p.waitForSelector('#profile-info:visible');
+    }
     if (path === '/passports/canada/') assert.equal((await p.reload()).status(), 200);
   }
   await p.waitForSelector('#passport-book[data-code="IN"] img');
