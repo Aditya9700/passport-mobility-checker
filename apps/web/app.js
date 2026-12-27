@@ -484,7 +484,8 @@ function updatePassport(name, refreshed = false) {
   if (view === 'list') renderInline();
   (() => {
     try {
-      localStorage.setItem('atlas-passport', passport);
+      if (!document.documentElement.dataset.passport)
+        localStorage.setItem('atlas-passport', passport);
     } catch {}
   })();
 }

@@ -6,3 +6,6 @@ dist-pages/
 serverless/private-ui/
 .wrangler/
 serverless/.wrangler/
+
+# Keep Google ownership response byte-for-byte
+apps/web/googlef2c130f2cf350563.html
