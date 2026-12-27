@@ -4,9 +4,17 @@ dist/
 .env.*
 !.env.example
 *.log
+*.dump
 *.zip
 *.tar.gz
 __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
+
+dist-pages/
+.wrangler/
+
+serverless/private-ui/
+.dev.vars*
+serverless/.dev.vars*

@@ -1,9 +1,12 @@
 .git
 node_modules
+**/node_modules
+**/.env*
 dist
 .env
 .env.*
 *.log
+*.dump
 *.zip
 *.tar.gz
 __pycache__

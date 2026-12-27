@@ -40,6 +40,14 @@ for (const patch of Object.values(patches)) {
 }
 const metadata = JSON.parse(await readFile(new URL('apps/web/assets/metadata.json', root)));
 assert.equal(metadata.length, 199);
+const covers = JSON.parse(await readFile(new URL('apps/web/assets/passport-credits.json', root)));
+for (const { code } of metadata) {
+  const cover = covers[code];
+  assert(cover?.source && cover.author && cover.license, 'Missing cover credit for ' + code);
+  assert.equal(cover.file.split('.')[0], code);
+  await access(new URL('apps/web/assets/passports/' + cover.file, root));
+  await access(new URL('apps/web/assets/flags/' + code.toLowerCase() + '.svg', root));
+}
 const rows = d3.csvParse(await readFile(new URL('apps/web/assets/matrix.csv', root), 'utf8'));
 assert.equal(rows.length, 199);
 assert.equal(new Set(rows.map((row) => row.Passport)).size, 199);

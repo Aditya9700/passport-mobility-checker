@@ -1,0 +1,48 @@
+{
+  "name": "clarity-local",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "staging": {
+      "name": "clarity-api-stage",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": { "SITE": "https://neon-stage.passport-clarity-preview.pages.dev" },
+      "ratelimits": [
+        { "name": "LIMIT", "namespace_id": "83101", "simple": { "limit": 30, "period": 60 } },
+      ],
+    },
+    "production": {
+      "name": "clarity-api",
+      "workers_dev": true,
+      "preview_urls": false,
+
+      "ratelimits": [
+        { "name": "LIMIT", "namespace_id": "83102", "simple": { "limit": 30, "period": 60 } },
+      ],
+    },
+    "editor": {
+      "name": "clarity-editor",
+      "workers_dev": false,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./private-ui",
+        "binding": "UI",
+        "run_worker_first": true,
+        "html_handling": "none",
+      },
+      "ratelimits": [
+        { "name": "LIMIT", "namespace_id": "83103", "simple": { "limit": 60, "period": 60 } },
+      ],
+    },
+    "jobs": {
+      "name": "clarity-jobs",
+      "workers_dev": false,
+      "preview_urls": false,
+      "triggers": { "crons": ["30 3 * * *", "7,22,37,52 * * * *"] },
+    },
+  },
+}

@@ -1,4 +1,4 @@
-# Run Atlas on your PC
+# Run Passport Clarity on your PC
 
 These instructions are written for Windows. The Node.js commands also work on macOS and Linux.
 

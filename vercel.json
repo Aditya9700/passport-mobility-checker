@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "git": {
+    "deploymentEnabled": {
+      "codex/private-archive": false,
+      "codex/cloudflare-pages": false,
+      "codex/neon-serverless-launch": false,
+      "codex/passport-clarity-launch": false
+    }
+  },
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
